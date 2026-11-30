@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "stage": 3,
+  "host_runtime": "device-node",
+  "modules": [],
+  "cases": [
+    {
+      "id": "image/package-identity",
+      "name": "image/package-identity",
+      "title": "包身份",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        }
+      ]
+    },
+    {
+      "id": "image/dist-files",
+      "name": "image/dist-files",
+      "title": "分发文件哈希",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        },
+        {
+          "ref": "cp:2"
+        },
+        {
+          "ref": "cp:3"
+        }
+      ]
+    },
+    {
+      "id": "image/esm-exports",
+      "name": "image/esm-exports",
+      "title": "ESM 导出",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        }
+      ]
+    },
+    {
+      "id": "image/da1-sixel-capability",
+      "name": "image/da1-sixel-capability",
+      "title": "DA1 SIXEL 能力",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        }
+      ]
+    },
+    {
+      "id": "image/sixel-decode-pixels",
+      "name": "image/sixel-decode-pixels",
+      "title": "SIXEL 解码像素",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        },
+        {
+          "ref": "cp:2"
+        },
+        {
+          "ref": "cp:3"
+        }
+      ]
+    },
+    {
+      "id": "image/iip-qoi-decode",
+      "name": "image/iip-qoi-decode",
+      "title": "IIP/QOI 解码像素",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        },
+        {
+          "ref": "cp:2"
+        },
+        {
+          "ref": "cp:3"
+        }
+      ]
+    },
+    {
+      "id": "image/oversize-reject",
+      "name": "image/oversize-reject",
+      "title": "超大图像拒绝",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        },
+        {
+          "ref": "cp:2"
+        }
+      ]
+    },
+    {
+      "id": "image/dispose",
+      "name": "image/dispose",
+      "title": "dispose 注销",
+      "source": "generated",
+      "node_library": {
+        "hosts": [
+          "device-node",
+          "electron-oh"
+        ],
+        "assertion_level": "api-behavior"
+      },
+      "prd_refs": [],
+      "oracle_plan": [
+        {
+          "ref": "cp:0"
+        },
+        {
+          "ref": "cp:1"
+        }
+      ]
+    }
+  ]
+}

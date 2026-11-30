@@ -1,0 +1,1436 @@
+diff --git "a/src/IIPHandler.ts" "b/src/IIPHandler.ts"
+index 559b907..706d30d 100644
+--- "a/src/IIPHandler.ts"
++++ "b/src/IIPHandler.ts"
+@@ -6,8 +6,7 @@ import { IImageAddonOptions, IOscHandler, IResetHandler, ITerminalExt } from './
+ import { ImageRenderer } from './ImageRenderer';
+ import { IIPImageStorage } from './IIPImageStorage';
+ import { CELL_SIZE_DEFAULT } from './ImageStorage';
+-import Base64Decoder from 'xterm-wasm-parts/lib/base64/Base64Decoder.wasm';
+-import QoiDecoder from 'xterm-wasm-parts/lib/qoi/QoiDecoder.wasm';
++import { Base64Decoder, QoiDecoder, type IBase64Decoder, type IQoiDecoder } from './decoders';
+ import { HeaderParser, IHeaderFields, HeaderState, SequenceType } from './IIPHeaderParser';
+ import { imageType, UNSUPPORTED_TYPE } from './IIPMetrics';
+ 
+@@ -37,8 +36,8 @@ export class IIPHandler implements IOscHandler, IResetHandler {
+   private _aborted = false;
+   private _hp = new HeaderParser();
+   private _header: IHeaderFields = DEFAULT_HEADER;
+-  private _dec: Base64Decoder;
+-  private _qoiDec: QoiDecoder;
++  private _dec: IBase64Decoder;
++  private _qoiDec: IQoiDecoder;
+   private _isMultipart = false;
+   private _abortMulti = false;
+ 
+diff --git "a/src/SixelHandler.ts" "b/src/SixelHandler.ts"
+index 1af2d85..8b61849 100644
+--- "a/src/SixelHandler.ts"
++++ "b/src/SixelHandler.ts"
+@@ -8,8 +8,9 @@ import { IDcsHandler, IParams, IImageAddonOptions, ITerminalExt, AttributeData,
+ import { toRGBA8888, BIG_ENDIAN, PALETTE_ANSI_256, PALETTE_VT340_COLOR } from 'sixel/lib/Colors';
+ import { RGBA8888 } from 'sixel/lib/Types';
+ import { ImageRenderer } from './ImageRenderer';
++import { JsSixelDecoder, type ISixelDecoder } from './js-decoders/SixelDecoder';
+ 
+-import { DecoderAsync, Decoder } from 'sixel/lib/Decoder';
++import { DecoderAsync } from 'sixel/lib/Decoder';
+ 
+ // always free decoder ressources after decoding if it exceeds this limit
+ const MEM_PERMA_LIMIT = 4194304; // 1024 pixels * 1024 pixels * 4 channels = 4MB
+@@ -22,18 +23,37 @@ DEFAULT_PALETTE.set(PALETTE_VT340_COLOR);
+ export class SixelHandler implements IDcsHandler, IResetHandler {
+   private _size = 0;
+   private _aborted = false;
+-  private _dec: Decoder | undefined;
++  private _dec: ISixelDecoder | undefined;
+ 
+   constructor(
+     private readonly _opts: IImageAddonOptions,
+     private readonly _storage: SixelImageStorage,
+     private readonly _coreTerminal: ITerminalExt
+   ) {
+-    DecoderAsync({
++    // native wasm path on capable hosts, pure JS fallback everywhere else
++    // (Electron-OH lacks WebAssembly engine wide, see js-decoders/SixelDecoder)
++    const decoderOpts = {
+       memoryLimit: this._opts.pixelLimit * 4,
+       palette: DEFAULT_PALETTE,
+       paletteLimit: this._opts.sixelPaletteLimit
+-    }).then(d => this._dec = d);
++    };
++    let settled = false;
++    const useFallback = (): void => {
++      if (!settled) {
++        settled = true;
++        this._dec = new JsSixelDecoder(decoderOpts);
++      }
++    };
++    try {
++      DecoderAsync(decoderOpts).then(d => {
++        if (!settled) {
++          settled = true;
++          this._dec = d;
++        }
++      }).catch(useFallback);
++    } catch {
++      useFallback();
++    }
+   }
+ 
+   public reset(): void {
+diff --git "a/src/decoders.ts" "b/src/decoders.ts"
+new file mode 100644
+index 0000000..1a5e91c
+--- /dev/null
++++ "b/src/decoders.ts"
+@@ -0,0 +1,51 @@
++/**
++ * Copyright (c) 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Host adaptive decoder selection for addon-image.
++ *
++ * The three image decode paths (sixel / IIP / kitty) are natively WebAssembly
++ * based. On hosts without WebAssembly (Electron-OH - engine level absence,
++ * not a runtime flag) the wasm modules cannot even be imported: their module
++ * scope dereferences the `WebAssembly` global at load time. This module keeps
++ * the wasm implementations for capable hosts (zero perf change) and swaps in
++ * pure JS fallback decoders where WebAssembly is unavailable, so the image
++ * protocols keep working with identical observable semantics.
++ */
++
++import { Base64Decoder as WasmBase64Decoder } from './wasm-parts/Base64Decoder';
++import { QoiDecoder as WasmQoiDecoder } from './wasm-parts/QoiDecoder';
++import { Base64Decoder as JsBase64Decoder } from './js-decoders/Base64Decoder';
++import { QoiDecoder as JsQoiDecoder } from './js-decoders/QoiDecoder';
++
++export type { DecodeStatus } from './wasm-parts/Base64Decoder';
++
++/** Public surface shared by the wasm based and JS fallback base64 decoders. */
++export interface IBase64Decoder {
++  readonly keepSize: number;
++  readonly maxBytes: number;
++  readonly data8: Uint8Array<ArrayBuffer>;
++  readonly loadedBytes: number;
++  readonly freeBytes: number;
++  init(maxBytes?: number, initialBytes?: number): void;
++  put(data: Uint8Array | Uint16Array | Uint32Array): number;
++  end(): number;
++  release(): void;
++}
++
++/** Public surface shared by the wasm based and JS fallback QOI decoders. */
++export interface IQoiDecoder {
++  readonly keepSize: number;
++  width: number;
++  height: number;
++  decode(d: Uint8Array): Uint8Array<ArrayBuffer>;
++  release(): void;
++}
++
++const hasWasm = typeof WebAssembly === 'object' && WebAssembly !== null;
++
++export const Base64Decoder: new (keepSize?: number, maxBytes?: number, initialBytes?: number) => IBase64Decoder =
++  (hasWasm ? WasmBase64Decoder : JsBase64Decoder) as unknown as new (keepSize?: number, maxBytes?: number, initialBytes?: number) => IBase64Decoder;
++
++export const QoiDecoder: new (keepSize: number) => IQoiDecoder =
++  (hasWasm ? WasmQoiDecoder : JsQoiDecoder) as unknown as new (keepSize: number) => IQoiDecoder;
+diff --git "a/src/js-decoders/Base64Decoder.ts" "b/src/js-decoders/Base64Decoder.ts"
+new file mode 100644
+index 0000000..9e00e3e
+--- /dev/null
++++ "b/src/js-decoders/Base64Decoder.ts"
+@@ -0,0 +1,241 @@
++/**
++ * Copyright (c) 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Pure JS base64 stream decoder - fallback for hosts without WebAssembly.
++ * Mirrors the observable semantics of the wasm based `Base64Decoder`
++ * (status codes, lazy chunk decoding threshold, error stickiness,
++ * in-place decoding, keepSize release semantics and strict RFC4648
++ * payload rules incl. "empty payload errors on end") one-to-one.
++ */
++
++const enum DecodeStatus {
++  OK = 0,
++  DECODE_ERROR = -1,
++  NOT_INITIALIZED = -2,
++  SIZE_EXCEEDED = -3
++}
++
++const enum Bytes {
++  KEEP = 1048576,
++  MAX = 4294901760,
++  INITIAL = 32768
++}
++
++const EMPTY = new Uint8Array(0);
++
++// lookup: char code -> 6-bit value, -1 for invalid
++const SEXTET = new Int8Array(256).fill(-1);
++{
++  const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
++  for (let i = 0; i < ALPHABET.length; ++i) {
++    SEXTET[ALPHABET.charCodeAt(i)] = i;
++  }
++}
++
++export class Base64Decoder {
++  /** Keep the staging buffer below this limit when calling `release()`. */
++  public keepSize: number;
++  /** Max allowed bytes to allocate. */
++  public maxBytes: number;
++  private _buf: Uint8Array | null = null;
++  /** Bytes of capacity currently allocated (grows on demand, mirrors wasm `_bytes`). */
++  private _bytes = 0;
++  /** Write pointer of encoded bytes loaded. */
++  private _wp = 0;
++  /** Pointer up to which encoded bytes got decoded. */
++  private _sp = 0;
++  /** Decoded bytes emitted so far. */
++  private _dp = 0;
++  private _ended = true;
++  private _error = false;
++
++  constructor(keepSize?: number, maxBytes?: number, initialBytes?: number) {
++    this.keepSize = keepSize ?? Bytes.KEEP;
++    this.maxBytes = maxBytes ?? Bytes.MAX;
++    this._bytes = initialBytes ?? Bytes.INITIAL;
++    if (this._bytes > this.maxBytes || this.maxBytes > Bytes.MAX) {
++      throw new Error('invalid byte settings');
++    }
++  }
++
++  /** Currently decoded bytes (borrowed). */
++  get data8(): Uint8Array {
++    return this._buf ? this._buf.subarray(0, this._dp) : EMPTY;
++  }
++
++  /** Bytes loaded into the decoder. */
++  get loadedBytes(): number {
++    return this._buf ? this._wp : 0;
++  }
++
++  /** Free bytes to feed to the decoder. */
++  get freeBytes(): number {
++    return this._buf ? this.maxBytes - this._wp : 0;
++  }
++
++  /**
++   * Release memory conditionally based on `keepSize`.
++   */
++  release(): void {
++    if (!this._buf) {
++      return;
++    }
++    if (this._bytes > this.keepSize) {
++      this._buf = null;
++      this._ended = true;
++    } else {
++      this._wp = 0;
++      this._sp = 0;
++      this._dp = 0;
++      this._error = false;
++    }
++  }
++
++  /**
++   * Initializes the decoder for new base64 data.
++   */
++  init(maxBytes?: number, initialBytes?: number): void {
++    this.maxBytes = maxBytes ?? this.maxBytes;
++    this._bytes = initialBytes ?? Math.min(this._bytes, this.maxBytes);
++    if (this._bytes > this.maxBytes || this.maxBytes > Bytes.MAX) {
++      throw new Error('invalid byte settings');
++    }
++    if (!this._buf || this._buf.length < this._bytes) {
++      this._buf = new Uint8Array(this._bytes);
++    }
++    this._wp = 0;
++    this._sp = 0;
++    this._dp = 0;
++    this._error = false;
++    this._ended = false;
++  }
++
++  /** Grow staging buffer to hold `requested` more bytes (in-place mirror of wasm `_realloc`). */
++  private _realloc(requested: number): DecodeStatus {
++    const needed = this._wp + requested;
++    if (this._bytes < needed) {
++      if (needed > this.maxBytes) {
++        return DecodeStatus.SIZE_EXCEEDED;
++      }
++      let newSize = this._bytes;
++      while ((newSize *= 2) < needed) { }
++      newSize = Math.min(newSize, this.maxBytes);
++      if (newSize < needed) {
++        return DecodeStatus.SIZE_EXCEEDED;
++      }
++      const newBuf = new Uint8Array(newSize);
++      newBuf.set(this._buf!);
++      this._buf = newBuf;
++      this._bytes = newSize;
++    }
++    return DecodeStatus.OK;
++  }
++
++  /**
++   * Stream decode of complete 4-char groups, mirroring the wasm rule
++   * `nsp = (wp - 1) & ~3`: always keep the most recent complete group
++   * pending, so terminal padding is handled by `end` instead of erroring
++   * as invalid mid-stream data. On error nothing advances (sticky).
++   */
++  private _decodeGroups(): DecodeStatus {
++    if (this._error) {
++      return DecodeStatus.DECODE_ERROR;
++    }
++    const buf = this._buf!;
++    const nsp = (this._wp - 1) & ~3;
++    while (this._sp < nsp) {
++      const c0 = SEXTET[buf[this._sp]];
++      const c1 = SEXTET[buf[this._sp + 1]];
++      const c2 = SEXTET[buf[this._sp + 2]];
++      const c3 = SEXTET[buf[this._sp + 3]];
++      if (c0 < 0 || c1 < 0 || c2 < 0 || c3 < 0) {
++        this._error = true;
++        return DecodeStatus.DECODE_ERROR;
++      }
++      // read values first, then write in-place (dst never overlaps unread src)
++      buf[this._dp] = (c0 << 2) | (c1 >> 4);
++      buf[this._dp + 1] = ((c1 & 0xF) << 4) | (c2 >> 2);
++      buf[this._dp + 2] = ((c2 & 0x3) << 6) | c3;
++      this._dp += 3;
++      this._sp += 4;
++    }
++    return DecodeStatus.OK;
++  }
++
++  /**
++   * Put bytes in `data` into the decoder.
++   * Decodes the payload once it reached 2^17 pending bytes (tandem mode,
++   * mirrors wasm behavior of surfacing decode errors mid-stream only at
++   * the 2^17 threshold, everything else at `end`).
++   */
++  put(data: Uint8Array | Uint16Array | Uint32Array): DecodeStatus {
++    if (!this._buf || this._ended) {
++      return DecodeStatus.NOT_INITIALIZED;
++    }
++    if (this._realloc(data.length)) {
++      return DecodeStatus.SIZE_EXCEEDED;
++    }
++    this._buf.set(data, this._wp);
++    this._wp += data.length;
++    return this._wp - this._sp >= 131072
++      ? this._decodeGroups()
++      : DecodeStatus.OK;
++  }
++
++  /**
++   * End the current decoding, also decodes leftover payload.
++   * Mirrors wasm `end`: remainder of exactly 1 char (or none at all without
++   * any group data) is an error, aligned multi-group payloads always end via
++   * the inline 2-4 char path since `_decodeGroups` keeps one group pending.
++   */
++  end(): DecodeStatus {
++    this._ended = true;
++    if (!this._buf) {
++      return DecodeStatus.NOT_INITIALIZED;
++    }
++    if (this._error) {
++      return DecodeStatus.DECODE_ERROR;
++    }
++    if (this._wp - this._sp > 4) {
++      if (this._decodeGroups()) {
++        return DecodeStatus.DECODE_ERROR;
++      }
++    }
++    let rem = this._wp - this._sp;
++    if (rem < 2) {
++      return DecodeStatus.DECODE_ERROR;
++    }
++    const buf = this._buf!;
++    if (rem === 4) {
++      if (buf[this._sp + 3] === 61 /* '=' */) rem--;
++      if (buf[this._sp + 2] === 61 /* '=' */) rem--;
++    }
++    const c0 = SEXTET[buf[this._sp]];
++    const c1 = SEXTET[buf[this._sp + 1]];
++    if (c0 < 0 || c1 < 0) {
++      return DecodeStatus.DECODE_ERROR;
++    }
++    buf[this._dp] = (c0 << 2) | (c1 >> 4);
++    let dp = 1;
++    if (rem > 2) {
++      const c2 = SEXTET[buf[this._sp + 2]];
++      if (c2 < 0) {
++        return DecodeStatus.DECODE_ERROR;
++      }
++      buf[this._dp + 1] = ((c1 & 0xF) << 4) | (c2 >> 2);
++      dp++;
++      if (rem === 4) {
++        const c3 = SEXTET[buf[this._sp + 3]];
++        if (c3 < 0) {
++          return DecodeStatus.DECODE_ERROR;
++        }
++        buf[this._dp + 2] = ((c2 & 0x3) << 6) | c3;
++        dp++;
++      }
++    }
++    this._dp += dp;
++    this._sp = this._wp;
++    return DecodeStatus.OK;
++  }
++}
+diff --git "a/src/js-decoders/QoiDecoder.ts" "b/src/js-decoders/QoiDecoder.ts"
+new file mode 100644
+index 0000000..485194c
+--- /dev/null
++++ "b/src/js-decoders/QoiDecoder.ts"
+@@ -0,0 +1,100 @@
++/**
++ * Copyright (c) 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Pure JS QOI decoder - fallback for hosts without WebAssembly.
++ * Follows the official QOI specification (https://qoiformat.org), mirroring
++ * the observable behavior of the wasm based `QoiDecoder` wrapper: header
++ * width/height are read from bytes 4-11 (big endian), no magic validation,
++ * output is a freshly filled `width * height * 4` RGBA buffer.
++ */
++
++const QOI_OP_DIFF = 0x40;         // 0x40..0x7F
++const QOI_OP_LUMA = 0x80;         // 0x80..0xBF
++const QOI_OP_RUN = 0xC0;           // 0xC0..0xFF
++const QOI_OP_RGB = 0xFE;
++const QOI_OP_RGBA = 0xFF;
++
++export class QoiDecoder {
++  public keepSize: number;
++  public width = 0;
++  public height = 0;
++  private _last: Uint8Array | null = null;
++
++  constructor(keepSize: number) {
++    this.keepSize = keepSize;
++  }
++
++  decode(d: Uint8Array): Uint8Array {
++    this.width = d[4] << 24 | d[5] << 16 | d[6] << 8 | d[7];
++    this.height = d[8] << 24 | d[9] << 16 | d[10] << 8 | d[11];
++    const pixels = this.width * this.height;
++    const out = new Uint8Array(pixels * 4);
++
++    // 64 slot previously-seen-pixel cache, prev pixel starts opaque black
++    const index = new Uint8Array(64 * 4);
++    let pr = 0;
++    let pg = 0;
++    let pb = 0;
++    let pa = 255;
++
++    let src = 14; // skip 14 byte header
++    let dst = 0;
++    const dl = d.length;
++    // the wasm decode reserves the trailing 8 bytes (QOI end marker region):
++    // an op is only processed when it starts at least 9 bytes before the chunk
++    // end, any remaining output stays untouched (zeros)
++    while (dst < out.length) {
++      if (src + 8 >= dl) {
++        break;
++      }
++      const b1 = d[src++];
++      if (b1 === QOI_OP_RGB) {
++        pr = d[src++];
++        pg = d[src++];
++        pb = d[src++];
++      } else if (b1 === QOI_OP_RGBA) {
++        pr = d[src++];
++        pg = d[src++];
++        pb = d[src++];
++        pa = d[src++];
++      } else if (b1 >= QOI_OP_RUN) {
++        // run of 1..62 repetitions of previous pixel
++        const run = (b1 & 0x3F) + 1;
++        for (let i = 0; i < run && dst < out.length; ++i) {
++          out[dst] = pr; out[dst + 1] = pg; out[dst + 2] = pb; out[dst + 3] = pa;
++          dst += 4;
++        }
++        continue;
++      } else if (b1 < QOI_OP_DIFF) {
++        const idx = b1 * 4;
++        pr = index[idx]; pg = index[idx + 1]; pb = index[idx + 2]; pa = index[idx + 3];
++      } else if (b1 < QOI_OP_LUMA) {
++        pr = (pr + (((b1 >> 4) & 0x03) - 2)) & 0xFF;
++        pg = (pg + (((b1 >> 2) & 0x03) - 2)) & 0xFF;
++        pb = (pb + ((b1 & 0x03) - 2)) & 0xFF;
++      } else {
++        const b2 = d[src++];
++        const dg = (b1 & 0x3F) - 32;
++        const dr = ((b2 >> 4) & 0x0F) - 8;
++        const db = (b2 & 0x0F) - 8;
++        pr = (pr + dg + dr) & 0xFF;
++        pg = (pg + dg) & 0xFF;
++        pb = (pb + dg + db) & 0xFF;
++      }
++      // update previously seen pixel cache (QOI reference hash)
++      const slot = ((pr * 3 + pg * 5 + pb * 7 + pa * 11) & 0x3F) * 4;
++      index[slot] = pr; index[slot + 1] = pg; index[slot + 2] = pb; index[slot + 3] = pa;
++      out[dst] = pr & 0xFF; out[dst + 1] = pg & 0xFF; out[dst + 2] = pb & 0xFF; out[dst + 3] = pa & 0xFF;
++      dst += 4;
++    }
++    this._last = out;
++    return out;
++  }
++
++  release(): void {
++    if (this._last && this._last.byteLength > this.keepSize) {
++      this._last = null;
++    }
++  }
++}
+diff --git "a/src/js-decoders/SixelDecoder.ts" "b/src/js-decoders/SixelDecoder.ts"
+new file mode 100644
+index 0000000..9b46c43
+--- /dev/null
++++ "b/src/js-decoders/SixelDecoder.ts"
+@@ -0,0 +1,508 @@
++/**
++ * Copyright (c) 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Pure JS sixel stream decoder - fallback for hosts without WebAssembly.
++ * Mirrors the observable semantics of the wasm based decoder shipped in the
++ * `sixel` package (mode model M0/M1/M2, band model, `data32`/`data8` output,
++ * width/height reporting, memory limits and error behavior) so it can be
++ * used as a drop-in by `SixelHandler` wherever WebAssembly is unavailable.
++ */
++
++import { normalizeRGB, normalizeHLS, DEFAULT_BACKGROUND, DEFAULT_FOREGROUND, PALETTE_VT340_COLOR } from 'sixel/lib/Colors';
++import { RGBA8888 } from 'sixel/lib/Types';
++import { LIMITS } from 'sixel/lib/wasm';
++
++export interface ISixelDecoderOptions {
++  memoryLimit?: number;
++  sixelColor?: RGBA8888;
++  fillColor?: RGBA8888;
++  palette?: Uint32Array;
++  paletteLimit?: number;
++  truncate?: boolean;
++}
++
++const enum ParseState {
++  GROUND = 0,
++  HASH = 1,
++  RASTER = 2,
++  RLE = 3
++}
++
++const enum DecMode {
++  M0 = 0,
++  M1 = 1,
++  M2 = 2
++}
++
++// parser operating modes, see sixel Decoder docs
++const enum DecLevel {
++  UNDECIDED = 0,
++  LEVEL1 = 1,
++  LEVEL2 = 2
++}
++
++const PIXEL_OFFSET = LIMITS.MAX_WIDTH + 4;
++const NULL_CANVAS = new Uint32Array();
++
++/**
++ * Public decoder surface consumed by `SixelHandler`, shared by the wasm based
++ * decoder and the pure JS fallback (structural subset).
++ */
++export interface ISixelDecoder {
++  init(fillColor?: number, palette?: Uint32Array | null, paletteLimit?: number, truncate?: boolean): void;
++  decode(data: Uint8Array | Uint16Array | Uint32Array, start?: number, end?: number): void;
++  release(): void;
++  readonly width: number;
++  readonly height: number;
++  readonly data32: Uint32Array;
++  readonly data8: Uint8ClampedArray;
++  readonly memoryUsage: number;
++}
++
++// default options, mirroring the wasm wrapper
++const DEFAULT_OPTIONS: Required<ISixelDecoderOptions> = {
++  memoryLimit: 2048 * 65536,
++  sixelColor: DEFAULT_FOREGROUND,
++  fillColor: DEFAULT_BACKGROUND,
++  palette: PALETTE_VT340_COLOR,
++  paletteLimit: LIMITS.PALETTE_SIZE,
++  truncate: true
++};
++
++export class JsSixelDecoder {
++  private _opts: Required<ISixelDecoderOptions>;
++
++  // palette state (public `_palette` mirrors the wasm decoder instance field,
++  // which SixelHandler.reset() uses to nullify the palette)
++  public _palette = new Uint32Array(LIMITS.PALETTE_SIZE);
++
++  // parser state
++  private _mode = DecMode.M0;
++  private _level = DecLevel.UNDECIDED;
++  private _parseState = ParseState.GROUND;
++  private _params: number[] = [];
++  private _curParam = 0;
++
++  // raster attributes
++  private _rasterWidth = 0;
++  private _rasterHeight = 0;
++
++  // per-image state (set by init)
++  private _fillColor = DEFAULT_OPTIONS.fillColor;
++  private _activeColor = DEFAULT_OPTIONS.sixelColor;
++  private _paletteLimit = DEFAULT_OPTIONS.paletteLimit;
++  private _truncate = DEFAULT_OPTIONS.truncate;
++
++  // band buffer (holds up to 6 rows of the current band, PIXEL_OFFSET stride)
++  private _band = new Uint32Array(6 * PIXEL_OFFSET);
++  private _bandX = 0;
++  private _bandWidth = 0;
++  private _touchedRows = 0;
++
++  // placement state, mirroring the wasm wrapper fields
++  private _canvas: Uint32Array = NULL_CANVAS;
++  private _bandWidths: number[] = [];
++  private _maxWidth = 0;
++  private _minWidth = LIMITS.MAX_WIDTH;
++  private _lastOffset = 0;
++  private _currentHeight = 0;
++
++  constructor(opts?: ISixelDecoderOptions) {
++    this._opts = Object.assign({}, DEFAULT_OPTIONS, opts);
++    if (this._opts.paletteLimit > LIMITS.PALETTE_SIZE) {
++      throw new Error(`DecoderOptions.paletteLimit must not exceed ${LIMITS.PALETTE_SIZE}`);
++    }
++    this._palette.set(this._opts.palette);
++  }
++
++  public init(fillColor?: RGBA8888, palette?: Uint32Array | null, paletteLimit?: number, truncate?: boolean): void {
++    this._fillColor = fillColor ?? this._opts.fillColor;
++    this._truncate = truncate ?? this._opts.truncate;
++    this._paletteLimit = paletteLimit ?? this._opts.paletteLimit;
++    this._activeColor = this._opts.sixelColor;
++    if (palette) {
++      this._palette.set(palette.subarray(0, LIMITS.PALETTE_SIZE));
++    }
++    // reset parser and image state
++    this._mode = DecMode.M0;
++    this._level = DecLevel.UNDECIDED;
++    this._parseState = ParseState.GROUND;
++    this._params.length = 0;
++    this._curParam = 0;
++    this._rasterWidth = 0;
++    this._rasterHeight = 0;
++    this._bandX = 0;
++    this._bandWidth = 0;
++    this._touchedRows = 0;
++    this._bandWidths.length = 0;
++    this._maxWidth = 0;
++    this._minWidth = LIMITS.MAX_WIDTH;
++    this._lastOffset = 0;
++    this._currentHeight = 0;
++    this._band.fill(this._fillColor);
++  }
++
++  public release(): void {
++    this._canvas = NULL_CANVAS;
++    this._bandWidths.length = 0;
++    this._maxWidth = 0;
++    this._minWidth = LIMITS.MAX_WIDTH;
++    // mirror wasm reset in `release`: fillColor 0, no truncate, undecided mode
++    this._mode = DecMode.M0;
++    this._level = DecLevel.UNDECIDED;
++    this._parseState = ParseState.GROUND;
++    this._rasterWidth = 0;
++    this._rasterHeight = 0;
++    this._bandX = 0;
++    this._bandWidth = 0;
++    this._touchedRows = 0;
++    this._lastOffset = 0;
++    this._currentHeight = 0;
++  }
++
++  public decode(data: Uint8Array | Uint16Array | Uint32Array, start = 0, end = data.length): void {
++    let p = start;
++    while (p < end) {
++      const c = data[p++];
++      let handled = false;
++      while (!handled) {
++        handled = true;
++        switch (this._parseState) {
++          case ParseState.GROUND:
++            if (c >= 0x3F && c <= 0x7E) {
++              this._paintSixel(c, 1);
++            } else {
++              switch (c) {
++                case 0x23: this._params.length = 0; this._curParam = 0; this._parseState = ParseState.HASH; break;
++                case 0x22: this._params.length = 0; this._curParam = 0; this._parseState = ParseState.RASTER; break;
++                case 0x21: this._params.length = 0; this._curParam = 0; this._parseState = ParseState.RLE; break;
++                case 0x24: this._bandX = 0; break;               // '$' - color change, rewind band
++                case 0x2D: this._finishBand(); this._bandX = 0; break; // '-' - new band
++                default: break;                                    // ignore anything else
++              }
++            }
++            break;
++          case ParseState.HASH:
++            if (c >= 0x30 && c <= 0x39) {
++              this._curParam = this._curParam * 10 + (c - 0x30);
++              if (this._curParam > 0x7FFFFFFF) this._curParam = 0x7FFFFFFF;
++            } else if (c === 0x3B) {
++              this._params.push(this._curParam);
++              this._curParam = 0;
++            } else {
++              this._params.push(this._curParam);
++              this._colorIntro();
++              this._parseState = ParseState.GROUND;
++              handled = false; // re-dispatch terminating char in GROUND
++            }
++            break;
++          case ParseState.RASTER:
++            if (c >= 0x30 && c <= 0x39) {
++              this._curParam = this._curParam * 10 + (c - 0x30);
++              if (this._curParam > 0x7FFFFFFF) this._curParam = 0x7FFFFFFF;
++            } else if (c === 0x3B) {
++              this._params.push(this._curParam);
++              this._curParam = 0;
++            } else {
++              this._params.push(this._curParam);
++              this._rasterAttributes();
++              this._parseState = ParseState.GROUND;
++              handled = false; // re-dispatch terminating char in GROUND
++            }
++            break;
++          case ParseState.RLE:
++            if (c >= 0x30 && c <= 0x39) {
++              this._curParam = this._curParam * 10 + (c - 0x30);
++              if (this._curParam > 0x7FFFFFFF) this._curParam = 0x7FFFFFFF;
++            } else {
++              // repeat introducer applies to sixel data chars only,
++              // any other terminator drops the count and is re-dispatched
++              this._parseState = ParseState.GROUND;
++              if (c >= 0x3F && c <= 0x7E) {
++                this._paintSixel(c, this._curParam);
++              } else {
++                handled = false; // re-dispatch in GROUND
++              }
++            }
++            break;
++        }
++      }
++    }
++  }
++
++  public decodeString(data: string, start = 0, end = data.length): void {
++    // slow path, not used by the addon itself
++    const buf = new Uint32Array(end - start);
++    for (let i = 0; i < buf.length; ++i) {
++      buf[i] = data.charCodeAt(start + i);
++    }
++    this.decode(buf);
++  }
++
++  private _decideMode(): void {
++    if (this._mode !== DecMode.M0) {
++      return;
++    }
++    if (this._level === DecLevel.LEVEL2 && this._truncate) {
++      this._mode = DecMode.M2;
++      this._allocCanvasM2();
++    } else {
++      this._mode = DecMode.M1;
++      this._allocCanvasM1();
++    }
++  }
++
++  private _allocCanvasM2(): void {
++    const pixels = this._rasterWidth * this._rasterHeight;
++    if (this._opts.memoryLimit && pixels * 4 > this._opts.memoryLimit) {
++      this.release();
++      throw new Error('image exceeds memory limit');
++    }
++    this._canvas = new Uint32Array(pixels);
++    this._canvas.fill(this._fillColor);
++    this._maxWidth = this._rasterWidth;
++  }
++
++  private _allocCanvasM1(): void {
++    if (this._level === DecLevel.LEVEL2) {
++      // raster attributes present but not truncating - use them as size hint
++      const pixels = Math.min(this._rasterWidth, LIMITS.MAX_WIDTH) * this._rasterHeight;
++      if (pixels > this._canvas.length) {
++        if (this._opts.memoryLimit && pixels * 4 > this._opts.memoryLimit) {
++          this.release();
++          throw new Error('image exceeds memory limit');
++        }
++        this._canvas = new Uint32Array(pixels);
++      }
++    } else if (this._canvas.length < 65536) {
++      this._canvas = new Uint32Array(65536);
++    }
++  }
++
++  private _colorIntro(): void {
++    const idx = this._params[0] & 0xFFF;
++    if (this._params.length === 1) {
++      this._activeColor = this._palette[idx];
++      return;
++    }
++    if (this._params.length > 1 && (this._params[1] === 1 || this._params[1] === 2)) {
++      const p = this._params;
++      const color = p[1] === 2
++        ? normalizeRGB(p[2], p[3], p[4])
++        : normalizeHLS(p[2], p[3], p[4]);
++      this._palette[idx] = color;
++      this._activeColor = color;
++    } else {
++      // malformed intro - just select the color
++      this._activeColor = this._palette[idx];
++    }
++  }
++
++  private _rasterAttributes(): void {
++    const p = this._params;
++    // p[0] = aspect numerator, p[1] = aspect denominator (pixel aspect - not used for placement)
++    const width = p[2] | 0;
++    const height = p[3] | 0;
++    if (width && height && this._level === DecLevel.UNDECIDED && this._bandX === 0 && this._bandWidth === 0) {
++      // valid raster attributes before any sixel data - level 2 image
++      this._rasterWidth = Math.min(width, LIMITS.MAX_WIDTH - 4);
++      this._rasterHeight = height;
++      this._level = DecLevel.LEVEL2;
++      this._decideMode();
++    }
++    // else: raster attributes after sixel data or malformed - ignored
++  }
++
++  private _paintSixel(code: number, count: number): void {
++    this._decideMode();
++    const val = code - 0x3F;
++    const band = this._band;
++    const color = this._activeColor;
++    const rowLimit = this._mode === DecMode.M2 ? this._rasterWidth : LIMITS.MAX_WIDTH - 4;
++    for (let n = 0; n < count; ++n) {
++      const x = this._bandX;
++      if (x < rowLimit) {
++        if (val) {
++          for (let r = 0; r < 6; ++r) {
++            if (val & (1 << r)) {
++              band[r * PIXEL_OFFSET + x] = color;
++              if (r + 1 > this._touchedRows) {
++                this._touchedRows = r + 1;
++              }
++            }
++          }
++        }
++        this._bandX++;
++      }
++      // beyond the mode's width limit the position stays clamped
++      // (mirrors the wasm compile time width limit)
++    }
++    if (this._bandX > this._bandWidth) {
++      this._bandWidth = this._bandX;
++    }
++  }
++
++  private _finishBand(): void {
++    this._decideMode();
++    const band = this._band;
++    if (this._mode === DecMode.M2) {
++      // truncating mode: bands are placed as full raster width rows
++      // (band buffer holds fillColor beyond painted columns),
++      // rows beyond the raster height are dropped
++      const width = this._rasterWidth;
++      let remaining = this._rasterHeight - this._currentHeight;
++      let c = 0;
++      while (c < 6 && remaining > 0) {
++        this._canvas.set(band.subarray(c * PIXEL_OFFSET, c * PIXEL_OFFSET + width), this._lastOffset + width * c);
++        c++;
++        remaining--;
++      }
++      this._lastOffset += width * c;
++      this._currentHeight += c;
++    } else {
++      const width = this._bandWidth;
++      this._realloc(this._lastOffset, width * 6);
++      this._maxWidth = Math.max(this._maxWidth, width);
++      this._minWidth = Math.min(this._minWidth, width);
++      for (let i = 0; i < 6; ++i) {
++        this._canvas.set(band.subarray(i * PIXEL_OFFSET, i * PIXEL_OFFSET + width), this._lastOffset + width * i);
++      }
++      this._bandWidths.push(width);
++      this._lastOffset += width * 6;
++      this._currentHeight += 6;
++    }
++    // start a fresh band
++    this._bandX = 0;
++    this._bandWidth = 0;
++    this._touchedRows = 0;
++    this._band.fill(this._fillColor);
++  }
++
++  private _realloc(offset: number, additionalPixels: number): void {
++    const pixels = offset + additionalPixels;
++    if (pixels > this._canvas.length) {
++      if (this._opts.memoryLimit && pixels * 4 > this._opts.memoryLimit) {
++        this.release();
++        throw new Error('image exceeds memory limit');
++      }
++      // extend in 65536 pixel blocks (mirror of wasm wrapper `_realloc`)
++      const newCanvas = new Uint32Array(Math.ceil(pixels / 65536) * 65536);
++      newCanvas.set(this._canvas);
++      this._canvas = newCanvas;
++    }
++  }
++
++  get width(): number {
++    return this._mode !== DecMode.M1
++      ? this._rasterWidth
++      : Math.max(this._maxWidth, this._bandWidth);
++  }
++
++  get height(): number {
++    if (this._mode !== DecMode.M1) {
++      return this._rasterHeight;
++    }
++    return this._touchedRows
++      ? this._bandWidths.length * 6 + this._touchedRows
++      : this._bandWidths.length * 6;
++  }
++
++  get palette(): Uint32Array {
++    return this._palette.subarray(0, this._paletteLimit);
++  }
++
++  get memoryUsage(): number {
++    return this._canvas.byteLength + this._band.byteLength + 8 * this._bandWidths.length + LIMITS.PALETTE_SIZE * 4;
++  }
++
++  get properties(): Record<string, unknown> {
++    return {
++      width: this.width,
++      height: this.height,
++      mode: this._mode,
++      level: this._level,
++      truncate: this._truncate,
++      paletteLimit: this._paletteLimit,
++      fillColor: this._fillColor,
++      memUsage: this.memoryUsage,
++      rasterAttributes: {
++        width: this._rasterWidth,
++        height: this._rasterHeight
++      }
++    };
++  }
++
++  get data32(): Uint32Array {
++    if (this._mode === DecMode.M0 || !this.width || !this.height) {
++      return NULL_CANVAS;
++    }
++    // pending band peek: mirrors the wasm wrapper exactly - copies `[0, currentWidth)`
++    // of up to 6 band rows packed at `offset + currentWidth * c`, then fills the
++    // rest with fillColor (completed bands were already placed row-strided).
++    // currentWidth follows the wasm `current_width()` state: the max column
++    // reached in the current band, persisting across `$` color rewinds
++    const currentWidth = this._bandWidth;
++    if (this._mode === DecMode.M2) {
++      let remaining = this._rasterHeight - this._currentHeight;
++      if (remaining > 0) {
++        const band = this._band;
++        const offset = this._lastOffset;
++        let c = 0;
++        while (c < 6 && remaining > 0) {
++          this._canvas.set(band.subarray(c * PIXEL_OFFSET, c * PIXEL_OFFSET + currentWidth), offset + currentWidth * c);
++          c++;
++          remaining--;
++        }
++        if (remaining) {
++          this._canvas.fill(this._fillColor, offset + currentWidth * c);
++        }
++      }
++      return this._canvas.subarray(0, this._rasterWidth * this._rasterHeight);
++    }
++    // M1
++    if (this._minWidth === this._maxWidth) {
++      let escape = false;
++      if (currentWidth) {
++        if (currentWidth !== this._minWidth) {
++          escape = true;
++        } else {
++          const band = this._band;
++          const offset = this._lastOffset;
++          this._realloc(offset, currentWidth * 6);
++          for (let i = 0; i < 6; ++i) {
++            this._canvas.set(band.subarray(i * PIXEL_OFFSET, i * PIXEL_OFFSET + currentWidth), offset + currentWidth * i);
++          }
++        }
++      }
++      if (!escape) {
++        return this._canvas.subarray(0, this.width * this.height);
++      }
++    }
++    // worst case: re-align pixels if we have bands with different width
++    const final = new Uint32Array(this.width * this.height);
++    final.fill(this._fillColor);
++    let finalOffset = 0;
++    let start = 0;
++    for (let i = 0; i < this._bandWidths.length; ++i) {
++      const bw = this._bandWidths[i];
++      for (let p = 0; p < 6; ++p) {
++        final.set(this._canvas.subarray(start, start += bw), finalOffset);
++        finalOffset += this.width;
++      }
++    }
++    // also handle left-over pixels of the current band
++    if (currentWidth) {
++      const band = this._band;
++      const currentHeight = this._touchedRows;
++      for (let i = 0; i < currentHeight; ++i) {
++        final.set(band.subarray(i * PIXEL_OFFSET, i * PIXEL_OFFSET + currentWidth), finalOffset + this.width * i);
++      }
++    }
++    return final;
++  }
++
++  get data8(): Uint8ClampedArray {
++    return new Uint8ClampedArray(this.data32.buffer, 0, this.width * this.height * 4);
++  }
++}
+diff --git "a/src/kitty/KittyGraphicsHandler.ts" "b/src/kitty/KittyGraphicsHandler.ts"
+index de889df..0b76f50 100644
+--- "a/src/kitty/KittyGraphicsHandler.ts"
++++ "b/src/kitty/KittyGraphicsHandler.ts"
+@@ -8,7 +8,7 @@ import { IApcHandler, IImageAddonOptions, IResetHandler, ITerminalExt, ImageLaye
+ import { ImageRenderer } from '../ImageRenderer';
+ import { CELL_SIZE_DEFAULT } from '../ImageStorage';
+ import { KittyImageStorage } from './KittyImageStorage';
+-import Base64Decoder, { type DecodeStatus } from 'xterm-wasm-parts/lib/base64/Base64Decoder.wasm';
++import { Base64Decoder, type DecodeStatus, type IBase64Decoder } from '../decoders';
+ import {
+   KittyAction,
+   KittyFormat,
+@@ -39,7 +39,7 @@ export class KittyGraphicsHandler implements IApcHandler, IResetHandler, IDispos
+   private _aborted = false;
+   private _decodeError = false;
+ 
+-  private _activeDecoder: Base64Decoder | null = null;
++  private _activeDecoder: IBase64Decoder | null = null;
+   private readonly _maxEncodedBytes: number;
+   private readonly _initialEncodedBytes: number;
+ 
+diff --git "a/src/kitty/KittyGraphicsTypes.ts" "b/src/kitty/KittyGraphicsTypes.ts"
+index 4288dd0..fd6939d 100644
+--- "a/src/kitty/KittyGraphicsTypes.ts"
++++ "b/src/kitty/KittyGraphicsTypes.ts"
+@@ -5,7 +5,7 @@
+  * Kitty graphics protocol types, constants, and parsing utilities.
+  */
+ 
+-import type Base64Decoder from 'xterm-wasm-parts/lib/base64/Base64Decoder.wasm';
++import type { IBase64Decoder } from '../decoders';
+ 
+ // Kitty graphics protocol action types.
+ // See: https://sw.kovidgoyal.net/kitty/graphics-protocol/#control-data-reference under key 'a'.
+@@ -121,7 +121,7 @@ export interface IPendingTransmission {
+   // The parsed command from the first chunk (contains action, format, dimensions, etc.)
+   cmd: IKittyCommand;
+   // Decoder used across chunked payloads
+-  decoder: Base64Decoder;
++  decoder: IBase64Decoder;
+   // Total encoded (base64) bytes received across all chunks - for size limit enforcement
+   totalEncodedSize: number;
+   // Whether any chunk has failed to decode
+diff --git "a/src/wasm-parts/Base64Decoder.ts" "b/src/wasm-parts/Base64Decoder.ts"
+new file mode 100644
+index 0000000..1178924
+--- /dev/null
++++ "b/src/wasm-parts/Base64Decoder.ts"
+@@ -0,0 +1,248 @@
++/**
++ * Copyright (c) 2023, 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Vendored from `xterm-wasm-parts/lib/base64/Base64Decoder.wasm` (same authors,
++ * same license) with a load-time WebAssembly guard. See `./inwasm-guard.ts`
++ * for why the top-level `InWasm(...)` call must not run on wasm-less hosts.
++ * The class below mirrors the published wrapper 1:1, only the wasm factory
++ * creation is guarded. On wasm-less hosts `decoder-select.ts` swaps in the
++ * pure JS fallback and the wasm factory is never invoked.
++ */
++
++import { guardedInWasm } from './inwasm-guard';
++
++/**
++ * Decoder return values.
++ * Issue: Currently esbuild cannot pull const enum values from
++ *        upstream packages, thus changing these values needs
++ *        changes on downstream side as well.
++ */
++export const enum DecodeStatus {
++  /** No error. */
++  OK = 0,
++  /** Error during base64 decoding. Most likely caused by malformed base64 data. */
++  DECODE_ERROR = -1,
++  /** Decoder is not initialized. */
++  NOT_INITIALIZED = -2,
++  /** Memory needed exceeds `maxBytes`. */
++  SIZE_EXCEEDED = -3
++}
++
++const wasmDecode = guardedInWasm(/*inwasm#828e69684093b2c6:rdef-start:"decode"*/{ s: 1, t: 0, d: 'AGFzbQEAAAABBQFgAAF/Ag8BA2VudgZtZW1vcnkCAAEDAwIAAAcNAgNkZWMAAANlbmQAAQqLBgKZBAEKf0GIKCgCAEGgKGohAUGEKCgCACIDQaAoaiEAQYAoKAIAQQFrQXxxIgRBoChqIQUgBEEQayADSgRAIARBkChqIQMDQCABIABBA2otAABBAnQoAoAgIABBAmotAABBAnQoAoAYIABBAWotAABBAnQoAoAQIAAtAABBAnQoAoAIcnJyIgY2AgAgAUEDaiAAQQdqLQAAQQJ0KAKAICAAQQZqLQAAQQJ0KAKAGCAAQQVqLQAAQQJ0KAKAECAAQQRqLQAAQQJ0KAKACHJyciIHNgIAIAFBBmogAEELai0AAEECdCgCgCAgAEEKai0AAEECdCgCgBggAEEJai0AAEECdCgCgBAgAEEIai0AAEECdCgCgAhycnIiCDYCACABQQlqIABBD2otAABBAnQoAoAgIABBDmotAABBAnQoAoAYIABBDWotAABBAnQoAoAQIABBDGotAABBAnQoAoAIcnJyIgk2AgAgAiAGciAHciAIciAJciECIAFBDGohASAAQRBqIgAgA0kNAAsLIAAgBUkEQANAIAEgAEEDai0AAEECdCgCgCAgAEECai0AAEECdCgCgBggAEEBai0AAEECdCgCgBAgAC0AAEECdCgCgAhycnIiAzYCACACIANyIQIgAUEDaiEBIABBBGoiACAFSQ0ACwtBfyEAIAJB////B00Ef0GEKCAENgIAQYgoIAFBoChrNgIAQQAFQX8LC+0BAQR/AkBBgCgoAgAiAUGEKCgCACIAa0EFTgRAQX8hAxAADQFBgCgoAgAhAUGEKCgCACEAC0F/IQMgASAAayIBQQJIDQAgAC0AoShBAnQoAoAQIAAtAKAoQQJ0KAKACHIhAgJ/IAFBBEYEQEEDQQQgAC0AoyhBPUYbIAAtAKIoQT1GayEBC0EBIAFBA0kNABogAC0AoihBAnQoAoAYIAJyIQJBAiABQQRHDQAaIAAtAKMoQQJ0KAKAICACciECQQMLIQEgAkH///8HSw0AQQAhA0GIKCgCACIAIAI2AKAoQYgoIAAgAWo2AgALIAML' }/*inwasm#828e69684093b2c6:rdef-end:"decode"*/);
++
++// base64 map
++const MAP = new Uint8Array('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
++  .split('')
++  .map(el => el.charCodeAt(0)));
++// init decoder maps in LE order
++const D = new Uint32Array(1024);
++D.fill(0xFF000000);
++for (let i = 0; i < MAP.length; ++i) {
++  D[MAP[i]] = i << 2;
++}
++for (let i = 0; i < MAP.length; ++i) {
++  D[256 + MAP[i]] = i >> 4 | ((i << 4) & 0xFF) << 8;
++}
++for (let i = 0; i < MAP.length; ++i) {
++  D[512 + MAP[i]] = (i >> 2) << 8 | ((i << 6) & 0xFF) << 16;
++}
++for (let i = 0; i < MAP.length; ++i) {
++  D[768 + MAP[i]] = i << 16;
++}
++const EMPTY = new Uint8Array(0);
++
++const enum P32 {
++  STATE_WP = 1280,
++  STATE_SP = 1281,
++  STATE_DP = 1282,
++  D0 = 256
++}
++
++const enum Bytes {
++  KEEP = 1048576,
++  MAX = 4294901760,
++  INITIAL = 32768,
++  _DATA_OFFSET = 5152
++}
++
++/**
++ * base64 stream decoder (wasm path).
++ *
++ * Features / assumptions:
++ * - lazy chunkwise decoding
++ * - errors out on any non base64 chars (no support for NL formatted base64)
++ * - decodes in wasm
++ * - inplace decoding to save memory
++ * - supports a keepSize for lazy memory release
++ */
++export class Base64Decoder {
++  private _d: Uint8Array | null = null;
++  private _m32: Uint32Array | null = null;
++  private _inst: WebAssembly.Instance | null = null;
++  private _mem: WebAssembly.Memory | null = null;
++  private _ended = true;
++  private _bytes = 0;
++  keepSize: number;
++  maxBytes: number;
++
++  /**
++   * @param keepSize Keep the wasm instance below this limit when calling `release()`.
++   * @param maxBytes Max allowed bytes to allocate.
++   * @param initialBytes Initial bytes to allocate.
++   */
++  constructor(keepSize?: number, maxBytes?: number, initialBytes?: number) {
++    this._inst = null;
++    this._ended = true;
++    this._bytes = 0;
++    this.keepSize = keepSize ?? Bytes.KEEP;
++    this.maxBytes = maxBytes ?? Bytes.MAX;
++    this._bytes = initialBytes ?? Bytes.INITIAL;
++    if (this._bytes > this.maxBytes || this.maxBytes > Bytes.MAX) {
++      throw new Error('invalid byte settings');
++    }
++  }
++
++  /**
++   * Currently decoded bytes (borrowed).
++   * Must be accessed before calling `release` or `init`.
++   */
++  get data8(): Uint8Array {
++    return this._inst ? this._d!.subarray(0, this._m32![P32.STATE_DP]) : EMPTY;
++  }
++
++  /**
++   * Release memory conditionally based on `keepSize`.
++   * If memory gets released, also the wasm instance will be freed and recreated on next `init`,
++   * otherwise the instance will be reused.
++   */
++  release(): void {
++    if (!this._inst) {
++      return;
++    }
++    if (this._bytes > this.keepSize) {
++      this._inst = this._m32 = this._d = this._mem = null;
++    } else {
++      this._m32![P32.STATE_WP] = 0;
++      this._m32![P32.STATE_SP] = 0;
++      this._m32![P32.STATE_DP] = 0;
++    }
++  }
++
++  /**
++   * Initializes the decoder for new base64 data.
++   * Must be called before doing any decoding attempts.
++   * The method will either spawn a new wasm instance or grow
++   * the needed memory of an existing instance.
++   * @param maxBytes Max allowed bytes to allocate (overwrites ctor value).
++   * @param initialBytes Initial bytes to allocate (overwrites ctor value).
++   */
++  init(maxBytes?: number, initialBytes?: number): void {
++    this.maxBytes = maxBytes ?? this.maxBytes;
++    this._bytes = initialBytes ?? Math.min(this._bytes, this.maxBytes);
++    if (this._bytes > this.maxBytes || this.maxBytes > Bytes.MAX) {
++      throw new Error('invalid byte settings');
++    }
++    let m = this._m32;
++    const bytes = this._bytes + Bytes._DATA_OFFSET;
++    if (!this._inst) {
++      if (!wasmDecode) {
++        throw new Error('WebAssembly unavailable');
++      }
++      this._mem = new WebAssembly.Memory({ initial: Math.ceil(bytes / 65536) });
++      this._inst = wasmDecode({ env: { memory: this._mem } });
++      m = new Uint32Array(this._mem.buffer, 0);
++      m.set(D, P32.D0);
++      this._d = new Uint8Array(this._mem.buffer, Bytes._DATA_OFFSET);
++    } else if (this._mem!.buffer.byteLength < bytes) {
++      this._mem!.grow(Math.ceil((bytes - this._mem!.buffer.byteLength) / 65536));
++      m = new Uint32Array(this._mem!.buffer, 0);
++      this._d = new Uint8Array(this._mem!.buffer, Bytes._DATA_OFFSET);
++    }
++    m![P32.STATE_WP] = 0;
++    m![P32.STATE_SP] = 0;
++    m![P32.STATE_DP] = 0;
++    this._m32 = m;
++    this._ended = false;
++  }
++
++  /**
++   * Realloc memory. Realloc only happens, if the requested
++   * size doesn't fit in the current memory.
++   * The new size will be capped by `maxBytes`.
++   * @param requested Bytes to be stored.
++   */
++  private _realloc(requested: number): DecodeStatus {
++    const needed = this._m32![P32.STATE_WP] + requested;
++    if (this._bytes < needed) {
++      if (needed > this.maxBytes) {
++        return DecodeStatus.SIZE_EXCEEDED;
++      }
++      let newSize = this._bytes;
++      while ((newSize *= 2) < needed) { }
++      newSize = Math.min(newSize, this.maxBytes);
++      if (newSize < needed) {
++        return DecodeStatus.SIZE_EXCEEDED;
++      }
++      if (newSize + Bytes._DATA_OFFSET > this._mem!.buffer.byteLength) {
++        const addPages = Math.ceil((newSize + Bytes._DATA_OFFSET - this._mem!.buffer.byteLength) / 65536);
++        this._mem!.grow(addPages);
++        this._m32 = new Uint32Array(this._mem!.buffer, 0);
++        this._d = new Uint8Array(this._mem!.buffer, Bytes._DATA_OFFSET);
++      }
++      this._bytes = newSize;
++    }
++    return DecodeStatus.OK;
++  }
++
++  /**
++   * Put bytes in `data` into the decoder.
++   * Additionally decodes the payload, if it reached 2^17 bytes.
++   * The return value indicates the type of issue.
++   * @param data Bytes to be loaded.
++   */
++  put(data: Uint8Array | Uint16Array | Uint32Array): DecodeStatus {
++    if (!this._inst || this._ended) {
++      return DecodeStatus.NOT_INITIALIZED;
++    }
++    if (this._realloc(data.length)) {
++      return DecodeStatus.SIZE_EXCEEDED;
++    }
++    const m = this._m32!;
++    this._d!.set(data, m[P32.STATE_WP]);
++    m[P32.STATE_WP] += data.length;
++    // max chunk in input handler is 2^17, try to run in "tandem mode"
++    return m[P32.STATE_WP] - m[P32.STATE_SP] >= 131072
++      ? (this._inst.exports as any).dec()
++      : DecodeStatus.OK;
++  }
++
++  /**
++   * End the current decoding.
++   * Also decodes leftover payload from previous put calls.
++   */
++  end(): DecodeStatus {
++    this._ended = true;
++    return this._inst
++      ? (this._inst.exports as any).end()
++      : DecodeStatus.NOT_INITIALIZED;
++  }
++
++  /**
++   * Bytes loaded into the decoder.
++   */
++  get loadedBytes(): number {
++    return this._inst
++      ? this._m32![P32.STATE_WP]
++      : 0;
++  }
++
++  /**
++   * Free bytes to feed to the decoder.
++   */
++  get freeBytes(): number {
++    return this._inst
++      ? this.maxBytes - this._m32![P32.STATE_WP]
++      : 0;
++  }
++}
+diff --git "a/src/wasm-parts/QoiDecoder.ts" "b/src/wasm-parts/QoiDecoder.ts"
+new file mode 100644
+index 0000000..ed0a40d
+--- /dev/null
++++ "b/src/wasm-parts/QoiDecoder.ts"
+@@ -0,0 +1,69 @@
++/**
++ * Copyright (c) 2023, 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Vendored from `xterm-wasm-parts/lib/qoi/QoiDecoder.wasm` (same authors,
++ * same license) with a load-time WebAssembly guard. See `./inwasm-guard.ts`
++ * for why the top-level `InWasm(...)` call must not run on wasm-less hosts.
++ */
++
++import { guardedInWasm } from './inwasm-guard';
++
++const wasmQoiDecode = guardedInWasm(/*inwasm#459f9e1bfb80b1a8:rdef-start:"qoi_decode"*/{ s: 1, t: 0, d: 'AGFzbQEAAAABCgJgAABgA39/fwACDwEDZW52Bm1lbW9yeQIAAQMDAgABBwcBA2RlYwABCAEACu4EAgwAQQBBAEGAAvwLAAveBAEJf0EAQQBBgAL8CwAgAUEXTgRAIAAgAWpBCGshCkGACCEBIAJBAnRBgAhqIQsgAEEOaiEDQf8BIQZBACECA0AgA0EBaiEHIAMtAAAiCEE/cSEAAkACQCAIQcABcSIJRQRAIABBAnQiAC0AAyEGIAAtAAIhBCAALQABIQUgAC0AACECIAchAwwBCwJAIAhB/QFLDQAgCUHAAUcNACAFQQVsIAJBA2xqIARBB2xqIAZBC2xqQT9xQQJ0IgMgBDoAAiADIAU6AAEgAyACOgAAIANBA2ogBjoAAANAIAEgAjoAACABQQNqIAY6AAAgAUECaiAEOgAAIAFBAWogBToAACABQQRqIQEgAEUEQCAHIQMMBAsgAEEBayEAIAEgC0kNAAsgByEDDAILAn8CQAJAAkAgCEH+AWsOAgABAgsgAy0AAyEEIAMtAAIhBSADLQABIQIgA0EEagwCCyADKAIBIgJBGHYhBiACQRB2IQQgAkEIdiEFIANBBWoMAQsgCUGAAUcEQCAHIAlBwABHDQEaIAQgCEEDcWpBAmshBCACIABBBHZqQQJrIQIgBSAIQQJ2QQNxakECayEFIAcMAQsgBCAAQShrIgkgAy0AASIHQQ9xamohBCACIAdBBHYgCWpqIQIgACAFakEgayEFIANBAmoLIQMgBUEFbCACQQNsaiAEQQdsaiAGQQtsakE/cUECdCIAIAQ6AAIgACAFOgABIAAgAjoAACAAQQNqIAY6AAALIAEgBjoAAyABIAQ6AAIgASAFOgABIAEgAjoAACABQQRqIQELIAMgCkkNAAsLCw==' }/*inwasm#459f9e1bfb80b1a8:rdef-end:"qoi_decode"*/);
++
++const enum P8 {
++  DST_P = 1024
++}
++
++/**
++ * QOI decoder (wasm path).
++ */
++export class QoiDecoder {
++  public keepSize: number;
++  public width = 0;
++  public height = 0;
++  private _inst: WebAssembly.Instance | null = null;
++  private _mem: WebAssembly.Memory | null = null;
++  private _d: Uint8Array | null = null;
++
++  constructor(keepSize: number) {
++    this.keepSize = keepSize;
++  }
++
++  decode(d: Uint8Array): Uint8Array {
++    this.width = d[4] << 24 | d[5] << 16 | d[6] << 8 | d[7];
++    this.height = d[8] << 24 | d[9] << 16 | d[10] << 8 | d[11];
++    const pixels = this.width * this.height;
++    const ib = pixels * 4;
++    const dl = d.length;
++    // memory layout: decoded output first, encoded source placed at the end
++    const bytes = Math.max(ib, dl) + (Math.min(ib, dl) >> 1) + 4096;
++    if (!this._inst) {
++      if (!wasmQoiDecode) {
++        throw new Error('WebAssembly unavailable');
++      }
++      this._mem = new WebAssembly.Memory({ initial: Math.ceil(bytes / 65536) });
++      this._inst = wasmQoiDecode({ env: { memory: this._mem } });
++    } else if (this._mem!.buffer.byteLength < bytes) {
++      this._mem!.grow(Math.ceil((bytes - this._mem!.buffer.byteLength) / 65536));
++      this._d = null;
++    }
++    if (!this._d) {
++      this._d = new Uint8Array(this._mem!.buffer);
++    }
++    // put src data at the end of memory, also align to 256
++    const chunkP = (this._mem!.buffer.byteLength - dl) & ~0xFF;
++    this._d.set(d, chunkP);
++    (this._inst.exports as any).dec(chunkP, dl, pixels);
++    return this._d.subarray(P8.DST_P, P8.DST_P + ib);
++  }
++
++  release(): void {
++    if (!this._inst) {
++      return;
++    }
++    if (this._mem!.buffer.byteLength > this.keepSize) {
++      this._inst = this._d = this._mem = null;
++    }
++  }
++}
+diff --git "a/src/wasm-parts/inwasm-guard.ts" "b/src/wasm-parts/inwasm-guard.ts"
+new file mode 100644
+index 0000000..410d205
+--- /dev/null
++++ "b/src/wasm-parts/inwasm-guard.ts"
+@@ -0,0 +1,51 @@
++/**
++ * Copyright (c) 2023, 2026 The xterm.js authors.
++ * @license MIT
++ *
++ * Vendored from `inwasm-runtime` (MIT, Joerg Breitbart) with a load-time guard:
++ * the published wasm part modules call `InWasm(...)` at module top level,
++ * which dereferences the `WebAssembly` global and throws a `ReferenceError`
++ * on hosts without WebAssembly (Electron-OH). This copy keeps the factory
++ * lazily guarded so the addon module graph stays importable everywhere,
++ * while hosts with WebAssembly keep the fast native decode path.
++ */
++
++function decodeBase64(s: string): Uint8Array<ArrayBuffer> {
++  const fromBase64 = (Uint8Array as unknown as { fromBase64?: (s: string) => Uint8Array<ArrayBuffer> }).fromBase64;
++  if (typeof fromBase64 === 'function') {
++    return fromBase64.call(Uint8Array, s);
++  }
++  const BufferCtor = (globalThis as unknown as { Buffer?: { from(s: string, enc: string): Uint8Array } }).Buffer;
++  if (BufferCtor) {
++    return new Uint8Array(BufferCtor.from(s, 'base64'));
++  }
++  const b = atob(s);
++  const r = new Uint8Array(b.length);
++  for (let i = 0; i < r.length; ++i) {
++    r[i] = b.charCodeAt(i);
++  }
++  return r;
++}
++
++export type WasmInstanceFactory = (env: WebAssembly.Imports) => WebAssembly.Instance;
++
++/**
++ * Mirrors `InWasm` from inwasm-runtime for the `INSTANCE` + sync shape
++ * (`{s:1, t:0}`) used by the wasm parts vendored below, but returns `null`
++ * instead of throwing when WebAssembly is not available.
++ */
++export function guardedInWasm(def: { s?: number; t?: number; d: string }): WasmInstanceFactory | null {
++  if (def.t !== 0 || def.s !== 1) {
++    // Unsupported definition shape - stay safe, only the known shapes are vendored.
++    return null;
++  }
++  if (typeof WebAssembly !== 'object' || WebAssembly === null) {
++    return null;
++  }
++  let bytes: Uint8Array<ArrayBuffer> | undefined;
++  let module: WebAssembly.Module | undefined;
++  return (env: WebAssembly.Imports): WebAssembly.Instance => {
++    module = module || new WebAssembly.Module(bytes || (bytes = decodeBase64(def.d)));
++    return new WebAssembly.Instance(module, env);
++  };
++}
+
