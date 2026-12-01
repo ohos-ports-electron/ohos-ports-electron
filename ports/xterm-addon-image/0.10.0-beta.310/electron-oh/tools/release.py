@@ -158,6 +158,11 @@ def publish(bundle):
         require(current is not None, 'published package not visible')
     raw = get(current['dist']['tarball'])
     require(raw is not None and hashlib.sha256(raw).hexdigest() == manifest['sha256'], 'registry tarball changed frozen bytes')
+    # npm publish --tag beta only writes beta; the @ohos-ports-electron channel
+    # requires latest and beta on the same frozen version. Re-point both with the
+    # job's OIDC-authenticated npm identity (idempotent for already-published).
+    for tag in REQUIRED_TAGS:
+        subprocess.run([npm_cmd(), 'dist-tag', 'add', NAME + '@' + VERSION, tag], check=True)
     package = json.loads(get(REGISTRY + urllib.parse.quote(NAME, safe='')))
     for tag in REQUIRED_TAGS:
         require(package['dist-tags'].get(tag) == VERSION, 'required dist-tag not on target version: ' + tag)
