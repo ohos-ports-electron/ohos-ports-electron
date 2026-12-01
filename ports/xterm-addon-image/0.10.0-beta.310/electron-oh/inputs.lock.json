@@ -1,0 +1,48 @@
+{
+    "schemaVersion":  1,
+    "baseline":  {
+                     "name":  "@xterm/addon-image",
+                     "version":  "0.10.0-beta.310",
+                     "url":  "https://registry.npmjs.org/@xterm/addon-image/-/addon-image-0.10.0-beta.310.tgz",
+                     "sha256":  "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+                     "integrity":  "sha512-8fzgYV7HC9iWlw8ChZgnPmCXeBoYkC3Kyo9C0vyOQWD7Cm/bebKNNWhzNlDt5Qxbv+UBPbgkcO4i3dTYnggkRw==",
+                     "commit":  "991857a1b1cacf06f9531ba74a6e927a7a6398bb",
+                     "fileCount":  21
+                 },
+    "candidate":  {
+                      "name":  "@ohos-ports-electron/xterm-addon-image",
+                      "version":  "0.10.0-beta.310-electron-oh.0",
+                      "sha256":  "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+                      "integrity":  "sha512-Fp56jJp3u/TV/U4q4wLNyn2Nr0ahkRoD2qm0EW+bMAbk4mj8y4uFyVFa6NmPdgXbaOgbC9Fli1mHBvJGKrYAgw==",
+                      "archiveUrl":  "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/xterm-addon-image-evidence-0.10.0-beta.310-electron-oh.0/%40ohos-ports-electron-xterm-addon-image-0.10.0-beta.310-electron-oh.0.tgz"
+                  },
+    "patches":  [
+                    {
+                        "file":  "patchs/0001-addon-image-host-adaptive-js-decoder-fallback.patch",
+                        "sha256":  "30cc44d85515219d8977e5dccd79e74659f16db5ce71eef110052c42fe7e07bf",
+                        "base":  "991857a1b1cacf06f9531ba74a6e927a7a6398bb",
+                        "layout":  "npm package root (src/...)"
+                    }
+                ],
+    "overlay":  {
+                    "directory":  "electron-oh/overlay/lib",
+                    "files":  {
+                                  "addon-image.js":  "4aa4ae9f89340a7c4cedb5c792175b3c746744bfd5c49ac199574471825440c3",
+                                  "addon-image.js.map":  "fa20d04909f9fc44a3c756e65815e8ebe9bb38beeaf644f26f07174001aa86f6",
+                                  "addon-image.mjs":  "98d578b8fac86fcc7a61eef6f9a5be9157f4af8b93279be7eaeffecae31809d1",
+                                  "addon-image.mjs.map":  "393b78e4d0e6cc50e40f34092b802ee16b958d71dd561536db1b9a499f44234e"
+                              }
+                },
+    "readmeSha256":  "87374f4a0cdba27e0b2bef5185a5360b843d17fa58148f5bb216033c1a68df5c",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+                       "directory":  "ports/xterm-addon-image/0.10.0-beta.310"
+                   },
+    "requiredDistTags":  [
+                             "latest",
+                             "beta"
+                         ],
+    "upstreamName":  "@xterm/addon-image",
+    "distTag":  "beta"
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "status": "ready",
+  "candidateSha256": "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+  "baselineSha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+  "candidate": {
+    "name": "@ohos-ports-electron/xterm-addon-image",
+    "version": "0.10.0-beta.310-electron-oh.0",
+    "integrity": "sha512-Fp56jJp3u/TV/U4q4wLNyn2Nr0ahkRoD2qm0EW+bMAbk4mj8y4uFyVFa6NmPdgXbaOgbC9Fli1mHBvJGKrYAgw=="
+  },
+  "baseline": {
+    "name": "@xterm/addon-image",
+    "version": "0.10.0-beta.310",
+    "commit": "991857a1b1cacf06f9531ba74a6e927a7a6398bb",
+    "sha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+    "integrity": "sha512-8fzgYV7HC9iWlw8ChZgnPmCXeBoYkC3Kyo9C0vyOQWD7Cm/bebKNNWhzNlDt5Qxbv+UBPbgkcO4i3dTYnggkRw=="
+  },
+  "targets": {
+    "node": {
+      "baseline": {
+        "status": "failed",
+        "packageSha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+        "coldStarts": 2,
+        "reportPath": "reports/baseline/node/report.json",
+        "reportSha256": "0eb125bfbf5e79f848fd037e5caeea866ba373b77ef6d486077f80418e8f8f9e"
+      },
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/node/report.json",
+        "reportSha256": "d07b2e1339acca03cad88208fce7b251ad5cdbd5c538c73fcdb33255952b60e2"
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "status": "failed",
+        "packageSha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+        "coldStarts": 2,
+        "reportPath": "reports/baseline/electron34/report.json",
+        "reportSha256": "dc0b043f127c1357fda2271c711afc6c6cf37e5d893b79d48c1e3cae9e140c9d"
+      },
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/electron34/report.json",
+        "reportSha256": "abb120044a5b4684602174de32921f1e91a5e5f91132218f0c4f13ef5abdd878"
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "status": "failed",
+        "packageSha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+        "coldStarts": 2,
+        "reportPath": "reports/baseline/electron37/report.json",
+        "reportSha256": "3dd878b98a37ba1b3b4aa53794fbe460ebbb0c1404715e45af7d71199f6e9fd5"
+      },
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/electron37/report.json",
+        "reportSha256": "26ddad3aa75b6afdc9d1286816537034346b0665f9b45ef8db4d47b2c98682b5"
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "status": "failed",
+        "packageSha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+        "coldStarts": 2,
+        "reportPath": "reports/baseline/electron40/report.json",
+        "reportSha256": "0b68510dd08fd9443349d134563f5d3df19bd302f1c24c1e585b0594e65ad562"
+      },
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/electron40/report.json",
+        "reportSha256": "c93dc35eaa290122bbab0c899f47acfc2ed1a590aa2f1716d23d0cfa61e9ab4d"
+      }
+    }
+  },
+  "device": {
+    "id": "3BT0124718000064",
+    "class": "HAD-W32",
+    "os": "OpenHarmony-7.0.0.109",
+    "software": "HAD-W24 7.0.0.115(SP11C00E100R13P5)",
+    "api": 26,
+    "arch": "aarch64"
+  },
+  "note": "Baseline reports are intentionally failed on WebAssembly-less hosts; candidate reports are passed on all required roles. Full reports live in the single-library project reports/ tree."
+}

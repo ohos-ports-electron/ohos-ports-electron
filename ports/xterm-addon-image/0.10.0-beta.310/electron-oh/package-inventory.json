@@ -1,0 +1,53 @@
+{
+  "name": "@ohos-ports-electron/xterm-addon-image",
+  "version": "0.10.0-beta.310-electron-oh.0",
+  "sha256": "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
+  "integrity": "sha512-Fp56jJp3u/TV/U4q4wLNyn2Nr0ahkRoD2qm0EW+bMAbk4mj8y4uFyVFa6NmPdgXbaOgbC9Fli1mHBvJGKrYAgw==",
+  "fileCount": 29,
+  "baseline": {
+    "name": "@xterm/addon-image",
+    "version": "0.10.0-beta.310",
+    "sha256": "c22bc234515b2d27aa333f6bb6e3ab9c920dfdef730c38c7e8912a5f56cf8a07",
+    "integrity": "sha512-8fzgYV7HC9iWlw8ChZgnPmCXeBoYkC3Kyo9C0vyOQWD7Cm/bebKNNWhzNlDt5Qxbv+UBPbgkcO4i3dTYnggkRw==",
+    "commit": "991857a1b1cacf06f9531ba74a6e927a7a6398bb"
+  },
+  "patch": [
+    {
+      "file": "patchs/0001-addon-image-host-adaptive-js-decoder-fallback.patch",
+      "sha256": "30cc44d85515219d8977e5dccd79e74659f16db5ce71eef110052c42fe7e07bf",
+      "base": "991857a1b1cacf06f9531ba74a6e927a7a6398bb",
+      "layout": "npm package root (src/...)"
+    }
+  ],
+  "files": {
+    "lib/addon-image.js": "4aa4ae9f89340a7c4cedb5c792175b3c746744bfd5c49ac199574471825440c3",
+    "lib/addon-image.js.map": "fa20d04909f9fc44a3c756e65815e8ebe9bb38beeaf644f26f07174001aa86f6",
+    "lib/addon-image.mjs": "98d578b8fac86fcc7a61eef6f9a5be9157f4af8b93279be7eaeffecae31809d1",
+    "lib/addon-image.mjs.map": "393b78e4d0e6cc50e40f34092b802ee16b958d71dd561536db1b9a499f44234e",
+    "LICENSE": "00994f891153ba5d613e2b838a9ad2f47d4484070cb594b46efc547ebea5ca05",
+    "package.json": "3feeb3689779e41b6d0537cf5641bbe16f9fe39eb9dc336d99dc5f09ed3da599",
+    "README.md": "87374f4a0cdba27e0b2bef5185a5360b843d17fa58148f5bb216033c1a68df5c",
+    "README.upstream.md": "3f3407e3bf754bebf9b8a21d9ca4f9366d318bebb2b1b80b473ffc5f49f4b827",
+    "src/decoders.ts": "4d3b3995fcaf21df9d460e7237fbb7c80b0d4f959fe5818ad7c7fab0621d83ca",
+    "src/IIPHandler.ts": "069b26068d4e81e381aaf3564b2d444511e1507d6f2ee1c0a33a0c6dfc47dad2",
+    "src/IIPHeaderParser.ts": "291c8ec729a6050666e3fc9a29ac0cb7f92c2159772a5ed21b2e5173fd141657",
+    "src/IIPImageStorage.ts": "a5437acfc61bb21299abe2f4eeb2c56df487c55d08b0665af385a62dab32ee11",
+    "src/IIPMetrics.ts": "1307c2553db371e902bc15c29cd2a8e315ef302dd3a81716f7d669bb3b40205f",
+    "src/ImageAddon.ts": "1853a303a6684f94d04e0ffdf51e919cdcdf20818b91b36f62748a2cad11e32b",
+    "src/ImageRenderer.ts": "a1f75b93511fcbc591f6bc9d6e257befa53fcd6a56dfeb03d7cb2ec03c0fb3cb",
+    "src/ImageStorage.ts": "12529d497a6d26aa8c2ea83cf282b28e8b4c45c3e3dee8daaa3a73db15864308",
+    "src/js-decoders/Base64Decoder.ts": "0e6ac93cc4fcc73ecdbbda331ceaeb8acc5199135570b68d80a122851ba33258",
+    "src/js-decoders/QoiDecoder.ts": "bdc005bf50cb41f39687cdbcad882193dc7783102cac1c667d1d17e24ea15231",
+    "src/js-decoders/SixelDecoder.ts": "4a5b9f9aaa0cf91f40222fcd0a664b0637cc720b2e861419ae66ec45840c7601",
+    "src/kitty/KittyGraphicsHandler.ts": "e7b90b78344bf0ae9fd223cf611e70ccf020153e66bea8ed3bbeda70be5e06f5",
+    "src/kitty/KittyGraphicsTypes.ts": "617fdd374dc28537b6c697274573eed8478239fc4556fc324c29512490b7a233",
+    "src/kitty/KittyImageStorage.ts": "6b302145740dbad3ca6bf3c74fad0eb674f1109a1e10bdd8f45ec3ebfc7996e6",
+    "src/SixelHandler.ts": "c855760a064ccd2f78d1d7a6624c23ba0a6f95d11b9ff0993a3c4b4571773408",
+    "src/SixelImageStorage.ts": "489004955d02e36a0d7687bfa31d0e4e75b616d54aa08599a82062bd20b67713",
+    "src/Types.ts": "0d873351f2c6515564d72da4fe88d440f2070f62afb7e4681feb8f020a060ed4",
+    "src/wasm-parts/Base64Decoder.ts": "58ef948becbef5ad4e7d7deb1c9bc15c82e79d0bcbb866f6060a87a3b8f47b78",
+    "src/wasm-parts/inwasm-guard.ts": "f6b4819fc44614836c0b398d597d4a5d91d79786a3243ca3bee8d641d5b434ca",
+    "src/wasm-parts/QoiDecoder.ts": "31136d994a10b613841eae9ac48774a1162c0315a13ce88e6577a617bee27e2b",
+    "typings/addon-image.d.ts": "d54a3a09bb20544c14317c2aae0af116b9d0dddf21ae6a27e58f4f65e49b6534"
+  }
+}
