@@ -1,0 +1,116 @@
+name: nut-js-fork build and npm publish
+
+on:
+  pull_request:
+    paths:
+      - 'ports/nut-js-fork/**'
+      - '.github/workflows/nut-js-fork-electron-oh.yml'
+      - '.github/workflows/ci.yml'
+      - 'docs/RELEASING.md'
+  push:
+    branches: [main]
+    paths:
+      - 'ports/nut-js-fork/**'
+      - '.github/workflows/nut-js-fork-electron-oh.yml'
+      - '.github/workflows/ci.yml'
+      - 'docs/RELEASING.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nut-js-fork-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PORT: ports/nut-js-fork/4.2.6
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download locked baseline npm tarball
+        run: |
+          curl -fsSL "$BASELINE_URL" -o "$RUNNER_TEMP/baseline.tgz"
+          echo "$BASELINE_SHA  $RUNNER_TEMP/baseline.tgz" | sha256sum -c -
+        env:
+          BASELINE_URL: https://registry.npmjs.org/@nut-tree-fork/nut-js/-/nut-js-4.2.6.tgz
+          BASELINE_SHA: d7c7bfc56abb75e3a5491c97e92b584e156029ea39c44791521ae5f606530cfc
+      - name: Build the frozen candidate once and bind the current recipe
+        run: |
+          bash "$PORT/build.sh" --output "$RUNNER_TEMP/bundle" --archive "$RUNNER_TEMP/baseline.tgz"
+          python3 "$PORT/electron-oh/tests/release-contract.py" --bundle "$RUNNER_TEMP/bundle"
+          python3 "$PORT/electron-oh/tools/release.py" bind --bundle "$RUNNER_TEMP/bundle"
+          python3 "$PORT/electron-oh/tools/release.py" verify --bundle "$RUNNER_TEMP/bundle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nut-js-fork-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+          if-no-files-found: error
+          retention-days: 30
+
+  compatibility:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20.18.1', '22.17.0', '24.11.1', '24.13.0']
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nut-js-fork-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+      - name: Install and run the host identity regression on the same tgz
+        run: python3 "$PORT/electron-oh/tools/release.py" host --bundle "$RUNNER_TEMP/bundle"
+
+  publish:
+    needs: [build, compatibility]
+    if: >-
+      github.repository == 'ohos-ports-electron/ohos-ports-electron' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.13.0'
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --global npm@11.21.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: nut-js-fork-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+      - name: Publish frozen bytes and verify latest and beta tags
+        env:
+          ENABLE_ELECTRON_OH_PUBLISH: '1'
+          ELECTRON_OH_BUNDLE: ${{ runner.temp }}/bundle
+          GITHUB_ENVIRONMENT: npm-publish
+        run: bash "$PORT/publish.sh"

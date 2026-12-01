@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "@nut-tree-fork/nut-js",
+  "upstreamVersion": "4.2.6",
+  "baseline": {
+    "name": "@nut-tree-fork/nut-js",
+    "version": "4.2.6",
+    "url": "https://registry.npmjs.org/@nut-tree-fork/nut-js/-/nut-js-4.2.6.tgz",
+    "sha256": "d7c7bfc56abb75e3a5491c97e92b584e156029ea39c44791521ae5f606530cfc",
+    "integrity": "sha512-aI/WCX7gE1HFGPH3EZP/UWqpNMM1NMoM/EkXqp7pKMgXFCi8e5+o5p+jd/QOYpmALv9bQg7+s69nI7FONbMqDg==",
+    "commit": "0bcbcdc6d080c0fe007b8000a3915d4461a7685d"
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/nut-js-fork",
+    "version": "4.2.6-electron-oh.0",
+    "sha256": "9bcc738f4ddc8e932099908fce0b2e52e6efca1b57b743a0236682a97114ab0f",
+    "integrity": "sha512-nzQB6yYZ1W5cAul1Y4HfjFtx1hpJyAKKzXQk74jRGiT3CpPYQKwqSsO+FDKJsZi+w9JQkkL6rAqobUqqUShLxA==",
+    "archiveUrl": "https://registry.npmjs.org/@ohos-ports-electron/nut-js-fork/-/nut-js-fork-4.2.6-electron-oh.0.tgz"
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-native-provider.patch",
+      "sha256": "23f9fc7c407998e248ebb8075136a03a7277dd750d7b17239222b60dc023ad3d",
+      "base": "0bcbcdc6d080c0fe007b8000a3915d4461a7685d",
+      "layout": "monorepo source tree (core/, providers/) - provenance record; applied to source, not npm package root"
+    }
+  ],
+  "nativeAbi": {
+    "node": "1783e5fb4fabffbf3cdbcc3e52ccb2b6c9f17d5d8c2cd1ea31f859af643e3d6d",
+    "electron-oh": "56d196f2ffeb8b5a6d0e446e2581bccfd10dcc5e4559e135b8d4dd42d0f2693a"
+  },
+  "readmeSha256": "95579f0d70a0380c5b7a109de34eb247920f30b70a35a8798607dd016727de58",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/nut-js-fork/4.2.6"
+  },
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "distTag": "beta"
+}

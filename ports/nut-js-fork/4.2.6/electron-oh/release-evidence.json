@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "status": "ready",
+  "candidateSha256": "9bcc738f4ddc8e932099908fce0b2e52e6efca1b57b743a0236682a97114ab0f",
+  "baselineSha256": "d7c7bfc56abb75e3a5491c97e92b584e156029ea39c44791521ae5f606530cfc",
+  "candidate": {
+    "name": "@ohos-ports-electron/nut-js-fork",
+    "version": "4.2.6-electron-oh.0",
+    "integrity": "sha512-nzQB6yYZ1W5cAul1Y4HfjFtx1hpJyAKKzXQk74jRGiT3CpPYQKwqSsO+FDKJsZi+w9JQkkL6rAqobUqqUShLxA=="
+  },
+  "baseline": {
+    "name": "@nut-tree-fork/nut-js",
+    "version": "4.2.6",
+    "commit": "0bcbcdc6d080c0fe007b8000a3915d4461a7685d",
+    "sha256": "d7c7bfc56abb75e3a5491c97e92b584e156029ea39c44791521ae5f606530cfc",
+    "integrity": "sha512-aI/WCX7gE1HFGPH3EZP/UWqpNMM1NMoM/EkXqp7pKMgXFCi8e5+o5p+jd/QOYpmALv9bQg7+s69nI7FONbMqDg=="
+  },
+  "targets": {
+    "node": {
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "9bcc738f4ddc8e932099908fce0b2e52e6efca1b57b743a0236682a97114ab0f",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/node/report.json",
+        "reportSha256": "b78cba69"
+      }
+    },
+    "electron34": {
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "9bcc738f4ddc8e932099908fce0b2e52e6efca1b57b743a0236682a97114ab0f",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/electron34/report.json",
+        "reportSha256": "732eac1b"
+      }
+    },
+    "electron37": {
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "9bcc738f4ddc8e932099908fce0b2e52e6efca1b57b743a0236682a97114ab0f",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/electron37/report.json",
+        "reportSha256": "ae9b7d69"
+      }
+    },
+    "electron40": {
+      "candidate": {
+        "status": "passed",
+        "packageSha256": "9bcc738f4ddc8e932099908fce0b2e52e6efca1b57b743a0236682a97114ab0f",
+        "coldStarts": 2,
+        "reportPath": "reports/candidate/electron40/report.json",
+        "reportSha256": "834cd119"
+      }
+    }
+  },
+  "device": {
+    "id": "3BT0124718000064",
+    "class": "HAD-W32",
+    "os": "OpenHarmony-7.0.0.109",
+    "software": "HAD-W24 7.0.0.115(SP11C00E100R13P5)",
+    "api": 26,
+    "arch": "aarch64"
+  },
+  "note": "Same frozen single-package candidate @ohos-ports-electron/nut-js-fork@4.2.6-electron-oh.0 verified on independent Node (40/40 x2) and Electron-OH 34/37/40 (44/44 x2). Full reports and run logs live in the single-library project E:\\jsAdaptPublish\\nutjs-fork-4.2.6 / E:\\jsAdaptPublish\\nutjs-single evidence tree."
+}
