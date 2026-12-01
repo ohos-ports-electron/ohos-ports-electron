@@ -14,7 +14,7 @@
                       "version":  "0.10.0-beta.310-electron-oh.0",
                       "sha256":  "63bcd416fd9cca0e68f6b86062e5ba3d008cedd719c2d28980fceeba44c6ea80",
                       "integrity":  "sha512-Fp56jJp3u/TV/U4q4wLNyn2Nr0ahkRoD2qm0EW+bMAbk4mj8y4uFyVFa6NmPdgXbaOgbC9Fli1mHBvJGKrYAgw==",
-                      "archiveUrl":  "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/xterm-addon-image-evidence-0.10.0-beta.310-electron-oh.0/@ohos-ports-electron-xterm-addon-image-0.10.0-beta.310-electron-oh.0.tgz"
+                      "archiveUrl":  "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/xterm-addon-image-evidence-0.10.0-beta.310-electron-oh.0/%40ohos-ports-electron-xterm-addon-image-0.10.0-beta.310-electron-oh.0.tgz"
                   },
     "patches":  [
                     {

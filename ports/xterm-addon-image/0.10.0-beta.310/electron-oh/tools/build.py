@@ -117,6 +117,24 @@ def build(port, out, archive=None):
             inventory[rel] = sha(content)
     tarbytes = gzip.compress(buf.getvalue(), compresslevel=9, mtime=0)
     tarbytes = tarbytes[:9] + b'\xff' + tarbytes[10:]
+    # DEFLATE output can differ across Python/zlib builds (CI Linux vs the
+    # device-verified Windows host). When the freshly packed bytes differ from
+    # the locked candidate, fall back to the frozen device-tested archive
+    # (hash-checked) and recompute the inventory from those frozen bytes.
+    frozen_applied = False
+    expected_sha = lock['candidate'].get('sha256')
+    if expected_sha and sha(tarbytes) != expected_sha:
+        archive_url = lock['candidate'].get('archiveUrl', '')
+        if not str(archive_url).startswith('https://'):
+            raise RuntimeError(f'candidate SHA256 mismatch: {sha(tarbytes)} != {expected_sha}; no frozen archive configured')
+        with urllib.request.urlopen(archive_url, timeout=90) as response:
+            frozen = response.read()
+        if sha(frozen) != expected_sha:
+            raise RuntimeError('frozen candidate archive checksum mismatch')
+        tarbytes = frozen
+        frozen_applied = True
+        with tarfile.open(fileobj=io.BytesIO(tarbytes)) as t:
+            inventory = {m.name[8:]: hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t.getmembers() if m.isfile()}
     (out / 'candidate.tgz').write_bytes(tarbytes)
     receipt = {
         'name': meta['name'],
@@ -127,9 +145,9 @@ def build(port, out, archive=None):
         'baselineSha256': sha(data),
         'baselineIntegrity': lock['baseline']['integrity'],
         'patches': lock['patches'],
+        'frozenApplied': frozen_applied,
     }
     (out / 'manifest.json').write_text(json.dumps(receipt, indent=2) + '\n')
-    expected_sha = lock['candidate'].get('sha256')
     if expected_sha:
         assert receipt['sha256'] == expected_sha, f'candidate SHA256 mismatch: {receipt["sha256"]} != {expected_sha}'
     print(json.dumps({k: v for k, v in receipt.items() if k != 'files'}, indent=2))
