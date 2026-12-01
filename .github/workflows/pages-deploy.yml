@@ -7,7 +7,7 @@ on:
       - 'docs/**'
       - '.github/workflows/pages-deploy.yml'
   workflow_run:
-    # 发布类 workflow 在 main 上成功完成后立即刷新站点数据，新包无需等待每日定时同步
+    # 鍙戝竷绫?workflow 鍦?main 涓婃垚鍔熷畬鎴愬悗绔嬪嵆鍒锋柊绔欑偣鏁版嵁锛屾柊鍖呮棤闇€绛夊緟姣忔棩瀹氭椂鍚屾
     workflows:
       - 'vscode-deviceid build and npm publish'
       - 'onnxruntime-node build and npm publish'
@@ -48,9 +48,10 @@ on:
       - 'vue build and npm publish'
       - 'typeorm build and npm publish'
       - 'xterm-addon-clipboard build and npm publish'
+      - 'xterm-addon-image build and npm publish'
     types: [completed]
   schedule:
-    # 每天北京时间凌晨 2:17（UTC 18:17），实际运行时间由 GitHub 调度。
+    # 姣忓ぉ鍖椾含鏃堕棿鍑屾櫒 2:17锛圲TC 18:17锛夛紝瀹為檯杩愯鏃堕棿鐢?GitHub 璋冨害銆?
     - cron: '17 18 * * *'
   workflow_dispatch:
 
