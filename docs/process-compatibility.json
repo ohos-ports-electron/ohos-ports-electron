@@ -652,5 +652,24 @@
       "ports/windows-foreground-love/0.6.1/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-11-10"
+  },
+  "@ohos-ports-electron/nut-js-fork": {
+    "version": "4.2.6-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有独立 Node 与 Electron 主进程真机验收记录（node 40/40、e34/37/40 44/44，各两次冷启动）；Electron 版本及宿主接入条件见证据。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "原生桌面自动化（键鼠注入/剪贴板/屏幕）依赖主进程与 OHOS native libnut-ohos；渲染页面不直接调用。",
+    "evidence": [
+      "ports/nut-js-fork/4.2.6/electron-oh/release-evidence.json",
+      "ports/nut-js-fork/4.2.6/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-02"
   }
 }
