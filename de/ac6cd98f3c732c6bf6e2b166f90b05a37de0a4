@@ -1,0 +1,27 @@
+ports/better-sqlite3-multiple-ciphers/13.2.0/electron-oh/tools/build.py
+  s_dfd5210ee203b6::t_2f00e76b1bda5c 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "deac6cd98f3c732c6bf6e2b166f90b05a37de0a4",
+  "prompts": {},
+  "humans": {
+    "h_3643ac0a69b953": {
+      "author": "mzsylr <mazheng20@huawei.com>"
+    }
+  },
+  "sessions": {
+    "s_dfd5210ee203b6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23fde-2972-77e3-b3c2-74e6dbe2a838",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 0,
+      "total_deletions": 0,
+      "overridden_lines": 0
+    }
+  }
+}
