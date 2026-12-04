@@ -27,7 +27,7 @@ with tarfile.open(fileobj=raw,mode='w',format=tarfile.USTAR_FORMAT) as tar:
  for f in sorted(tree.rglob('*')):
   if not f.is_file():continue
   rel=f.relative_to(tree).as_posix();files[rel]=sha(f);info=tarfile.TarInfo('package/'+rel);info.size=f.stat().st_size;info.mode=0o644;info.mtime=0;tar.addfile(info,io.BytesIO(f.read_bytes()))
-tgz=gzip.compress(raw.getvalue(),compresslevel=9,mtime=0);(O/'candidate.tgz').write_bytes(tgz)
+tgz=gzip.compress(raw.getvalue(),compresslevel=9,mtime=0);tgz=tgz[:9]+b'\xff'+tgz[10:];(O/'candidate.tgz').write_bytes(tgz)
 receipt={'path':'candidate.tgz','sha256':hashlib.sha256(tgz).hexdigest(),'integrity':'sha512-'+base64.b64encode(hashlib.sha512(tgz).digest()).decode(),'packageFiles':files}
 assert receipt['sha256']==lock['candidate']['sha256'] and receipt['integrity']==lock['candidate']['integrity'], 'frozen candidate mismatch'
 assert receipt['packageFiles']==json.loads((E/'package-inventory.json').read_text()), 'frozen file inventory mismatch'
