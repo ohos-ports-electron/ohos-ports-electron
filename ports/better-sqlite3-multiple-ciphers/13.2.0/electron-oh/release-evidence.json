@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "candidateSha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "667a7f23fbae0237128800a025b362b0bac6974c33d897afd0c4342967ec4e08",
+        "packageSha256": "dba57692448288c8fbab8a31c055e1aecd3f72d6bd88e4e571237e4b77e269ab",
+        "coldStarts": [
+          {
+            "pid": 64757,
+            "runId": "bs3mc-1796370165165-64757-3d2e137d",
+            "pass": 1,
+            "total": 25
+          },
+          {
+            "pid": 64835,
+            "runId": "bs3mc-1796370167141-64835-23e3528d",
+            "pass": 1,
+            "total": 25
+          }
+        ]
+      },
+      "candidate": {
+        "reportSha256": "757c872f97137787dbc6cb16ec2337444cf0635c46e6063cdb9d4a3a69817840",
+        "packageSha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+        "coldStarts": [
+          {
+            "pid": 65510,
+            "runId": "bs3mc-1796370223831-65510-d0b0c947",
+            "pass": 25,
+            "total": 25
+          },
+          {
+            "pid": 376,
+            "runId": "bs3mc-1796370226876-376-7d48da41",
+            "pass": 25,
+            "total": 25
+          }
+        ]
+      }
+    },
+    "electron25": {
+      "baseline": {
+        "reportSha256": "f338f5a04857100cf42924a184c36fe5c4ba585a2d6c235b255a5cfd20376c40",
+        "packageSha256": "dba57692448288c8fbab8a31c055e1aecd3f72d6bd88e4e571237e4b77e269ab",
+        "coldStarts": [
+          {
+            "pid": 62307,
+            "runId": "bs3mc-1796370065014-62307-46189520",
+            "pass": 1,
+            "total": 25
+          },
+          {
+            "pid": 62374,
+            "runId": "bs3mc-1796370067056-62374-cb73742c",
+            "pass": 1,
+            "total": 25
+          }
+        ]
+      },
+      "candidate": {
+        "reportSha256": "e7931f78fe17cb7ca20f2324fdc0e6a45c249fdd1ce72acd2cae25795f65fe4e",
+        "packageSha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+        "coldStarts": [
+          {
+            "pid": 63622,
+            "runId": "bs3mc-1796370106485-63622-2d785d37",
+            "pass": 25,
+            "total": 25
+          },
+          {
+            "pid": 63682,
+            "runId": "bs3mc-1796370109604-63682-78952d5c",
+            "pass": 25,
+            "total": 25
+          }
+        ]
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "48e26a247b3ef188501ed2f97571dc058e35d9f82ef87d4b894cb37f16ac15bd",
+        "packageSha256": "dba57692448288c8fbab8a31c055e1aecd3f72d6bd88e4e571237e4b77e269ab",
+        "coldStarts": [
+          {
+            "pid": 59505,
+            "runId": "bs3mc-1796369983825-59505-5c9de0e8",
+            "pass": 1,
+            "total": 25
+          },
+          {
+            "pid": 59597,
+            "runId": "bs3mc-1796369985815-59597-3cc69a38",
+            "pass": 1,
+            "total": 25
+          }
+        ]
+      },
+      "candidate": {
+        "reportSha256": "5249f32338a621e6caf1a3e73f5fa6128cc9bbcc227efcd46315a26bb252ed7a",
+        "packageSha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+        "coldStarts": [
+          {
+            "pid": 60529,
+            "runId": "bs3mc-1796370013950-60529-0b469fb8",
+            "pass": 25,
+            "total": 25
+          },
+          {
+            "pid": 60613,
+            "runId": "bs3mc-1796370017258-60613-45ab6400",
+            "pass": 25,
+            "total": 25
+          }
+        ]
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "483b9b4d2c9e8c57d952bbbcdde13ac250fbb044526338612de7f53f7dc74fbd",
+        "packageSha256": "dba57692448288c8fbab8a31c055e1aecd3f72d6bd88e4e571237e4b77e269ab",
+        "coldStarts": [
+          {
+            "pid": 59976,
+            "runId": "bs3mc-1796369998697-59976-6651bdc9",
+            "pass": 1,
+            "total": 25
+          },
+          {
+            "pid": 60086,
+            "runId": "bs3mc-1796370000721-60086-2bf65fcc",
+            "pass": 1,
+            "total": 25
+          }
+        ]
+      },
+      "candidate": {
+        "reportSha256": "23633cfdaaa83f2d3de25e07a6a41a47349ae7413e3f8d14bed631108e961f38",
+        "packageSha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+        "coldStarts": [
+          {
+            "pid": 61198,
+            "runId": "bs3mc-1796370031944-61198-a7a03a1f",
+            "pass": 25,
+            "total": 25
+          },
+          {
+            "pid": 61299,
+            "runId": "bs3mc-1796370035134-61299-44878ba4",
+            "pass": 25,
+            "total": 25
+          }
+        ]
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "184433e75d6037ea7a61207087450b1b618ab4fe3cab21edc76c747af78c403c",
+        "packageSha256": "dba57692448288c8fbab8a31c055e1aecd3f72d6bd88e4e571237e4b77e269ab",
+        "coldStarts": [
+          {
+            "pid": 61816,
+            "runId": "bs3mc-1796370050564-61816-9b5e610f",
+            "pass": 1,
+            "total": 25
+          },
+          {
+            "pid": 61877,
+            "runId": "bs3mc-1796370052560-61877-c537f321",
+            "pass": 1,
+            "total": 25
+          }
+        ]
+      },
+      "candidate": {
+        "reportSha256": "9845a763294682d7a5e798daa1b2717fe8fbc76cc06b6fe9b00efad8f8bc5361",
+        "packageSha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+        "coldStarts": [
+          {
+            "pid": 62881,
+            "runId": "bs3mc-1796370089513-62881-706967e6",
+            "pass": 25,
+            "total": 25
+          },
+          {
+            "pid": 63001,
+            "runId": "bs3mc-1796370092733-63001-e80932b0",
+            "pass": 25,
+            "total": 25
+          }
+        ]
+      }
+    }
+  },
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/better-sqlite3-multiple-ciphers-evidence-13.2.0-electron-oh.0/bs3mc-13.2.0-electron-oh.0-device-evidence.tar.gz",
+    "sha256": "f3413778efc0abb27484a96cdd77c70e85ca356bfc17064ae51952bd745a98c7",
+    "fileCount": 174
+  },
+  "scope": "recorded five-target device runs, 25 assertions per cold start; host CI is not fresh device execution"
+}

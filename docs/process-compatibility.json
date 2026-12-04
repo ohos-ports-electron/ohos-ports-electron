@@ -94,22 +94,24 @@
     "reviewed_at": "2026-11-10"
   },
   "@ohos-ports-electron/better-sqlite3-multiple-ciphers": {
-    "version": "13.0.4-beta.0-electron-oh.0",
+    "version": "13.2.0-electron-oh.0",
     "electron": [
+      "25",
+      "34",
       "37",
       "40"
     ],
-    "electron_note": "37/40 成功；34 因 N-API 9 与插件要求 N-API 10 冲突导致真实装载崩溃，排除 34。",
+    "electron_note": "同一 13.2.0 候选已在 Electron-OH 25.3.2 / 34.8.6 / 37.2.0 / 40.0.1 真机双冷启动通过；Node-API 8 原始值引用兼容修复，具体运行时哈希见证据。",
     "main": true,
-    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "main_note": "每个目标两次冷启动、每次 25 项通过；含真实目标安装入口、加密数据库、聚合和 Worker 清理。",
     "renderer": false,
     "renderer_status": "not-applicable",
-    "renderer_note": "加密 SQLite 原生 Node 插件，依赖 N-API 10；普通沙箱渲染页面通过主进程数据库接口访问。",
+    "renderer_note": "加密 SQLite 原生插件在主进程运行；隔离渲染页面通过 IPC 使用数据库，未声明直接 renderer 原生加载支持。",
     "evidence": [
-      "ports/better-sqlite3-multiple-ciphers/13.0.4-beta.0/electron-oh/release-evidence.json",
-      "ports/better-sqlite3-multiple-ciphers/13.0.4-beta.0/electron-oh/PACKAGE_README.md"
+      "ports/better-sqlite3-multiple-ciphers/13.2.0/electron-oh/release-evidence.json",
+      "ports/better-sqlite3-multiple-ciphers/13.2.0/electron-oh/PACKAGE_README.md"
     ],
-    "reviewed_at": "2026-11-10"
+    "reviewed_at": "2026-12-04"
   },
   "@ohos-ports-electron/bytenode": {
     "version": "1.7.0-electron-oh.0",

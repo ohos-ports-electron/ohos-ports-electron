@@ -1,0 +1,104 @@
+--- a/package.json
++++ b/package.json
+@@ -1,12 +1,13 @@
+ {
+-  "name": "better-sqlite3-multiple-ciphers",
+-  "version": "13.2.0",
++  "name": "@ohos-ports-electron/better-sqlite3-multiple-ciphers",
++  "version": "13.2.0-electron-oh.0",
+   "description": "better-sqlite3 with multiple-cipher encryption support",
+-  "homepage": "https://github.com/m4heshd/better-sqlite3-multiple-ciphers",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/better-sqlite3-multiple-ciphers/13.2.0",
+   "author": "Mahesh Bandara Wijerathna (m4heshd) <m4heshd@gmail.com>",
+   "repository": {
+     "type": "git",
+-    "url": "git://github.com/m4heshd/better-sqlite3-multiple-ciphers.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/better-sqlite3-multiple-ciphers/13.2.0"
+   },
+   "main": "lib/index.js",
+   "exports": {
+@@ -31,7 +32,8 @@
+     "src/**/*.[ch]pp",
+     "lib/**",
+     "deps/**",
+-    "prebuilds/**"
++    "prebuilds/**",
++    "install.cjs"
+   ],
+   "gypfile": false,
+   "engines": {
+@@ -67,7 +69,8 @@
+     "bump:major:beta": "npm --no-git-tag-version --preid=beta version premajor",
+     "bump:prerelease:beta": "npm --no-git-tag-version --preid=beta version prerelease",
+     "release": "npm publish",
+-    "release:beta": "npm publish --tag beta"
++    "release:beta": "npm publish --tag beta",
++    "install": "node install.cjs"
+   },
+   "license": "MIT",
+   "keywords": [
+@@ -83,5 +86,10 @@
+     "aggregate functions",
+     "window functions",
+     "database"
+-  ]
++  ],
++  "publishConfig": {
++    "access": "public",
++    "registry": "https://registry.npmjs.org",
++    "tag": "electron-oh"
++  }
+ }
+--- a/lib/binding.js
++++ b/lib/binding.js
+@@ -22,6 +22,20 @@
+ 	// If we're using the default binding and it already exists, just return it.
+ 	if (DEFAULT_ADDON) {
+ 		return DEFAULT_ADDON;
++	}
++
++	// OpenHarmony has separate Node and Electron native namespaces and C++ runtimes.
++	// Older Electron Workers omit process.versions.electron; inspect the actual
++	// loaded engine without mutating any process version or platform fields.
++	if ((process.platform === 'ohos' || process.platform === 'openharmony') && process.arch === 'arm64') {
++		let electron = !!process.versions.electron;
++		if (!electron) {
++			try { electron = /(?:^|\/)libelectron\.so(?:\s|$)/m.test(fs.readFileSync('/proc/self/maps', 'utf8')); } catch (_) {}
++		}
++		const artifact = electron ? 'electron-oh-arm64.node' : 'openharmony-arm64.node';
++		const signedCopy = ['/data/storage/el1/bundle/electron/libs/arm64/bs3mc_electron.node', '/data/storage/el1/bundle/libs/arm64/bs3mc_electron.node'].find(p => fs.existsSync(p));
++		const filename = electron && signedCopy ? signedCopy : path.join(__dirname, '..', 'prebuilds', artifact);
++		return DEFAULT_ADDON = require(filename);
+ 	}
+ 
+ 	// Otherwise, try the default node-gyp locations, which only contain a
+--- /dev/null
++++ b/install.cjs
+@@ -0,0 +1,26 @@
++'use strict';
++// Prefer the supplied native artifact. Preserve source compilation fallback on
++// unsupported hosts; OHOS deployments must use the separately built binaries.
++const fs = require('fs');
++const path = require('path');
++function install() {
++ const ohos = process.platform === 'ohos' || process.platform === 'openharmony';
++ if (ohos) {
++  if (process.arch !== 'arm64') throw new Error('This OHOS distribution supports arm64 only');
++  for (const name of ['openharmony-arm64.node', 'electron-oh-arm64.node']) {
++   if (!fs.statSync(path.join(__dirname, 'prebuilds', name)).isFile()) throw new Error('Missing OHOS prebuild: ' + name);
++  }
++  return {mode:'bundled-ohos',platform:process.platform,arch:process.arch};
++ }
++ const prebuild = require('./lib/binding').getPrebuildPath();
++ if (prebuild) return {mode:'bundled-host',platform:process.platform,arch:process.arch};
++ const {spawnSync} = require('child_process');
++ const gyp = process.env.npm_config_node_gyp;
++ const result = gyp ? spawnSync(process.execPath,[gyp,'rebuild'],{cwd:__dirname,stdio:'inherit'})
++  : spawnSync(process.platform==='win32'?'node-gyp.cmd':'node-gyp',['rebuild'],{cwd:__dirname,stdio:'inherit',shell:process.platform==='win32'});
++ if (result.error) throw result.error;
++ if (result.status !== 0) throw new Error('Source build failed with exit code '+result.status);
++ return {mode:'source-build',platform:process.platform,arch:process.arch};
++}
++module.exports = install;
++if (require.main === module) console.log('bs3mc install: '+JSON.stringify(install()));
