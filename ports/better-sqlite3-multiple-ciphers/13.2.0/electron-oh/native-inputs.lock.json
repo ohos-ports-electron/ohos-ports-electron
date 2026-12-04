@@ -1,0 +1,62 @@
+{
+  "version": "24.20.0",
+  "source": "https://github.com/nodejs/node/tree/v24.20.0/src",
+  "headers": {
+    "node_api_types.h": "a25356630d3058f0a0c8937d9f297e9471e037fda58c2696d8a505c2bd99cb00",
+    "js_native_api_types.h": "4f19cb90d240765cc0961d92a1ee20f65fdc50db7de1ab0a5cb6bc227224e1a0",
+    "node_api.h": "2d4560831e525b47b060ec8a0864ab73993df9e20215ce9f0fe7b24cd31af32a",
+    "js_native_api.h": "8808ef8899a1691411928ef5dd7dae0537aedc93d3a34e223b2d89692e79c788"
+  },
+  "nodeAddonApi": "8.9.2",
+  "sdk": "OHOS NDK 6.0.2.130",
+  "nativeBuildScriptSha256": "79f1372a6152ba2d1079de1d435044a7c5597242c30efe4a067e31f761193658",
+  "appliedSourcePatch": "../patchs/0002-node-api8-primitive-references.patch",
+  "nativeArchive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/better-sqlite3-multiple-ciphers-evidence-13.2.0-electron-oh.0/bs3mc-13.2.0-electron-oh.0-native.tar.gz",
+    "sha256": "28d9c889802bd6af9431e3a896629c0d8b16e84c41d302ee205d91a9881e8ee1",
+    "members": {
+      "manifest.json": "cacde36f584466203cde9c9daa46c66410169a2c3c582a0354b2caffe7fb304b",
+      "napi-forwarders.cpp": "8fb7b40861688cce01018356b3eddd4c2bae96dec28fd0c4ca53937cec00f43b",
+      "node/better_sqlite3.node": "72d1dec2fd0013e07b5953b91caf6cdb9238f46748137bb1572df4b9ef79a8ab",
+      "node/test_extension.so": "d39c372c461f5524b003aca52b81ebfe0f1aad0ae47e294d53363284b3bca56d",
+      "electron/better_sqlite3.node": "ebc2eb17222e58e2fb71f256d85d2194ff40a74e965dadb978a52726bc13c3f2",
+      "electron/test_extension.so": "d39c372c461f5524b003aca52b81ebfe0f1aad0ae47e294d53363284b3bca56d"
+    }
+  },
+  "sourceFiles": {
+    "src/better_sqlite3.cpp": "1ad1f6729e0884e1a8496b4f0d47a9a576de6e5f9939e0850cf6dcb1e2251d0f",
+    "src/addon.cpp": "fc99dd61b408752cc62326ac9a6cbbb8bceec14844c533efe458b7ca8d7a809f",
+    "src/util/helpers.cpp": "8fc3a72607775af02f81e5dd93426863a4e80e4cdecb134f9d51f28800af70bf",
+    "src/util/data-converter.cpp": "fcf9330201153edd17890db79e47f9136f9567f95d671c3c889a87e97d468d98",
+    "src/util/binder.cpp": "cd1026e818cb7bf47c6eb1b3a43058c47050dff324b2fed01146a9edae325ee9",
+    "src/util/query-macros.cpp": "454bb3ef1ed5c1c0549de8d8e69b7a96565bf24d275cc3a8def5cdee08368835",
+    "src/util/row-builder.hpp": "64819ffd40337de825fd3a7c3627d58c72117255ea0d4efa68f0b1da438dfaeb",
+    "src/util/custom-aggregate.cpp": "71bc23a2e9b9648ed98d5683b4ee0e396e63ff9232cff8fd5cba99a19778e807",
+    "src/util/custom-function.cpp": "c3ba9faf5d42c02792ba4964d0a72d4c87ac5e8c0cb1a97f6124e5a5e6ee5388",
+    "src/util/constants.cpp": "0ab4db01ec2bc267fa1700a5abe61f92810214b4866014dd31e2977030216b77",
+    "src/util/data.cpp": "6775b7bec12dc96a5458a3fee81ae91e75e8ff631949eb77c4d63934f61ff9ee",
+    "src/util/macros.cpp": "f77fe2140e8bff4a39d6394e524f0da008615de8dd228eb5a1ea6d2356aaac92",
+    "src/util/fd-vfs.cpp": "e8d06b92e81700de96474bebf689fe12b58b79c39a7e1f7deeae19ede0c7dbf8",
+    "src/util/bind-map.cpp": "1a6924e7cb1f4481eb20600947cdf0857698a1e7d159a60163d04231f997b594",
+    "src/util/custom-table.cpp": "c7fd730eb22ea79cc434295d729a4bb9f994921b0e4b1fd0f4a624fae8bb4efd",
+    "src/util/row-builder.cpp": "80536267e48ee672e294d23ac430edd960075aafc892d9d31f86a992ee67068a",
+    "src/objects/statement-iterator.hpp": "2deb643120e229b55170a7eb1e5332533c934405454e9d2cde0d5e3b10d557b4",
+    "src/objects/statement.cpp": "d224f39ec38b67bd25b660d5240aab2fc0d2a1531afcf9a4123b1f43bda3de40",
+    "src/objects/database.hpp": "e1ae196d8f0cb28b4b76faaf6a6f0bc8960a98a9858549a1fc670671b95595da",
+    "src/objects/backup.hpp": "8b33011a8faa70faa1e82edf52f3ed4305155f3cc45021b7d7488e7b2b19982a",
+    "src/objects/statement.hpp": "00ad16165d0ac68d3cda04c895ca4ffc45ad9765345b32258b65e804382e8830",
+    "src/objects/database.cpp": "6806034384fbe1f6c832d6a617f0970c83539a3741a7b2196a5fcbaaf488a3fe",
+    "src/objects/backup.cpp": "8de56301a1e57df8163e54e61df7f11510baa9957a006cbf7b067c8975187daf",
+    "src/objects/statement-iterator.cpp": "a1957c4366331cf0b621da652331b7529813e26337ade7ff1074931987931526",
+    "deps/copy.js": "05a2bd41dbd96e33e2fc6cf4bcbc722b4bc8c529813b882f92113d7dbbbece67",
+    "deps/defines.gypi": "9139d3ce20fb5cd848e95da2fd20d4c4fd3d8d33b512d2781d70cb2a3de7c5bb",
+    "deps/test_extension.c": "948af88dbf356835f5496c1a3d047fdbcc58f3717aa9bc94d0943d7de2b7cf5b",
+    "deps/sqlite3.gyp": "a009b8f80cf0a944eacaf71a84e590504f353fbd8f8b341138d0c3094e372d18",
+    "deps/common.gypi": "e71a565cd7733e05efc3a2792b54e260126f03f490325aa2a201202acbbdb315",
+    "deps/update-sqlite3mc.sh": "3e8f83e025f88fb06379f7e7f1083801689087dfc27a97a32554f0347a69fcd3",
+    "deps/sqlite3/sqlite3.c": "7acbb79b9551d111533990e9b6e282b1b7f06497cd1d6f14e44e2f5aa09efb0e",
+    "deps/sqlite3/sqlite3.h": "9404d6d1974fc29fdb67089dc396ae84f89e5e85cd5ba07e94cae459a51c872b",
+    "deps/sqlite3/sqlite3ext.h": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b"
+  },
+  "compiler": "OHOS (dev) clang version 15.0.4 (llvm-project 15b1c2bd53b4c3961c7b75000251612d2cbfe2cf)"
+}

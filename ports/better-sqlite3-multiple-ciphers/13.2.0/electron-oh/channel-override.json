@@ -1,0 +1,12 @@
+{
+  "packageName": "@ohos-ports-electron/better-sqlite3-multiple-ciphers",
+  "version": "13.2.0-electron-oh.0",
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "userInstruction": "再完成贡献合入、npm 发布、latest 和 electron-oh 标签及网站展示核验。",
+  "userInstructionSource": "本次会话 2026-12-04 用户首次请求"
+}
