@@ -673,5 +673,24 @@
       "ports/nut-js-fork/4.2.6/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-02"
+  },
+  "@ohos-ports-electron/console": {
+    "version": "0.7.2-electron-oh.0",
+    "electron": [
+      "25",
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "五目标真机双冷启动：25.3.2、v34.8.6-release、37.2.0、v40.0.1-release，12/12；独立 Node 24.13.0。详见本库证据。",
+    "main": true,
+    "main_note": "同一冻结 tgz 在四版主进程真实验证；preload/IPC 页面展示逐项结果。",
+    "renderer": false,
+    "renderer_status": "not-tested",
+    "renderer_note": "未将主进程验证外推为 renderer 直接调用；沙箱页面通过受限 IPC 调用。",
+    "evidence": [
+      "ports/console/0.7.2/electron-oh/release-evidence.json"
+    ],
+    "reviewed_at": "2026-12-05"
   }
 }
