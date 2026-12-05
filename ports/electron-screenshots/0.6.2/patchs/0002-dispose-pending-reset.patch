@@ -1,0 +1,30 @@
+--- a/packages/electron-screenshots/src/index.ts
++++ b/packages/electron-screenshots/src/index.ts
+@@ -74,6 +74,7 @@
+   private isReady = new Promise<void>((resolve) => { this.resolveReady = resolve; });
+   private rendererLoad: Promise<void>;
+   private saving = false;
++  private pendingResets = new Set<() => void>();
+ 
+   private onIpc(channel: string, listener: (...args: any[]) => void): void {
+     const fn = (event: IpcMainEvent, ...args: any[]) => {
+@@ -93,6 +94,7 @@
+     if (this.disposed) return;
+     this.disposed = true;
+     this.generation++;
++    for (const finish of this.pendingResets) finish();
+     for (const { channel, fn } of this.ipcListeners) ipcMain.removeListener(channel, fn);
+     this.ipcListeners = [];
+     this.$win?.destroy();
+@@ -197,9 +199,10 @@
+   private async reset() {
+     if (this.disposed || this.$view.webContents.isDestroyed()) return;
+     await new Promise<void>((resolve) => {
+-      const finish = () => { clearTimeout(timer); ipcMain.removeListener('SCREENSHOTS:reset', listener); resolve(); };
++      const finish = () => { clearTimeout(timer); ipcMain.removeListener('SCREENSHOTS:reset', listener); this.pendingResets.delete(finish); resolve(); };
+       const listener = (event: IpcMainEvent) => { if (event.sender === this.$view.webContents) finish(); };
+       const timer = setTimeout(finish, 500);
++      this.pendingResets.add(finish);
+       ipcMain.on('SCREENSHOTS:reset', listener);
+       try { this.$view.webContents.send('SCREENSHOTS:reset'); } catch (error) { finish(); throw error; }
+     });

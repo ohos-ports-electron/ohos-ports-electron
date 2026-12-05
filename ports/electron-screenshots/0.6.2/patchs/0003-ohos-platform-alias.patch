@@ -1,0 +1,11 @@
+--- a/packages/electron-screenshots/src/index.ts
++++ b/packages/electron-screenshots/src/index.ts
+@@ -503,7 +503,7 @@
+ // ---------------------------------------------------------------------------
+ 
+ function isOHOS(): boolean {
+-  return (process.platform as string) === 'openharmony';
++  return ['ohos', 'openharmony'].includes(process.platform as string);
+ }
+ 
+ const RENDERER_SCHEME = 'screenshots';
