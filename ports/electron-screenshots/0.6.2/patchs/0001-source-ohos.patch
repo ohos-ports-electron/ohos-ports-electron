@@ -1,0 +1,1101 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH] HarmonyOS library adaptation
+
+diff --git a/.gitignore b/.gitignore
+index e53dc6e5b0ce9170d9b913eeda74f0c77063d014..1bb9f7a1ca75a510ad9c3c159a18d285a7c85b51 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -61,3 +61,6 @@ typings/
+ .next
+ 
+ /lib
++
++# OHPT 生产装配副本（构建中间产物，不是源码输入）
++.adapt-staging/
+diff --git a/packages/electron-screenshots/native/ohos_capture.c b/packages/electron-screenshots/native/ohos_capture.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..603dc2ab4e1304b436e7e8ba60e78802674ccd86
+--- /dev/null
++++ b/packages/electron-screenshots/native/ohos_capture.c
+@@ -0,0 +1,115 @@
++#include <node_api.h>
++#include <window_manager/oh_display_capture.h>
++#include <stdlib.h>
++#include <stdio.h>
++#include <string.h>
++
++/* Node-API only: never link ArkTS libace_napi into Electron. */
++typedef struct {
++  napi_async_work work;
++  napi_deferred deferred;
++  uint32_t display, width, height;
++  uint8_t *pixels;
++  size_t length;
++  char error[180];
++} Capture;
++
++static void Execute(napi_env env, void *data) {
++  Capture *c = data;
++  OH_PixelmapNative *map = NULL;
++  OH_Pixelmap_ImageInfo *info = NULL;
++  uint8_t *raw = NULL;
++  uint32_t stride = 0;
++  int32_t format = 0;
++  int code = OH_NativeDisplayManager_CaptureScreenPixelmap(c->display, &map);
++  if (code != DISPLAY_MANAGER_OK || !map) {
++    snprintf(c->error, sizeof(c->error), "System screen capture failed: %d (display %u)", code, c->display);
++    goto cleanup;
++  }
++  if (OH_PixelmapImageInfo_Create(&info) != IMAGE_SUCCESS ||
++      OH_PixelmapNative_GetImageInfo(map, info) != IMAGE_SUCCESS ||
++      OH_PixelmapImageInfo_GetWidth(info, &c->width) != IMAGE_SUCCESS ||
++      OH_PixelmapImageInfo_GetHeight(info, &c->height) != IMAGE_SUCCESS ||
++      OH_PixelmapImageInfo_GetRowStride(info, &stride) != IMAGE_SUCCESS ||
++      OH_PixelmapImageInfo_GetPixelFormat(info, &format) != IMAGE_SUCCESS) {
++    strcpy(c->error, "Cannot read captured PixelMap metadata"); goto cleanup;
++  }
++  if (!c->width || !c->height || c->width > 16384 || c->height > 16384 ||
++      stride < c->width * 4 || stride > 262144 ||
++      (format != PIXEL_FORMAT_RGBA_8888 && format != PIXEL_FORMAT_BGRA_8888)) {
++    snprintf(c->error, sizeof(c->error), "Unsupported captured PixelMap: %ux%u stride=%u format=%d", c->width, c->height, stride, format);
++    goto cleanup;
++  }
++  size_t raw_size = (size_t)stride * c->height;
++  c->length = (size_t)c->width * c->height * 4;
++  raw = malloc(raw_size); c->pixels = malloc(c->length);
++  if (!raw || !c->pixels) { strcpy(c->error, "Cannot allocate screenshot pixels"); goto cleanup; }
++  if (OH_PixelmapNative_ReadPixels(map, raw, &raw_size) != IMAGE_SUCCESS || raw_size < (size_t)stride * c->height) {
++    strcpy(c->error, "Cannot read captured PixelMap pixels"); goto cleanup;
++  }
++  /* NativeImage uses tightly packed BGRA. Preserve row stride and alpha. */
++  for (uint32_t y = 0; y < c->height; y++) {
++    const uint8_t *src = raw + (size_t)y * stride;
++    uint8_t *dst = c->pixels + (size_t)y * c->width * 4;
++    memcpy(dst, src, (size_t)c->width * 4);
++    if (format == PIXEL_FORMAT_RGBA_8888) {
++      for (uint32_t x = 0; x < c->width; x++) { dst[x*4] = src[x*4+2]; dst[x*4+2] = src[x*4]; }
++    }
++  }
++cleanup:
++  free(raw);
++  if (info) OH_PixelmapImageInfo_Release(info);
++  if (map) OH_PixelmapNative_Release(map);
++}
++
++static void Complete(napi_env env, napi_status status, void *data) {
++  Capture *c = data;
++  napi_value value, pixels, width, height, message, error;
++  if (status != napi_ok && !c->error[0]) strcpy(c->error, "Screen capture work cancelled");
++  if (!c->error[0]) {
++    if (napi_create_object(env, &value) != napi_ok ||
++        napi_create_buffer_copy(env, c->length, c->pixels, NULL, &pixels) != napi_ok ||
++        napi_create_uint32(env, c->width, &width) != napi_ok ||
++        napi_create_uint32(env, c->height, &height) != napi_ok ||
++        napi_set_named_property(env, value, "pixels", pixels) != napi_ok ||
++        napi_set_named_property(env, value, "width", width) != napi_ok ||
++        napi_set_named_property(env, value, "height", height) != napi_ok) {
++      strcpy(c->error, "Cannot create captured image result");
++    }
++  }
++  if (c->error[0]) {
++    napi_create_string_utf8(env, c->error, NAPI_AUTO_LENGTH, &message);
++    napi_create_error(env, NULL, message, &error);
++    napi_reject_deferred(env, c->deferred, error);
++  } else napi_resolve_deferred(env, c->deferred, value);
++  napi_delete_async_work(env, c->work);
++  free(c->pixels); free(c);
++}
++
++static napi_value CaptureScreen(napi_env env, napi_callback_info info) {
++  size_t argc = 1; napi_value argv[1], promise, name;
++  uint32_t display; double requested;
++  if (napi_get_cb_info(env, info, &argc, argv, NULL, NULL) != napi_ok || argc != 1 ||
++      napi_get_value_double(env, argv[0], &requested) != napi_ok || requested < 0 ||
++      requested > 4294967295.0 || napi_get_value_uint32(env, argv[0], &display) != napi_ok || requested != display) {
++    napi_throw_type_error(env, NULL, "displayId must be a uint32"); return NULL;
++  }
++  Capture *c = calloc(1, sizeof(Capture));
++  if (!c) { napi_throw_error(env, NULL, "Cannot allocate capture task"); return NULL; }
++  c->display = display;
++  if (napi_create_promise(env, &c->deferred, &promise) != napi_ok ||
++      napi_create_string_utf8(env, "ohos.screenCapture", NAPI_AUTO_LENGTH, &name) != napi_ok ||
++      napi_create_async_work(env, NULL, name, Execute, Complete, c, &c->work) != napi_ok ||
++      napi_queue_async_work(env, c->work) != napi_ok) {
++    if (c->work) napi_delete_async_work(env, c->work);
++    free(c); napi_throw_error(env, NULL, "Cannot queue screen capture"); return NULL;
++  }
++  return promise;
++}
++
++__attribute__((visibility("default"))) napi_value napi_register_module_v1(napi_env env, napi_value exports) {
++  napi_value capture;
++  if (napi_create_function(env, "capture", NAPI_AUTO_LENGTH, CaptureScreen, NULL, &capture) != napi_ok ||
++      napi_set_named_property(env, exports, "capture", capture) != napi_ok) return NULL;
++  return exports;
++}
+diff --git a/packages/electron-screenshots/package.json b/packages/electron-screenshots/package.json
+index 86638c47808c1f47669ffe22624ec90241a24a69..9fecffedae73977caa25dbb512228d582d28fbff 100644
+--- a/packages/electron-screenshots/package.json
++++ b/packages/electron-screenshots/package.json
+@@ -38,7 +38,6 @@
+   "dependencies": {
+     "debug": "^4.4.3",
+     "fs-extra": "^11.3.3",
+-    "node-screenshots": "^0.2.8",
+     "react-screenshots": "workspace:*"
+   },
+   "peerDependencies": {
+@@ -52,5 +51,8 @@
+     "electron": "^39.8.4",
+     "rimraf": "^6.1.2",
+     "typescript": "^5.9.3"
++  },
++  "optionalDependencies": {
++    "node-screenshots": "^0.2.8"
+   }
+ }
+diff --git a/packages/electron-screenshots/src/index.ts b/packages/electron-screenshots/src/index.ts
+index 68e6b7731a5b071f988b46a365b163079ffaf52b..6d659a9ab88eca32d44aec462ca49842a3b1ee0e 100644
+--- a/packages/electron-screenshots/src/index.ts
++++ b/packages/electron-screenshots/src/index.ts
+@@ -5,6 +5,7 @@ import {
+   BrowserWindow,
+   clipboard,
+   type DesktopCapturerSource,
++  type IpcMainEvent,
+   desktopCapturer,
+   dialog,
+   ipcMain,
+@@ -15,6 +16,7 @@ import fs from 'fs-extra';
+ import Event from './event.js';
+ import getDisplay, { type Display } from './getDisplay.js';
+ import padStart from './padStart.js';
++import captureOHOS from './ohosCapture.js';
+ import type { Bounds, ScreenshotsData } from './preload.js';
+ 
+ export type LoggerFn = (...args: unknown[]) => void;
+@@ -39,6 +41,9 @@ export interface ScreenshotsOpts {
+   lang?: Lang;
+   logger?: Logger;
+   singleWindow?: boolean;
++  /** Bounded waits; failure rejects startCapture instead of hanging indefinitely. */
++  captureTimeoutMs?: number;
++  rendererTimeoutMs?: number;
+ }
+ 
+ export type { Bounds };
+@@ -59,24 +64,68 @@ export default class Screenshots extends Events {
+ 
+   private singleWindow: boolean;
+ 
+-  private isReady = new Promise<void>((resolve) => {
+-    ipcMain.once('SCREENSHOTS:ready', () => {
+-      this.logger('SCREENSHOTS:ready');
++  private disposed = false;
++  private generation = 0;
++  private captureTimeoutMs: number;
++  private rendererTimeoutMs: number;
++  private starting: Promise<void> | null = null;
++  private ipcListeners: Array<{ channel: string; fn: (event: IpcMainEvent, ...args: any[]) => void }> = [];
++  private resolveReady!: () => void;
++  private isReady = new Promise<void>((resolve) => { this.resolveReady = resolve; });
++  private rendererLoad: Promise<void>;
++  private saving = false;
++
++  private onIpc(channel: string, listener: (...args: any[]) => void): void {
++    const fn = (event: IpcMainEvent, ...args: any[]) => {
++      if (this.disposed || event.sender !== this.$view.webContents) return;
++      // Never let an asynchronous IPC callback become an unhandled rejection.
++      Promise.resolve().then(() => listener(event, ...args)).catch((error) => {
++        this.logger('%s failed %o', channel, error);
++        this.emit('operationFailed', { operation: channel, error });
++      });
++    };
++    this.ipcListeners.push({ channel, fn });
++    ipcMain.on(channel, fn);
++  }
+ 
+-      resolve();
+-    });
+-  });
++  /** Release this instance only. endCapture remains reusable. */
++  public async dispose(): Promise<void> {
++    if (this.disposed) return;
++    this.disposed = true;
++    this.generation++;
++    for (const { channel, fn } of this.ipcListeners) ipcMain.removeListener(channel, fn);
++    this.ipcListeners = [];
++    this.$win?.destroy();
++    this.$win = null;
++    const contents = this.$view.webContents;
++    if (!contents.isDestroyed()) {
++      let destroyed!: () => void;
++      const closed = new Promise<void>((resolve) => { destroyed = resolve; contents.once('destroyed', destroyed); });
++      try {
++        contents.close();
++        if (contents.isDestroyed()) destroyed();
++        await withTimeout(closed, this.rendererTimeoutMs, 'Renderer disposal');
++      } finally {
++        contents.removeListener('destroyed', destroyed);
++        this.removeAllListeners();
++      }
++    } else this.removeAllListeners();
++  }
+ 
+   constructor(opts?: ScreenshotsOpts) {
+     super();
+     this.logger = opts?.logger || debug('electron-screenshots');
+     this.singleWindow = opts?.singleWindow || false;
++    this.captureTimeoutMs = validTimeout(opts?.captureTimeoutMs, 30000);
++    this.rendererTimeoutMs = validTimeout(opts?.rendererTimeoutMs, 15000);
++    this.onIpc('SCREENSHOTS:ready', () => this.resolveReady());
+     this.listenIpc();
+-    this.$view.webContents.loadURL(
+-      `file://${require.resolve('react-screenshots/dist/electron.html')}`,
+-    );
++    // OHOS 拒绝 file:// 导航（13900001）；浮层渲染层改由已注册的自定义协议提供。
++    this.rendererLoad = ensureRendererProtocol().then(() => this.$view.webContents.loadURL(rendererUrl()));
++    // Keep the rejection for callers of startCapture/setLang, without an unhandled rejection.
++    void this.rendererLoad.catch((error) => this.logger('renderer load failed %o', error));
+     if (opts?.lang) {
+-      this.setLang(opts.lang);
++      void this.setLang(opts.lang).catch((error) => this.logger('initial language failed %o', error));
+     }
+   }
+ 
+@@ -84,21 +133,33 @@ export default class Screenshots extends Events {
+    * 开始截图
+    */
+   public async startCapture(): Promise<void> {
+-    this.logger('startCapture');
+-
+-    const display = getDisplay();
+-
+-    const [imageUrl] = await Promise.all([this.capture(display), this.isReady]);
+-
+-    await this.createWindow(display);
+-
+-    this.$view.webContents.send('SCREENSHOTS:capture', display, imageUrl);
++    if (this.disposed) throw new Error('Screenshots instance is disposed');
++    if (this.starting) return this.starting;
++    const generation = this.generation;
++    this.starting = (async () => {
++      this.logger('startCapture');
++      await withTimeout(Promise.all([this.rendererLoad, this.isReady]), this.rendererTimeoutMs, 'Renderer readiness');
++      if (this.disposed || generation !== this.generation) return;
++      // A repeated start must not capture the previous overlay.
++      if (this.$win && !this.$win.isDestroyed()) {
++        this.$win.hide();
++        await new Promise((resolve) => setTimeout(resolve, 100));
++      }
++      const display = getDisplay();
++      const imageUrl = await withTimeout(this.capture(display), this.captureTimeoutMs, 'Screen capture');
++      if (this.disposed || generation !== this.generation) return;
++      await this.createWindow(display, generation);
++      if (this.disposed || generation !== this.generation) return;
++      this.$view.webContents.send('SCREENSHOTS:capture', display, imageUrl);
++    })();
++    try { await this.starting; } finally { this.starting = null; }
+   }
+ 
+   /**
+    * 结束截图
+    */
+   public async endCapture(): Promise<void> {
++    this.generation++;
+     this.logger('endCapture');
+     await this.reset();
+ 
+@@ -107,10 +168,10 @@ export default class Screenshots extends Events {
+     }
+ 
+     // 先清除 Kiosk 模式，然后取消全屏才有效
+-    this.$win.setKiosk(false);
++    callWin(this.$win, 'setKiosk', false);
+     this.$win.blur();
+-    this.$win.blurWebView();
+-    this.$win.unmaximize();
++    callWin(this.$win, 'blurWebView');
++    callWin(this.$win, 'unmaximize');
+     this.$win.removeBrowserView(this.$view);
+ 
+     if (this.singleWindow) {
+@@ -126,32 +187,31 @@ export default class Screenshots extends Events {
+   public async setLang(lang: Partial<Lang>): Promise<void> {
+     this.logger('setLang', lang);
+ 
+-    await this.isReady;
++    if (this.disposed) throw new Error('Screenshots instance is disposed');
++    await withTimeout(Promise.all([this.rendererLoad, this.isReady]), this.rendererTimeoutMs, 'Renderer readiness');
++    if (this.disposed) throw new Error('Screenshots instance is disposed');
+ 
+     this.$view.webContents.send('SCREENSHOTS:setLang', lang);
+   }
+ 
+   private async reset() {
+-    // 重置截图区域
+-    this.$view.webContents.send('SCREENSHOTS:reset');
+-
+-    // 保证 UI 有足够的时间渲染
+-    await Promise.race([
+-      new Promise<void>((resolve) => {
+-        setTimeout(() => resolve(), 500);
+-      }),
+-      new Promise<void>((resolve) => {
+-        ipcMain.once('SCREENSHOTS:reset', () => resolve());
+-      }),
+-    ]);
++    if (this.disposed || this.$view.webContents.isDestroyed()) return;
++    await new Promise<void>((resolve) => {
++      const finish = () => { clearTimeout(timer); ipcMain.removeListener('SCREENSHOTS:reset', listener); resolve(); };
++      const listener = (event: IpcMainEvent) => { if (event.sender === this.$view.webContents) finish(); };
++      const timer = setTimeout(finish, 500);
++      ipcMain.on('SCREENSHOTS:reset', listener);
++      try { this.$view.webContents.send('SCREENSHOTS:reset'); } catch (error) { finish(); throw error; }
++    });
+   }
+ 
+   /**
+    * 初始化窗口
+    */
+-  private async createWindow(display: Display): Promise<void> {
++  private async createWindow(display: Display, generation: number): Promise<void> {
+     // 重置截图区域
+     await this.reset();
++    if (this.disposed || generation !== this.generation) return;
+ 
+     // 复用未销毁的窗口
+     if (!this.$win || this.$win?.isDestroyed?.()) {
+@@ -174,7 +234,7 @@ export default class Screenshots extends Events {
+         frame: false,
+         show: false,
+         autoHideMenuBar: true,
+-        transparent: true,
++        transparent: !isOHOS(),
+         resizable: false,
+         movable: false,
+         minimizable: false,
+@@ -190,7 +250,7 @@ export default class Screenshots extends Events {
+         fullscreen: false,
+         // mac fullscreenable 设置为 true 会导致应用崩溃
+         fullscreenable: false,
+-        kiosk: true,
++        kiosk: !isOHOS(),
+         backgroundColor: '#00000000',
+         titleBarStyle: 'hidden',
+         hasShadow: false,
+@@ -204,7 +264,7 @@ export default class Screenshots extends Events {
+       this.emit('windowCreated', this.$win);
+       this.$win.on('show', () => {
+         this.$win?.focus();
+-        this.$win?.setKiosk(true);
++        callWin(this.$win, 'setKiosk', true);
+       });
+ 
+       this.$win.on('closed', () => {
+@@ -220,8 +280,8 @@ export default class Screenshots extends Events {
+       this.$win.setWindowButtonVisibility(false);
+     }
+ 
+-    if (process.platform !== 'win32') {
+-      this.$win.setVisibleOnAllWorkspaces(true, {
++    if (process.platform !== 'win32' && !isOHOS()) {
++      callWin(this.$win, 'setVisibleOnAllWorkspaces', true, {
+         visibleOnFullScreen: true,
+         skipTransformProcessType: true,
+       });
+@@ -242,6 +302,8 @@ export default class Screenshots extends Events {
+   private async capture(display: Display): Promise<string> {
+     this.logger('SCREENSHOTS:capture');
+ 
++    // OHOS has no supported node-screenshots native backend. Do not load a substitute.
++    if (isOHOS()) return captureOHOS(display);
+     try {
+       const { Monitor } = await import('node-screenshots');
+       let point = {
+@@ -278,6 +340,11 @@ export default class Screenshots extends Events {
+       return `data:image/png;base64,${buffer.toString('base64')}`;
+     } catch (err) {
+       this.logger('SCREENSHOTS:capture Monitor capture() error %o', err);
++      return this.captureDesktop(display);
++    }
++  }
++
++  private async captureDesktop(display: Display): Promise<string> {
+       const sources = await desktopCapturer.getSources({
+         types: ['screen'],
+         thumbnailSize: {
+@@ -290,7 +357,7 @@ export default class Screenshots extends Events {
+       // Linux系统上，screen.getDisplayNearestPoint 返回的 Display 对象的 id
+       // 和这里 source 对象上的 display_id(Linux上，这个值是空字符串) 或 id 的中间部分，都不一致
+       // 但是，如果只有一个显示器的话，其实不用判断，直接返回就行
+-      if (sources.length === 1) {
++      if (sources.length === 1 && screen.getAllDisplays().length === 1) {
+         [source] = sources;
+       } else {
+         source = sources.find(
+@@ -309,8 +376,14 @@ export default class Screenshots extends Events {
+         throw new Error("Can't find screen source");
+       }
+ 
++      if (source.thumbnail.isEmpty()) throw new Error('Screen capture returned an empty image');
++      const size = source.thumbnail.getSize();
++      const width = Math.floor(display.width * display.scaleFactor);
++      const height = Math.floor(display.height * display.scaleFactor);
++      if (Math.abs(size.width - width) > 2 || Math.abs(size.height - height) > 2) {
++        throw new Error(`Screen capture size mismatch: ${size.width}x${size.height}, expected ${width}x${height}`);
++      }
+       return source.thumbnail.toDataURL();
+-    }
+   }
+ 
+   /**
+@@ -320,7 +393,7 @@ export default class Screenshots extends Events {
+     /**
+      * OK事件
+      */
+-    ipcMain.on(
++    this.onIpc(
+       'SCREENSHOTS:ok',
+       (_event, buffer: Buffer, data: ScreenshotsData) => {
+         this.logger(
+@@ -334,14 +407,19 @@ export default class Screenshots extends Events {
+         if (event.defaultPrevented) {
+           return;
+         }
+-        clipboard.writeImage(nativeImage.createFromBuffer(buffer));
+-        this.endCapture();
++        try {
++          clipboard.writeImage(nativeImage.createFromBuffer(buffer));
++        } catch (error) {
++          this.logger('SCREENSHOTS:ok clipboard failed %o', error);
++          this.emit('clipboardError', error, buffer, data);
++        }
++        return this.endCapture();
+       },
+     );
+     /**
+      * CANCEL事件
+      */
+-    ipcMain.on('SCREENSHOTS:cancel', () => {
++    this.onIpc('SCREENSHOTS:cancel', () => {
+       this.logger('SCREENSHOTS:cancel');
+ 
+       const event = new Event();
+@@ -349,13 +427,13 @@ export default class Screenshots extends Events {
+       if (event.defaultPrevented) {
+         return;
+       }
+-      this.endCapture();
++      return this.endCapture();
+     });
+ 
+     /**
+      * SAVE事件
+      */
+-    ipcMain.on(
++    this.onIpc(
+       'SCREENSHOTS:save',
+       async (_event, buffer: Buffer, data: ScreenshotsData) => {
+         this.logger(
+@@ -379,31 +457,172 @@ export default class Screenshots extends Events {
+         const seconds = padStart(time.getSeconds(), 2, '0');
+         const milliseconds = padStart(time.getMilliseconds(), 3, '0');
+ 
+-        this.$win.setAlwaysOnTop(false);
++        if (this.saving) return;
++        this.saving = true;
++        const win = this.$win;
++        const generation = this.generation;
++        let saved = false;
++        try {
++          win.setAlwaysOnTop(false);
++          const { canceled, filePath } = await dialog.showSaveDialog(win, {
++            defaultPath: `${year}${month}${date}${hours}${minutes}${seconds}${milliseconds}.png`,
++            filters: [
++              { name: 'Image (png)', extensions: ['png'] },
++              { name: 'All Files', extensions: ['*'] },
++            ],
++          });
++          if (!canceled && filePath && !win.isDestroyed() && this.$win === win && generation === this.generation) {
++            await fs.writeFile(normalizeSavePath(filePath), buffer);
++            saved = true;
++          }
++        } catch (error) {
++          this.logger('SCREENSHOTS:save failed %o', error);
++          this.emit('saveError', error, buffer, data);
++        } finally {
++          this.saving = false;
++          if (!win.isDestroyed() && this.$win === win && generation === this.generation) {
++            callWin(win, 'setAlwaysOnTop', true);
++          }
++          this.emit('afterSave', new Event(), buffer, data, saved);
++        }
++        if (saved && this.$win === win && generation === this.generation) await this.endCapture();
++      },
++    );
++  }
++}
+ 
+-        const { canceled, filePath } = await dialog.showSaveDialog(this.$win, {
+-          defaultPath: `${year}${month}${date}${hours}${minutes}${seconds}${milliseconds}.png`,
+-          filters: [
+-            { name: 'Image (png)', extensions: ['png'] },
+-            { name: 'All Files', extensions: ['*'] },
+-          ],
+-        });
++// ---------------------------------------------------------------------------
++// OHOS（HarmonyOS PC / Electron-OH）平台适配辅助。
++//
++// 这些定义统一置于文件末尾：`function` 声明会提升，其余模块级绑定在任何实例
++// 被构造之前已完成初始化，因此上方的构造器与 IPC 处理器可以安全调用它们。
++// 这样做同时保持前面被阶段一证据引用的源码行号不变（不侵入原则）。
++// ---------------------------------------------------------------------------
+ 
+-        if (!this.$win) {
+-          this.emit('afterSave', new Event(), buffer, data, false); // isSaved = false
+-          return;
+-        }
++function isOHOS(): boolean {
++  return (process.platform as string) === 'openharmony';
++}
+ 
+-        this.$win.setAlwaysOnTop(true);
+-        if (canceled || !filePath) {
+-          this.emit('afterSave', new Event(), buffer, data, false); // isSaved = false
+-          return;
++const RENDERER_SCHEME = 'screenshots';
++let rendererProtocolRegistration: Promise<void> | undefined;
++
++const RENDERER_MIME: Record<string, string> = {
++  '.html': 'text/html',
++  '.js': 'text/javascript',
++  '.mjs': 'text/javascript',
++  '.css': 'text/css',
++  '.json': 'application/json',
++  '.svg': 'image/svg+xml',
++  '.png': 'image/png',
++  '.jpg': 'image/jpeg',
++  '.jpeg': 'image/jpeg',
++  '.ico': 'image/x-icon',
++  '.woff': 'font/woff',
++  '.woff2': 'font/woff2',
++  '.map': 'application/json',
++};
++
++function mimeFor(file: string): string {
++  const dot = file.lastIndexOf('.');
++  const ext = dot === -1 ? '' : file.slice(dot).toLowerCase();
++  return RENDERER_MIME[ext] || 'application/octet-stream';
++}
++
++function rendererUrl(): string {
++  if (!isOHOS()) {
++    return `file://${require.resolve('react-screenshots/dist/electron.html')}`;
++  }
++  return `${RENDERER_SCHEME}://renderer/index.html`;
++}
++
++function serveRendererFile(requestUrl: string): {
++  mimeType?: string;
++  data?: Buffer;
++  error?: number;
++} {
++  const nodePath = require('node:path');
++  const nodeFs = require('node:fs');
++  const webRoot = nodePath.dirname(
++    require.resolve('react-screenshots/dist/electron.html'),
++  );
++  try {
++    const parsed = new URL(requestUrl);
++    let pathname = decodeURIComponent(parsed.pathname || '/');
++    if (pathname === '' || pathname === '/' || pathname === '/index.html') {
++      pathname = '/electron.html';
++    }
++    const target = nodePath.resolve(webRoot, `.${pathname}`);
++    if (target !== webRoot && !target.startsWith(webRoot + nodePath.sep)) {
++      return { error: -6 };
++    }
++    return { mimeType: mimeFor(target), data: nodeFs.readFileSync(target) };
++  } catch (err) {
++    return { error: -6 };
++  }
++}
++
++function ensureRendererProtocol(): Promise<void> {
++  if (!isOHOS()) return Promise.resolve();
++  if (rendererProtocolRegistration) return rendererProtocolRegistration;
++  rendererProtocolRegistration = (async () => {
++    const { protocol } = require('electron');
++    if (typeof protocol?.registerBufferProtocol === 'function') {
++      await new Promise<void>((resolve, reject) => {
++        const registered = protocol.registerBufferProtocol(RENDERER_SCHEME,
++          (request: { url: string }, callback: (response: unknown) => void) => callback(serveRendererFile(request.url)),
++          (error: Error | null) => error ? reject(error) : resolve());
++        // Electron 37 returns synchronously; older releases invoke the callback.
++        if (typeof registered === 'boolean') {
++          if (registered) resolve();
++          else reject(new Error('Renderer protocol registration failed'));
+         }
++      });
++    } else if (typeof protocol?.handle === 'function' && typeof globalThis.Response === 'function') {
++      await protocol.handle(RENDERER_SCHEME, (request: { url: string }) => {
++        const served = serveRendererFile(request.url);
++        return served.error ? new Response('Not Found', { status: 404 }) :
++          new Response(new Uint8Array(served.data!), { headers: { 'content-type': served.mimeType! } });
++      });
++    } else throw new Error('No supported protocol registration API');
++  })().catch((error) => { rendererProtocolRegistration = undefined; throw error; });
++  return rendererProtocolRegistration;
++}
+ 
+-        await fs.writeFile(filePath, buffer);
+-        this.emit('afterSave', new Event(), buffer, data, true); // isSaved = true
+-        this.endCapture();
+-      },
+-    );
++function callWin(win: unknown, method: string, ...args: unknown[]): void {
++  const target = win as Record<string, unknown> | null;
++  const fn = target ? target[method] : undefined;
++  if (typeof fn !== 'function') {
++    if (!isOHOS()) throw new Error(`Window method ${method} is unavailable`);
++    return;
+   }
++  try {
++    (fn as (...a: unknown[]) => unknown).apply(target, args);
++  } catch (err) {
++    if (!isOHOS()) throw err;
++    // Electron-OH optional window methods may be unavailable.
++  }
++}
++
++function normalizeSavePath(filePath: string): string {
++  if (!filePath.startsWith('file:')) return filePath;
++  const url = new URL(filePath);
++  if (url.hostname === 'docs' && isOHOS()) {
++    const decoded = decodeURIComponent(url.pathname);
++    if (url.search || url.hash || decoded.includes('\0')) throw new Error('Invalid document URI');
++    return decoded;
++  }
++  return require('node:url').fileURLToPath(url);
++}
++
++function validTimeout(value: number | undefined, fallback: number): number {
++  if (value === undefined) return fallback;
++  if (!Number.isFinite(value) || value <= 0) throw new Error('Timeout must be a positive finite number');
++  return value;
++}
++
++function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
++  return new Promise<T>((resolve, reject) => {
++    const timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
++    promise.then((value) => { clearTimeout(timer); resolve(value); }, (error) => { clearTimeout(timer); reject(error); });
++  });
+ }
+diff --git a/packages/electron-screenshots/src/ohosCapture.ts b/packages/electron-screenshots/src/ohosCapture.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..06f51f8fc83d458435cd2a5546e09c367c3f6365
+--- /dev/null
++++ b/packages/electron-screenshots/src/ohosCapture.ts
+@@ -0,0 +1,31 @@
++import path from 'node:path';
++import fs from 'node:fs';
++import { nativeImage, systemPreferences } from 'electron';
++import type { Display } from './getDisplay.js';
++
++interface CaptureBinding {
++  capture(displayId: number): Promise<{ pixels: Buffer; width: number; height: number }>;
++}
++let binding: CaptureBinding | undefined;
++
++export default async function captureOHOS(display: Display): Promise<string> {
++  const permissions = systemPreferences as unknown as { requestSystemPermission(name: string): Promise<boolean> };
++  if (typeof permissions.requestSystemPermission !== 'function') throw Error('Electron-OH screen permission API is unavailable');
++  if (!await permissions.requestSystemPermission('screen-capture')) throw Error('Screen capture permission denied; declare ohos.permission.CUSTOM_SCREEN_CAPTURE in the host HAP');
++  if (!binding) {
++    const dirs = [path.resolve(__dirname, '../native'),
++      '/data/storage/el1/bundle/electron/libs/arm64', '/data/storage/el1/bundle/libs/arm64',
++      '/data/storage/el1/bundle/electron/libs/arm64-v8a', '/data/storage/el1/bundle/libs/arm64-v8a'];
++    const file = dirs.map(dir => path.join(dir, 'screenshots_capture.node')).find(file => fs.existsSync(file));
++    if (!file) throw Error('screenshots_capture.node is missing from the host HAP native libraries');
++    binding = require(file) as CaptureBinding;
++  }
++  const image = await binding.capture(display.id);
++  const width = Math.floor(display.width * display.scaleFactor), height = Math.floor(display.height * display.scaleFactor);
++  if (Math.abs(image.width - width) > 2 || Math.abs(image.height - height) > 2 || image.pixels.length !== image.width * image.height * 4) {
++    throw Error(`Screen capture size mismatch: ${image.width}x${image.height}, expected ${width}x${height}`);
++  }
++  const captured = nativeImage.createFromBitmap(image.pixels, { width: image.width, height: image.height, scaleFactor: 1 });
++  if (captured.isEmpty()) throw Error('Screen capture returned an empty image');
++  return captured.toDataURL();
++}
+diff --git a/packages/electron-screenshots/src/preload.ts b/packages/electron-screenshots/src/preload.ts
+index 602f3c540a73c69ea7014b80f68a39d05b80a937..025e81f9b92250c3adbb4846db5a3997416b84e2 100644
+--- a/packages/electron-screenshots/src/preload.ts
++++ b/packages/electron-screenshots/src/preload.ts
+@@ -57,6 +57,7 @@ contextBridge.exposeInMainWorld('screenshots', {
+     };
+ 
+     const listeners = map.get(fn) ?? {};
++    if (listeners[channel]) ipcRenderer.off(`SCREENSHOTS:${channel}`, listeners[channel]);
+     listeners[channel] = listener;
+     map.set(fn, listeners);
+ 
+@@ -68,6 +69,7 @@ contextBridge.exposeInMainWorld('screenshots', {
+     const listeners = map.get(fn) ?? {};
+     const listener = listeners[channel];
+     delete listeners[channel];
++    if (Object.keys(listeners).length === 0) map.delete(fn);
+ 
+     if (!listener) {
+       return;
+diff --git a/packages/react-screenshots/rsbuild.config.ts b/packages/react-screenshots/rsbuild.config.ts
+index 935587eab81ffb4e00c2fd808437170c2c6d9e08..316d7bacc1f1a49e22f193ec3dfc5f5b1aaa9f2d 100644
+--- a/packages/react-screenshots/rsbuild.config.ts
++++ b/packages/react-screenshots/rsbuild.config.ts
+@@ -10,8 +10,13 @@ export default defineConfig({
+       electron: './src/electron/index.tsx',
+     },
+   },
++  // Inline scripts execute immediately: the root element must exist first.
++  html: { inject: 'body' },
+   output: {
+     assetPrefix: './',
++    inlineScripts: true,
++    inlineStyles: true,
++    dataUriLimit: { image: 1000000, font: 1000000 },
+   },
+   plugins: [pluginReact(), pluginLess()],
+ });
+diff --git a/packages/react-screenshots/src/Screenshots/ScreenshotsCanvas/index.tsx b/packages/react-screenshots/src/Screenshots/ScreenshotsCanvas/index.tsx
+index 93263317b9156c096449d907840242ebb91390be..3b5cf8721d8f76adbd46cc433d7f73faa739e2b5 100644
+--- a/packages/react-screenshots/src/Screenshots/ScreenshotsCanvas/index.tsx
++++ b/packages/react-screenshots/src/Screenshots/ScreenshotsCanvas/index.tsx
+@@ -77,6 +77,9 @@ export default memo(
+       ctx.imageSmoothingEnabled = true;
+       // 设置太高，图片会模糊
+       ctx.imageSmoothingQuality = "low";
++      // Keep the preview at the same physical resolution as exported PNGs.
++      // Drawing into a CSS-pixel bitmap blurs annotations on fractional-DPI PCs.
++      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+       ctx.clearRect(0, 0, bounds.width, bounds.height);
+ 
+       history.stack.slice(0, history.index + 1).forEach((item) => {
+@@ -238,8 +241,8 @@ export default memo(
+           <canvas
+             ref={canvasRef}
+             className="screenshots-canvas-panel"
+-            width={bounds?.width || 0}
+-            height={bounds?.height || 0}
++            width={Math.round((bounds?.width || 0) * window.devicePixelRatio)}
++            height={Math.round((bounds?.height || 0) * window.devicePixelRatio)}
+           />
+         </div>
+         <div
+diff --git a/packages/react-screenshots/src/Screenshots/ScreenshotsContext.ts b/packages/react-screenshots/src/Screenshots/ScreenshotsContext.ts
+index 957fbc06ae8521e9036af34df2b15f275a875ac2..0e22faad7e428f985b4d406bee4394fde3c3aee6 100644
+--- a/packages/react-screenshots/src/Screenshots/ScreenshotsContext.ts
++++ b/packages/react-screenshots/src/Screenshots/ScreenshotsContext.ts
+@@ -5,6 +5,7 @@ import type { Lang } from './zh_CN';
+ import zhCN from './zh_CN';
+ 
+ export interface ScreenshotsContextStore {
++  resetOnSave: boolean;
+   url?: string;
+   image: HTMLImageElement | null;
+   width: number;
+@@ -33,6 +34,7 @@ export interface ScreenshotsContextValue {
+ 
+ export default React.createContext<ScreenshotsContextValue>({
+   store: {
++    resetOnSave: true,
+     url: undefined,
+     image: null,
+     width: 0,
+diff --git a/packages/react-screenshots/src/Screenshots/composeImage.ts b/packages/react-screenshots/src/Screenshots/composeImage.ts
+index 72fc615fed601252547cdf0612f52eed0036ea38..c70287bd37e72b527df1ac639873dad3fbf9be00 100644
+--- a/packages/react-screenshots/src/Screenshots/composeImage.ts
++++ b/packages/react-screenshots/src/Screenshots/composeImage.ts
+@@ -7,6 +7,7 @@ interface ComposeImageOpts {
+   height: number;
+   history: History;
+   bounds: Bounds;
++  annotationCanvas?: HTMLCanvasElement;
+ }
+ 
+ export default function composeImage({
+@@ -15,11 +16,12 @@ export default function composeImage({
+   height,
+   history,
+   bounds,
++  annotationCanvas,
+ }: ComposeImageOpts): Promise<Blob> {
+   return new Promise<Blob>((resolve, reject) => {
+     const $canvas = document.createElement('canvas');
+-    const targetWidth = bounds.width * window.devicePixelRatio;
+-    const targetHeight = bounds.height * window.devicePixelRatio;
++    const targetWidth = Math.round(bounds.width * window.devicePixelRatio);
++    const targetHeight = Math.round(bounds.height * window.devicePixelRatio);
+     $canvas.width = targetWidth;
+     $canvas.height = targetHeight;
+ 
+@@ -55,11 +57,26 @@ export default function composeImage({
+       bounds.height,
+     );
+ 
+-    history.stack.slice(0, history.index + 1).forEach((item) => {
+-      if (item.type === HistoryItemType.Source) {
+-        item.draw(ctx, item);
+-      }
+-    });
++    // Composite the same physical-resolution annotation layer the user sees.
++    // Repainting vectors directly over the opaque background changes edge blending.
++    if (annotationCanvas && annotationCanvas.width === targetWidth && annotationCanvas.height === targetHeight) {
++      ctx.setTransform(1, 0, 0, 1, 0, 0);
++      ctx.drawImage(annotationCanvas, 0, 0);
++    } else {
++      const annotations = document.createElement('canvas');
++      annotations.width = targetWidth;
++      annotations.height = targetHeight;
++      const annotationContext = annotations.getContext('2d');
++      if (!annotationContext) return reject(new Error('annotation canvas unavailable'));
++      annotationContext.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
++      history.stack.slice(0, history.index + 1).forEach((item) => {
++        if (item.type === HistoryItemType.Source) {
++          item.draw(annotationContext, { ...item, isSelected: false });
++        }
++      });
++      ctx.setTransform(1, 0, 0, 1, 0, 0);
++      ctx.drawImage(annotations, 0, 0);
++    }
+ 
+     $canvas.toBlob((blob) => {
+       if (!blob) {
+diff --git a/packages/react-screenshots/src/Screenshots/hooks/useHistory.ts b/packages/react-screenshots/src/Screenshots/hooks/useHistory.ts
+index 8469e7869f30a24bc43d446308d71a3aa78c76c7..f4015c87089cb33aa9f4359b15b9db34b713f072 100644
+--- a/packages/react-screenshots/src/Screenshots/hooks/useHistory.ts
++++ b/packages/react-screenshots/src/Screenshots/hooks/useHistory.ts
+@@ -125,6 +125,8 @@ export default function useHistory(): HistoryValueDispatcher {
+   );
+ 
+   const clearSelect = useCallback(() => {
++    // Preserve the visible raster when there is no selection to clear.
++    if (!history.stack.some((item) => item.type === HistoryItemType.Source && item.isSelected)) return;
+     history.stack.forEach((item) => {
+       if (item.type === HistoryItemType.Source) {
+         item.isSelected = false;
+diff --git a/packages/react-screenshots/src/Screenshots/index.tsx b/packages/react-screenshots/src/Screenshots/index.tsx
+index f275839f7ed44334aef830cfabbb25a350d5da11..9866dc07894f33beb76877476b709388f5444d90 100644
+--- a/packages/react-screenshots/src/Screenshots/index.tsx
++++ b/packages/react-screenshots/src/Screenshots/index.tsx
+@@ -18,6 +18,8 @@ export interface ScreenshotsProps {
+   height: number;
+   lang?: Partial<Lang>;
+   className?: string;
++  /** Keep edits while an asynchronous save dialog is pending or cancelled. */
++  resetOnSave?: boolean;
+   [key: string]: unknown;
+ }
+ 
+@@ -27,6 +29,7 @@ export default function Screenshots({
+   height,
+   lang,
+   className,
++  resetOnSave = true,
+   ...props
+ }: ScreenshotsProps): ReactElement {
+   const propsRef = useRef(props);
+@@ -43,6 +46,7 @@ export default function Screenshots({
+   const [operation, setOperation] = useState<string | undefined>(undefined);
+ 
+   const store = {
++    resetOnSave,
+     url,
+     width,
+     height,
+diff --git a/packages/react-screenshots/src/Screenshots/operations/Ok/index.tsx b/packages/react-screenshots/src/Screenshots/operations/Ok/index.tsx
+index 5a4b98d04d06f7e14e166392e2c15bba64527a7a..8eb49df2d4525bd26c2926e1679eb4bafe0c2edb 100644
+--- a/packages/react-screenshots/src/Screenshots/operations/Ok/index.tsx
++++ b/packages/react-screenshots/src/Screenshots/operations/Ok/index.tsx
+@@ -27,6 +27,7 @@ export default function Ok(): ReactElement {
+         height,
+         history,
+         bounds,
++        annotationCanvas: canvasContextRef.current.canvas,
+       }).then((blob) => {
+         call('onOk', blob, bounds);
+         reset();
+diff --git a/packages/react-screenshots/src/Screenshots/operations/Save/index.tsx b/packages/react-screenshots/src/Screenshots/operations/Save/index.tsx
+index 09b612576c5597205c438d5c77ab00e0187f2f9d..84573960cf2b85adfd800af56189042316c5fd30 100644
+--- a/packages/react-screenshots/src/Screenshots/operations/Save/index.tsx
++++ b/packages/react-screenshots/src/Screenshots/operations/Save/index.tsx
+@@ -9,7 +9,7 @@ import useStore from '../../hooks/useStore';
+ import ScreenshotsButton from '../../ScreenshotsButton';
+ 
+ export default function Save(): ReactElement {
+-  const { image, width, height, history, bounds, lang } = useStore();
++  const { image, width, height, history, bounds, lang, resetOnSave } = useStore();
+   const canvasContextRef = useCanvasContextRef();
+   const [, historyDispatcher] = useHistory();
+   const call = useCall();
+@@ -27,9 +27,10 @@ export default function Save(): ReactElement {
+         height,
+         history,
+         bounds,
++        annotationCanvas: canvasContextRef.current.canvas,
+       }).then((blob) => {
+         call('onSave', blob, bounds);
+-        reset();
++        if (resetOnSave) reset();
+       });
+     });
+   }, [
+@@ -42,6 +43,7 @@ export default function Save(): ReactElement {
+     bounds,
+     call,
+     reset,
++    resetOnSave,
+   ]);
+ 
+   return (
+diff --git a/packages/react-screenshots/src/electron/app.tsx b/packages/react-screenshots/src/electron/app.tsx
+index 7f545c2f623e6149e9c01364ea4bb4c5d8861d59..53afd0d69b8f470978d4d3c5921bc4aac80d01b2 100644
+--- a/packages/react-screenshots/src/electron/app.tsx
++++ b/packages/react-screenshots/src/electron/app.tsx
+@@ -88,6 +88,7 @@ export default function App(): ReactElement {
+   return (
+     <div className="body">
+       <Screenshots
++        resetOnSave={false}
+         url={url}
+         width={width}
+         height={height}
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index b87c53c0843b19108b1daf46186c1a33ce0171c1..55b2a05eede0a2e34f556668434c4dc9c3b0a4d5 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -20,12 +20,13 @@ importers:
+       fs-extra:
+         specifier: ^11.3.3
+         version: 11.3.3
+-      node-screenshots:
+-        specifier: ^0.2.8
+-        version: 0.2.8
+       react-screenshots:
+         specifier: workspace:*
+         version: link:../react-screenshots
++    optionalDependencies:
++      node-screenshots:
++        specifier: ^0.2.8
++        version: 0.2.8
+     devDependencies:
+       '@types/debug':
+         specifier: ^4.1.12
+diff --git a/scripts/build-harmony.cjs b/scripts/build-harmony.cjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..bd72de87444cebd6655c6e90ea0f9a3e8da20e8a
+--- /dev/null
++++ b/scripts/build-harmony.cjs
+@@ -0,0 +1,77 @@
++'use strict';
++// Offline, reproducible target packaging. Never consumes the old production trees.
++const fs = require('node:fs');
++const path = require('node:path');
++const cp = require('node:child_process');
++const source = path.resolve(__dirname, '..');
++const lib = path.join(source, 'packages/electron-screenshots');
++const react = path.join(source, 'packages/react-screenshots');
++const staging = path.join(source, '.adapt-staging/functional-electron');
++const renderer = path.join(staging, 'renderer');
++function json(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
++function link(name, target) {
++  const dest = path.join(staging, 'node_modules', name);
++  fs.mkdirSync(path.dirname(dest), { recursive: true });
++  if (!fs.existsSync(dest)) fs.symlinkSync(target, dest, 'dir');
++}
++function materializeRuntime() {
++  const seen = new Map();
++  function resolvePackage(name, from) {
++    for (let dir = from; dir !== path.dirname(dir); dir = path.dirname(dir)) {
++      const p = path.join(dir,'node_modules',name);
++      if (fs.existsSync(path.join(p,'package.json'))) return fs.realpathSync(p);
++    }
++    throw Error('Installed dependency missing: '+name);
++  }
++  function copy(name, from) {
++    const original=resolvePackage(name,from);
++    if (seen.has(name)) { if(seen.get(name)!==original) throw Error('Conflicting dependency versions: '+name); return; }
++    seen.set(name,original);
++    const dest=path.join(staging,'node_modules',name);
++    fs.cpSync(original,dest,{recursive:true,dereference:true,filter:p=>p===original || !path.relative(original,p).split(path.sep).some(x=>x==='node_modules'||x.startsWith('.'))});
++    const pkg=json(path.join(original,'package.json'));
++    for(const child of Object.keys({...pkg.dependencies,...pkg.peerDependencies})) copy(child,original);
++  }
++  for(const name of ['debug','fs-extra']) copy(name,lib);
++  for(const name of ['react','react-dom']) copy(name,react);
++}
++function prepare() {
++  fs.mkdirSync(staging, { recursive: true });
++  const pkg = json(path.join(lib, 'package.json'));
++  // Electron is supplied by the HAP, not the npm desktop executable downloader.
++  pkg.peerDependenciesMeta = { electron: { optional: true } };
++  pkg.dependencies['react-screenshots'] = json(path.join(react, 'package.json')).version;
++  pkg.scripts = { build: 'node ../../scripts/build-harmony.cjs build' };
++  delete pkg.devDependencies;
++  fs.writeFileSync(path.join(staging, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
++  materializeRuntime();
++  fs.mkdirSync(renderer, { recursive: true });
++  fs.cpSync(path.join(react, 'src'), path.join(renderer, 'src'), { recursive: true });
++  for (const name of ['package.json','rsbuild.config.ts','rslib.config.ts','tsconfig.json']) fs.copyFileSync(path.join(react,name),path.join(renderer,name));
++  fs.mkdirSync(path.join(renderer,'node_modules'),{recursive:true});
++  for(const name of ['@rsbuild','@rslib','@types','typescript']) {
++    const dest=path.join(renderer,'node_modules',name);
++    if(!fs.existsSync(dest)) fs.symlinkSync(path.join(react,'node_modules',name),dest,'dir');
++  }
++  link('react-screenshots', renderer);
++  // node-screenshots stays optional and deliberately uninstalled in the OHOS target tree.
++  for (const name of ['node-screenshots', 'electron']) {
++    if (fs.existsSync(path.join(staging, 'node_modules', name))) throw Error('Unexpected target dependency: ' + name);
++  }
++  fs.copyFileSync(path.join(source, 'LICENSE'), path.join(staging, 'LICENSE'));
++}
++function run(cwd, bin, args) {
++  const result = cp.spawnSync(process.execPath, [path.join(cwd, 'node_modules', bin), ...args], { cwd, stdio: 'inherit' });
++  if (result.status !== 0) throw Error('Build failed: ' + bin);
++}
++prepare();
++if (process.argv[2] !== 'prepare') {
++  require('./build-ohos-capture.cjs');
++  run(lib, 'typescript/bin/tsc', ['--pretty', 'false', '--outDir', path.join(staging,'lib')]);
++  run(renderer, '@rsbuild/core/bin/rsbuild.js', ['build']);
++  run(renderer, '@rslib/core/bin/rslib.js', ['build']);
++  const html = fs.readFileSync(path.join(renderer, 'dist/electron.html'), 'utf8');
++  if (html.length < 50000 || /<script[^>]+src=|<link[^>]+rel="stylesheet"/.test(html)) throw Error('Editor is not self-contained');
++  if (html.indexOf('<script') < html.indexOf('<div id="root"')) throw Error('Inline editor boot executes before its root element');
++  if (/renderer fixture|__fixture|Test-only stand-in/.test(html)) throw Error('Test fixture leaked into editor');
++}
+diff --git a/scripts/build-ohos-capture.cjs b/scripts/build-ohos-capture.cjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..db8a1e7d8e0dd43a18ece8dba5f15ccab114a27d
+--- /dev/null
++++ b/scripts/build-ohos-capture.cjs
+@@ -0,0 +1,19 @@
++'use strict';
++const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
++const source=path.resolve(__dirname,'..'),ws=path.dirname(source);
++const caps=JSON.parse(fs.readFileSync(path.join(ws,'.ohos-adaptation-pc/00-env.json'))).capabilities;
++const ndk=path.join(process.env.DEVECO_SDK_HOME||caps.sdk.path,'default/openharmony/native');
++const target=path.join(source,'.adapt-staging/functional-electron/native/screenshots_capture.node');
++fs.mkdirSync(path.dirname(target),{recursive:true});
++const args=['--target=aarch64-linux-ohos','--sysroot='+path.join(ndk,'sysroot'),'-DOHOS_PLATFORM=OHOS','-D__OHOS__','-DHIDE_NAPI_AND_UV','-DNAPI_VERSION=8','-fPIC','-fvisibility=hidden','-O2','-shared',
++  '-I'+caps.electron_toolchain.napi_include_dir,path.join(source,'packages/electron-screenshots/native/ohos_capture.c'),caps.electron_toolchain.napi_shim,
++  '-L'+path.join(ndk,'sysroot/usr/lib/aarch64-linux-ohos'),'-lnative_display_manager','-lpixelmap','-ldl','-Wl,-z,defs','-o',target];
++const r=cp.spawnSync(path.join(ndk,'llvm/bin/clang'),args,{stdio:'inherit'});
++if(r.status!==0)throw Error('OHOS capture addon compilation failed');
++// HAP signing signs nativeFiles together with the application.
++fs.writeFileSync(target+'.elf.txt','');
++for(const args of [['-h',target],['-d',target],['--dyn-syms',target]]){
++ const r=cp.spawnSync(path.join(ndk,'llvm/bin/llvm-readelf'),args,{encoding:'utf8'});
++ if(r.status!==0)throw Error(r.stderr);
++ fs.appendFileSync(target+'.elf.txt',r.stdout);
++}

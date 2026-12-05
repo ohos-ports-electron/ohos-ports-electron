@@ -1,0 +1,16 @@
+--- a/packages/electron-screenshots/src/ohosCapture.ts
++++ b/packages/electron-screenshots/src/ohosCapture.ts
+@@ -13,9 +13,11 @@
+   if (typeof permissions.requestSystemPermission !== 'function') throw Error('Electron-OH screen permission API is unavailable');
+   if (!await permissions.requestSystemPermission('screen-capture')) throw Error('Screen capture permission denied; declare ohos.permission.CUSTOM_SCREEN_CAPTURE in the host HAP');
+   if (!binding) {
+-    const dirs = [path.resolve(__dirname, '../native'),
++    // HAP native libraries carry executable signatures; resfile copies do not on Electron-OH 40.
++    const dirs = [
+       '/data/storage/el1/bundle/electron/libs/arm64', '/data/storage/el1/bundle/libs/arm64',
+-      '/data/storage/el1/bundle/electron/libs/arm64-v8a', '/data/storage/el1/bundle/libs/arm64-v8a'];
++      '/data/storage/el1/bundle/electron/libs/arm64-v8a', '/data/storage/el1/bundle/libs/arm64-v8a',
++      path.resolve(__dirname, '../native')];
+     const file = dirs.map(dir => path.join(dir, 'screenshots_capture.node')).find(file => fs.existsSync(file));
+     if (!file) throw Error('screenshots_capture.node is missing from the host HAP native libraries');
+     binding = require(file) as CaptureBinding;

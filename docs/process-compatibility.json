@@ -692,5 +692,24 @@
       "ports/console/0.7.2/electron-oh/release-evidence.json"
     ],
     "reviewed_at": "2026-12-05"
+  },
+  "@ohos-ports-electron/electron-screenshots": {
+    "version": "0.6.2-electron-oh.0",
+    "main": true,
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "main_note": "通过真实屏幕采集、编辑、剪贴板、保存/取消和生命周期双冷启动验收；要求带权限与签名原生库的适配 HAP。",
+    "renderer_note": "包主入口用于 Electron 主进程；内置 React 编辑器及受限 preload/IPC 已实测，不代表普通渲染页面可直接加载主入口。",
+    "electron_note": "单屏范围；34.8.6 / 37.2.0 / 40.0.1，使用 release-evidence 列出的精确引擎与框架条件。多显示器未验收。",
+    "evidence": [
+      "ports/electron-screenshots/0.6.2/electron-oh/release-evidence.json",
+      "ports/electron-screenshots/0.6.2/README.md"
+    ],
+    "reviewed_at": "2026-12-05"
   }
 }

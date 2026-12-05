@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "version": "0.6.2",
+    "sha256": "002ece988bab81c9ec37b10d8712d4304045a9b1d17148668e9fff368bc89f6c",
+    "integrity": "sha512-7AxeYNLhnRApFKT8pKcYH4CExVrSRj+957fyz083VNywOsWR2t9Wivol1imBPayf4C7OTOT/UNtHEyrvR7kVTg==",
+    "url": "https://registry.npmjs.org/electron-screenshots/-/electron-screenshots-0.6.2.tgz",
+    "name": "electron-screenshots"
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/electron-screenshots",
+    "version": "0.6.2-electron-oh.0",
+    "sha256": "ae2378f1d21a9b5f2919f9e10b2cf406c0b09d066331baf42c63ec5165a33600",
+    "integrity": "sha512-8mWzm55s8TQK6Zr6i4S2cLJNHhZb4vOW0MyMPwpb4cn/WYFoaVvhRCf6L1J3kRxiNCfz51sJCjJ4eeawiYdaZQ=="
+  },
+  "source": {
+    "commit": "db3f8dd69b1aa9e1d3ea7ee5fa950ced1a436803",
+    "repository": "https://github.com/nashaofu/screenshots",
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/electron-screenshots-0.6.2-electron-oh.0-evidence/source.tar",
+    "sha256": "30c7cd779e7e1a9470a4132fa0d43e6b33a8895df632e1d8453ea21bc2b4fb5a"
+  },
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/electron-screenshots/0.6.2"
+  },
+  "sourcePatches": {
+    "0001-source-ohos.patch": "abdfb73b256a167a18eef786bf86194bdfd5f0a579d3c15fb5772e72b9e9ef80",
+    "0002-dispose-pending-reset.patch": "a811024e929257da0ee0037b9455390c321cfc5b8c10ba4b96fba4091bd54a53",
+    "0003-ohos-platform-alias.patch": "3361cc2f121d2ae20412e1517d8a5d95726c579f152f39199601409010dd3e2f",
+    "0004-signed-native-path.patch": "3db4746d715f882c1de37715289411666d41f41456317074e9a8231042eb286e"
+  },
+  "packagePatches": {
+    "0005-generated-library.patch": "a6d55f795b205059f4dbde2457a3989ddaac59d24f6408436eebb986f61ec5ac"
+  },
+  "builtPayload": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/electron-screenshots-0.6.2-electron-oh.0-evidence/built-payload.tar.gz",
+    "sha256": "d27bf56ef4caea8de58b152b53ae176d8acf96ac202fde5b3620bcf794c0958e",
+    "scope": "Native capture, source-built patched React editor, and pinned runtime dependencies; independently rebuilt from source in device evidence"
+  },
+  "frozenArchive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/electron-screenshots-0.6.2-electron-oh.0-evidence/candidate.tgz",
+    "sha256": "ae2378f1d21a9b5f2919f9e10b2cf406c0b09d066331baf42c63ec5165a33600"
+  },
+  "licenseFiles": {
+    "LLVM-NOTICE.txt": "0c3e828f1d91ce25fee65845c657050abb50fa23309124e60e02f14adc4f2863",
+    "OHOS-NDK-NOTICE.txt": "b28cdd10e2600e0fc28f9d7ae4f6c6c2ad71671b2d5cb0c4973ff47299345a21",
+    "Electron-MIT.txt": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d"
+  }
+}

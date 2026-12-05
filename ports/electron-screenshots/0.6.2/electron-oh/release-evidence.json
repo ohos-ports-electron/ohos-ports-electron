@@ -1,0 +1,188 @@
+{
+  "status": "ready",
+  "candidateSha256": "ae2378f1d21a9b5f2919f9e10b2cf406c0b09d066331baf42c63ec5165a33600",
+  "scope": {
+    "node": "User-confirmed helper/runtime boundary only",
+    "electron": "16 single-screen functionality cases plus helper; no multi-display claim"
+  },
+  "targets": {
+    "node": {
+      "runIds": [
+        "727a5614-22cf-4e12-9348-dcdf9515e085",
+        "6af9e008-30bf-4404-a17a-ea972dea61cb"
+      ],
+      "pids": [
+        44768,
+        44831
+      ],
+      "passed": [
+        4,
+        4
+      ],
+      "versions": {
+        "node": "24.13.0"
+      },
+      "engineSha256": "f91f1fa076d3061db8799f70a50f85e71191764c6a4b2df6fb4936b02885898c",
+      "hapSha256": "586f7ff749125cf8ae54ba603ad6e44d880b20dece1800c776d8e84c8df4f482",
+      "reportSha256": "7621059e3c59c4218baa1216e74dfb41526d05b53ae4dc464c4920368e2239ec",
+      "conditions": [
+        "--jitless; LD_PRELOAD=libsyscall_fallback.so; standalone HNP Node runtime inherited from local reference"
+      ]
+    },
+    "electron34": {
+      "runIds": [
+        "159e0458-a470-4bf9-aee6-d4f4618931c4",
+        "a820904a-d18b-4c9b-9998-531ff8e18187"
+      ],
+      "pids": [
+        60630,
+        63451
+      ],
+      "passed": [
+        17,
+        17
+      ],
+      "versions": {
+        "node": "20.18.1",
+        "electron": "v34.8.6-release",
+        "chrome": "132.0.6834.161"
+      },
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+      "hapSha256": "0bb30f1b2970720b539f1aff673623aac40b2ef053f2b7551e57890ac1d04b30",
+      "reportSha256": "c17433510d1e62d4606c776609942a4ff5922a44b7ecbd872cfd8296dddc85f3",
+      "conditions": [
+        "Single physical display; CUSTOM_SCREEN_CAPTURE, READ_PASTEBOARD, WINDOW_TOPMOST declared; signed native addon; nativeLib debugSymbol.exclude preserves exact addon bytes",
+        "SDK22 framework compatibility; exact source inventory and patches retained in reports/framework-patches",
+        "screenshot permission alias mapped to CUSTOM_SCREEN_CAPTURE"
+      ]
+    },
+    "electron37": {
+      "runIds": [
+        "e5052d53-09a5-4294-a335-8928debcc971",
+        "84a816f1-887e-4a87-9a5e-ba5043450fd1"
+      ],
+      "pids": [
+        33672,
+        35820
+      ],
+      "passed": [
+        17,
+        17
+      ],
+      "versions": {
+        "node": "22.17.0",
+        "electron": "37.2.0",
+        "chrome": "138.0.7204.45"
+      },
+      "engineSha256": "ac04981e723cc8e5ad9d0821948be22e689e3f3be87879c7002e58f4f71aa350",
+      "hapSha256": "db98a0562561ea4ae4558ed0752adfab05d43376bf2f42983f74971607b92e64",
+      "reportSha256": "99b93812e8961184677be5de7f0c55d2bca0cd264d7f778904f9204ed43d70b9",
+      "conditions": [
+        "Single physical display; CUSTOM_SCREEN_CAPTURE, READ_PASTEBOARD, WINDOW_TOPMOST declared; signed native addon; nativeLib debugSymbol.exclude preserves exact addon bytes",
+        "SDK22 framework compatibility; exact source inventory and patches retained in reports/framework-patches",
+        "Reference parent-bound save picker and decoded file URI handling; no-tray visibility framework"
+      ]
+    },
+    "electron40": {
+      "runIds": [
+        "c08dfd67-8c53-4927-abc0-7b7d8932c017",
+        "1b271821-e85e-4be8-b9d7-d2dd93e24321"
+      ],
+      "pids": [
+        45488,
+        48150
+      ],
+      "passed": [
+        17,
+        17
+      ],
+      "versions": {
+        "node": "24.11.1",
+        "electron": "v40.0.1-release",
+        "chrome": "144.0.7559.76"
+      },
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+      "hapSha256": "492f118b5d5c6ed4014d1a287b162aa701874a38bbc60ea75a44d8188d0ff745",
+      "reportSha256": "edb8c5eb9d038842631b251e726cb84e33da9f3838200eba6fe6fa79487954fa",
+      "conditions": [
+        "Single physical display; CUSTOM_SCREEN_CAPTURE, READ_PASTEBOARD, WINDOW_TOPMOST declared; signed native addon; nativeLib debugSymbol.exclude preserves exact addon bytes",
+        "SDK22 framework compatibility; exact source inventory and patches retained in reports/framework-patches",
+        "capture permission alias mapped to CUSTOM_SCREEN_CAPTURE; engine translates screen-capture to capture"
+      ]
+    }
+  },
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/electron-screenshots-0.6.2-electron-oh.0-evidence/device-evidence.tar.gz",
+    "sha256": "bb1c6ca847c720bbbce609846de7fde8f3814fab7c018e87a2c1539eca07c3cb",
+    "files": {
+      "PROVENANCE.md": "58d83f8f831f0c94712e948f2a27df787235f2db88be61f837f5295da4d4fd4b",
+      "demos/electron34/attempts/final11/install.log": "0b34a8ca89e411f48f070a9b5142dbb71b9c299cc18b9a1837f7b0187a2a7549",
+      "demos/electron34/attempts/final11/verify.log": "b486fa7b028fbaf1bc2052f8dd0a719996e247f2668c8da6cf2aa05a2cdbe793",
+      "demos/electron37/attempts/final7/install.log": "bd2d68c2670bdc85ff6c5551a829af0a259873c020276bcc4a1f5bf6d70790e1",
+      "demos/electron37/attempts/final7/verify.log": "c90133af4a1f184b994899f2e3ae59cb44890cf724b8ab7538fac5f675d5e2d1",
+      "demos/electron40/attempts/final8/install.log": "cc9f62285bd4326ab017f7110fb3516b341e6c6f7def1954f8572fc864889b8a",
+      "demos/electron40/attempts/final8/verify.log": "69691666e3784060573eabbc96f5c4042a9c8e79429079fec39c3f574424a68f",
+      "demos/functional/cases.json": "88a057eeb2906af83dce93e8148982cbed36e64710b7f5cd6306f3f61a73ab08",
+      "demos/functional/context-preload.cjs": "1743eaeaa6f9008aac3180646bc9bb44c190a77c57a8d7d778014471ab3b7271",
+      "demos/functional/context.html": "53ac7b659ea2f59cf3c32d7529acc13de72c6eae4245dd88f6caa401ca7f635d",
+      "demos/functional/ctx-probe.mjs": "bbdebbe0fc26cd8a71a682f07f1d7ce6aedb793ee91c2cde6cd6443fba3b1459",
+      "demos/functional/device-evidence.cjs": "cf4097fb7d9b6c360802d729e2087c7f4eb486170668177a17cb8e4f99718157",
+      "demos/functional/electron-context.cjs": "3904b3554e0cd2332f8e05ad0244b9a4775d70c7ee96806ea2d4e1b8098a9428",
+      "demos/functional/filter.json": "722a014081d8952c6ea44b7c6763b4865090b4ec3e642b5fc3c2c1d25d184ce5",
+      "demos/functional/index.html": "95d29390611be062f00c490beab787abc489c1d9303342fa3091cf1c3962d617",
+      "demos/functional/main.cjs": "4a98abd546a310d6bc81bd6478e6d3b7ede3baaee21a071c830e950074acc897",
+      "demos/functional/renderer-dom-probe.mjs": "4113b97c18a0e0cc15b49edb2a960cd2cf285ec7c08659d4b8219f27b833a456",
+      "demos/functional/results-preload.cjs": "3e0ff9619cb3dee69706fd1a4451b8129d2ad774553f86da02057bf10ad6d6a5",
+      "demos/functional/suite.cjs": "6819dfb068d00e28af560bb2ab37d1df303db45a888759e4ca6bb4984a28a7eb",
+      "demos/functional-e34/device-evidence.cjs": "0b14c49295cdf2666a127c0ab3060098ee7ea42bcd4a815c8577b5382094235d",
+      "demos/node/attempts/final7/install.log": "b579f5ac3310104d65b4f8657308bc27f177a7ddf47d8e35dfbeb15455748240",
+      "demos/node/attempts/final7/verify.log": "66e8e6e7ce1b9ce8fda87c81aa99d136a8553e8cc32035f5ea440704bfe61bd3",
+      "demos/shared/node-suite-entry.cjs": "5a12a2fd30d6b9a81cfccd8fbeb7639e4dee4f3bc270839aadb77ad9b3c10481",
+      "demos/test-plan.json": "324715039b6926c58df25db4e9997b138a16e6b639c1c22e2767abdc19ac7b09",
+      "reports/baseline/electron34.json": "9390fb81eb604a3082c426dc91db9c071a9fd7d5532242f6ae8415912d7ed6cb",
+      "reports/baseline/electron37.json": "eae30618d15f82b82ae5eaf927af1983fadc54fee66be7def3d26b638e39156b",
+      "reports/baseline/electron40.json": "314f26a15651a18c3fb67f2815d02e2b8e582ce83c33faf30e295c3d52c61c03",
+      "reports/baseline/node.json": "60b1e30ed5d709423cc40405f4a9508997f2301e7d46609f1a350cc9d0aebd91",
+      "reports/candidate/electron34.json": "c17433510d1e62d4606c776609942a4ff5922a44b7ecbd872cfd8296dddc85f3",
+      "reports/candidate/electron37.json": "99b93812e8961184677be5de7f0c55d2bca0cd264d7f778904f9204ed43d70b9",
+      "reports/candidate/electron40.json": "edb8c5eb9d038842631b251e726cb84e33da9f3838200eba6fe6fa79487954fa",
+      "reports/candidate/node.json": "7621059e3c59c4218baa1216e74dfb41526d05b53ae4dc464c4920368e2239ec",
+      "reports/device/electron34/final8-archive/release-run2.json": "1512f86b7b258f65e876e918c9f3f496d895b6523cd1cf9dab385886fd997ddb",
+      "reports/device/electron34/release-run1.json": "018384aa3275deda0c7060263e35a5ac618643acd638f0a7b2ae0c0b91e77b92",
+      "reports/device/electron34/release-run2.json": "c35089efbd1bf594039f6773fe4f32dec46e51598a3d4b2758f5862a493b6758",
+      "reports/device/electron37/release-run1.json": "8c37d756135a68c4ca0a1ad89c25c8428be5ad2d109d7cce2dee8d748f31c94b",
+      "reports/device/electron37/release-run2.json": "eb432105c360159d19e35c6f7f40de90ba20972a76ec3feef9497b719391e672",
+      "reports/device/electron40/release-run1.json": "f70a888e1270e7a59736bf8e1ac640130b90223e8d702c04f093cc9e0df20741",
+      "reports/device/electron40/release-run2.json": "752cd685f0bf486710e97ab594cc582a5414c92d3f55733f9f304a5c09e94b5c",
+      "reports/device/node/release-run1.json": "b86dd53a5d50dfe7c340e57ec2f481006c8a5f42f89863e9bc4ec7f212ea3de3",
+      "reports/device/node/release-run2.json": "865cbe5e7c587d212e0455e90e82c9b9125ed79a25cf01165603439a3ef399a1",
+      "reports/environment/device.json": "bc60d71fffbcc9ea999a106a333712aa45b4eb2cd4f84b2b34dbdae889023f45",
+      "reports/environment/native-provenance.json": "b0fcb6262f775dc756ec730eaed87ac1c5147c19e282abd902a14668819e00fb",
+      "reports/framework-patches/e34-NotificationAdapter.ets.patch": "d31ad9b02f793fc8b5bf59397a6a79146672e0304bc5a6cdc6a56af0fe0e62ca",
+      "reports/framework-patches/e34-PrintAdapter.ets.patch": "0a0b96f76bd32e5581b1770a69f9cfe634574d47ea4e63521a5f3c5c0edda691",
+      "reports/framework-patches/e34-RunningLockAdapter.ets.patch": "3934b42ac4d1285075d216c3500548d3677eba1fbcfb26a40a5d744eb7ce9466",
+      "reports/framework-patches/e34-screen-capture-permission.patch": "169f9de160727a7ca0dfec5b00eafbaad8fdf519b70bec85f48a07c513a0f01e",
+      "reports/framework-patches/e40-NotificationAdapter.ets.patch": "6d48cc6059b6f0aa1860b3dd9b9c67d1ed570d2865566a483b2c68f1391fed8d",
+      "reports/framework-patches/e40-PrintAdapter.ets.patch": "846f12ce716560ee0d9dcf62fc3c5399b66273381ed2f3a70fa578f2f4855784",
+      "reports/framework-patches/e40-RunningLockAdapter.ets.patch": "3934b42ac4d1285075d216c3500548d3677eba1fbcfb26a40a5d744eb7ce9466",
+      "reports/framework-patches/e40-capture-permission.patch": "a39f191f12f7644225534d38f6638ebef9963b495cf80fca030eee07fe1e5dbe",
+      "reports/framework-patches/electron34-preserve-native-bytes.patch": "b31420237da1106c593f546ed1db1c5bc48601c3dd71f1a7b3e79ee8e8ce57f8",
+      "reports/framework-patches/electron40-preserve-native-bytes.patch": "b31420237da1106c593f546ed1db1c5bc48601c3dd71f1a7b3e79ee8e8ce57f8",
+      "reports/framework-patches/source-inventory.json": "5e18d050b642be1d797a64145989f77b54524a815a0e09b9e548b5f518a11cea",
+      "reports/native-layout-audit-final7.json": "18193853dd00cb5bce1a23f590283751e8e11533eecb1208322ee67d83cd0c1e",
+      "reports/npm-install-baseline.log": "1b7ce84f9fd91341f14564570bd34366d28461acda3da7e08350fb92368748bd",
+      "reports/npm-install-native-path.log": "88b9141cb58f11737b41844c74cbe5d9637404f57b3afb015ee2f41ab63691cd",
+      "reports/platform-alias-after.log": "f681f98024adb6a3e8a6fa2e97d6971a346c665e3a73e10219cf92043326e34d",
+      "reports/platform-alias-before.log": "c0fc6c78f1b7c52e38d51c26500be6f2dcf5470fd0c653382b880508e08f5459",
+      "reports/port-source-rebuild-native-path.log": "690a9863b11542f178f75e16bfe59a3a1128bc5232429cd5a05395ee627ab469",
+      "reports/recipe-host-native-path.log": "045895c865f41a2eba0127dd57466be9be26e28ee3ca9316b33e1bdf8c9c531f",
+      "reports/signed-native-path-after.log": "ac4a717442e4cf80d6595e38a9796b7f2c001a8addfec5ec40e77bf7af8da50a",
+      "reports/signed-native-path-before.log": "c47ca8cbdf23db425709d36099e26da5651a99ee151da2f1a93cddd455cf1492",
+      "reports/source-rebuild-final.json": "e768c5f9cc60a95b8d42a09187a17be3763e0389f94bc817c03961a43bace965"
+    }
+  },
+  "sourceRebuild": {
+    "status": "passed",
+    "logSha256": "690a9863b11542f178f75e16bfe59a3a1128bc5232429cd5a05395ee627ab469"
+  }
+}
