@@ -1,0 +1,63 @@
+.github/workflows/ci.yml
+  s_25883976246e12::t_bdcd18c5dbc611 42
+.github/workflows/console-electron-oh.yml
+  s_25883976246e12::t_687a9149a11ca2 1-92
+.github/workflows/pages-deploy.yml
+  s_25883976246e12::t_cb68fade813a20 12
+docs/RELEASING.md
+  s_25883976246e12::t_76a7c3c0cd18fc 3,258-263
+docs/process-compatibility.json
+  s_25883976246e12::t_e567553d7fc6ee 676-694
+ports/console/0.7.2/README.md
+  s_25883976246e12::t_845e2839f7dab7 1-40
+ports/console/0.7.2/build.sh
+  s_25883976246e12::t_20e1eed1448f08 1-4
+ports/console/0.7.2/electron-oh/PACKAGE_README.md
+  s_25883976246e12::t_b607c6cce88864 1-18
+ports/console/0.7.2/electron-oh/README.md
+  s_25883976246e12::t_1eb79b549f07ab 1-17
+ports/console/0.7.2/electron-oh/channel-override.json
+  s_25883976246e12::t_acdf82c59263ff 1-12
+ports/console/0.7.2/electron-oh/inputs.lock.json
+  s_25883976246e12::t_1b7ab47d625d29 1-28
+ports/console/0.7.2/electron-oh/package-inventory.json
+  s_25883976246e12::t_c884c7cd2604b9 1-11
+ports/console/0.7.2/electron-oh/release-evidence.json
+  s_25883976246e12::t_1b613af3882736 1-1355
+ports/console/0.7.2/electron-oh/tests/release-contract.py
+  s_25883976246e12::t_9858c1df758a07 1-34
+ports/console/0.7.2/electron-oh/tests/suite.cjs
+  s_25883976246e12::t_fe1bcc8077c118 1-28
+ports/console/0.7.2/electron-oh/tools/build.py
+  s_25883976246e12::t_8abd8b426417dd 1-45
+ports/console/0.7.2/electron-oh/tools/release.py
+  s_25883976246e12::t_9bd4985c89e0ce 1-105
+ports/console/0.7.2/electron-oh/tools/release_channel.py
+  s_25883976246e12::t_d7aa7b205f696c 1-201
+ports/console/0.7.2/publish.sh
+  s_25883976246e12::t_172bc3455cd2cb 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "a6a70586bd0cbdd0c099d52175c4abc974dc2c57",
+  "prompts": {},
+  "humans": {
+    "h_3643ac0a69b953": {
+      "author": "mzsylr <mazheng20@huawei.com>"
+    }
+  },
+  "sessions": {
+    "s_25883976246e12": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a245b7-dbfd-7ea2-ac1b-cfb1f0ad9c70",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 0,
+      "total_deletions": 0,
+      "overridden_lines": 0
+    }
+  }
+}
