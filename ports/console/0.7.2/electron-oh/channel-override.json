@@ -1,0 +1,12 @@
+{
+  "packageName": "@ohos-ports-electron/console",
+  "version": "0.7.2-electron-oh.0",
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "userInstruction": "完成适配、Electron-OH 25/34/37/40 和独立鸿蒙 Node 真机验证，再完成贡献合入、npm 发布、latest 和 electron-oh 标签及网站展示核验。",
+  "userInstructionSource": "本聊天首条用户任务消息，2026-12-05"
+}

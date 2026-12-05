@@ -1,0 +1,1355 @@
+{
+  "status": "ready",
+  "candidateSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+  "targets": {
+    "node": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "node",
+          "runId": "46e4621c-3c72-4d85-9c93-d85411f7c58e",
+          "pid": 26877,
+          "startedAt": "2026-12-05T10:32:02.927Z",
+          "versions": {
+            "node": "24.13.0",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.5",
+            "ares": "1.34.6",
+            "brotli": "1.1.0",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "137",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.67.1",
+            "openssl": "3.5.4",
+            "simdjson": "4.1.0",
+            "simdutf": "6.4.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.18.2",
+            "unicode": "16.0",
+            "uv": "1.51.0",
+            "uvwasi": "0.0.23",
+            "v8": "13.6.233.17-node.37",
+            "zlib": "1.3.1-470d3a2",
+            "zstd": "1.5.7"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        },
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "node",
+          "runId": "1385c413-7a04-4d6f-8c54-afe71d31f5ba",
+          "pid": 27688,
+          "startedAt": "2026-12-05T10:32:25.777Z",
+          "versions": {
+            "node": "24.13.0",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.5",
+            "ares": "1.34.6",
+            "brotli": "1.1.0",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "137",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.67.1",
+            "openssl": "3.5.4",
+            "simdjson": "4.1.0",
+            "simdutf": "6.4.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.18.2",
+            "unicode": "16.0",
+            "uv": "1.51.0",
+            "uvwasi": "0.0.23",
+            "v8": "13.6.233.17-node.37",
+            "zlib": "1.3.1-470d3a2",
+            "zstd": "1.5.7"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ]
+        }
+      ]
+    },
+    "electron25": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron25",
+          "runId": "5ac41ace-dfec-4de2-aa09-56eca3c63369",
+          "pid": 28110,
+          "startedAt": "2026-12-05T10:33:22.154Z",
+          "versions": {
+            "node": "18.15.0",
+            "v8": "11.4.183.27-electron.0",
+            "uv": "1.44.2",
+            "zlib": "1.2.13",
+            "brotli": "1.0.9",
+            "ares": "1.18.1",
+            "modules": "116",
+            "nghttp2": "1.51.0",
+            "napi": "8",
+            "llhttp": "6.0.10",
+            "uvwasi": "0.0.15",
+            "acorn": "8.8.2",
+            "simdutf": "3.1.0",
+            "undici": "5.20.0",
+            "openssl": "1.1.1",
+            "cldr": "42.0",
+            "icu": "72.1",
+            "tz": "2023a",
+            "unicode": "15.0",
+            "electron": "25.3.2",
+            "chrome": "114.0.5735.248"
+          },
+          "platform": "ohos",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        },
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron25",
+          "runId": "b0bc86dd-42df-4c98-b730-2dfc060e57f3",
+          "pid": 28608,
+          "startedAt": "2026-12-05T10:33:45.837Z",
+          "versions": {
+            "node": "18.15.0",
+            "v8": "11.4.183.27-electron.0",
+            "uv": "1.44.2",
+            "zlib": "1.2.13",
+            "brotli": "1.0.9",
+            "ares": "1.18.1",
+            "modules": "116",
+            "nghttp2": "1.51.0",
+            "napi": "8",
+            "llhttp": "6.0.10",
+            "uvwasi": "0.0.15",
+            "acorn": "8.8.2",
+            "simdutf": "3.1.0",
+            "undici": "5.20.0",
+            "openssl": "1.1.1",
+            "cldr": "42.0",
+            "icu": "72.1",
+            "tz": "2023a",
+            "unicode": "15.0",
+            "electron": "25.3.2",
+            "chrome": "114.0.5735.248"
+          },
+          "platform": "ohos",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        }
+      ]
+    },
+    "electron34": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron34",
+          "runId": "36a12bcf-8e9e-42e2-ba49-49f7011989cc",
+          "pid": 25520,
+          "startedAt": "2026-12-05T10:31:19.759Z",
+          "versions": {
+            "node": "20.18.1",
+            "acorn": "8.12.1",
+            "ada": "2.9.0",
+            "ares": "1.33.1",
+            "base64": "0.5.2",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "1.4.1",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "8.1.2",
+            "modules": "132",
+            "napi": "9",
+            "nghttp2": "1.61.0",
+            "openssl": "0.0.0",
+            "simdutf": "5.5.0",
+            "tz": "2024b",
+            "undici": "6.20.0",
+            "unicode": "15.1",
+            "uv": "1.46.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.2.152.36-electron.0",
+            "zlib": "1.3.0.1-motley",
+            "electron": "v34.8.6-release",
+            "chrome": "132.0.6834.161"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        },
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron34",
+          "runId": "6813c396-a396-4437-ba6c-a6cdb964298d",
+          "pid": 26459,
+          "startedAt": "2026-12-05T10:31:39.867Z",
+          "versions": {
+            "node": "20.18.1",
+            "acorn": "8.12.1",
+            "ada": "2.9.0",
+            "ares": "1.33.1",
+            "base64": "0.5.2",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "1.4.1",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "8.1.2",
+            "modules": "132",
+            "napi": "9",
+            "nghttp2": "1.61.0",
+            "openssl": "0.0.0",
+            "simdutf": "5.5.0",
+            "tz": "2024b",
+            "undici": "6.20.0",
+            "unicode": "15.1",
+            "uv": "1.46.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.2.152.36-electron.0",
+            "zlib": "1.3.0.1-motley",
+            "electron": "v34.8.6-release",
+            "chrome": "132.0.6834.161"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        }
+      ]
+    },
+    "electron37": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron37",
+          "runId": "f539e30b-f398-4050-9858-ca78f06aec92",
+          "pid": 23109,
+          "startedAt": "2026-12-05T10:27:27.665Z",
+          "versions": {
+            "node": "22.17.0",
+            "acorn": "8.14.1",
+            "ada": "2.9.2",
+            "amaro": "0.4.1",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "9.3.0",
+            "modules": "136",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.64.0",
+            "openssl": "0.0.0",
+            "simdjson": "3.12.3",
+            "simdutf": "7.0.0",
+            "tz": "2025b",
+            "undici": "6.21.2",
+            "unicode": "15.1",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.8.258.19-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "37.2.0",
+            "chrome": "138.0.7204.45"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        },
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron37",
+          "runId": "c27dc0be-f592-48fd-8e56-b901717b41ae",
+          "pid": 24037,
+          "startedAt": "2026-12-05T10:27:55.648Z",
+          "versions": {
+            "node": "22.17.0",
+            "acorn": "8.14.1",
+            "ada": "2.9.2",
+            "amaro": "0.4.1",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "9.3.0",
+            "modules": "136",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.64.0",
+            "openssl": "0.0.0",
+            "simdjson": "3.12.3",
+            "simdutf": "7.0.0",
+            "tz": "2025b",
+            "undici": "6.21.2",
+            "unicode": "15.1",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.8.258.19-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "37.2.0",
+            "chrome": "138.0.7204.45"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        }
+      ]
+    },
+    "electron40": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron40",
+          "runId": "c3fc5f48-219e-4a7b-9ee5-db556dc3a33b",
+          "pid": 27268,
+          "startedAt": "2026-12-05T10:33:22.117Z",
+          "versions": {
+            "node": "24.11.1",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.4",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "143",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.66.0",
+            "openssl": "0.0.0",
+            "simdjson": "4.0.7",
+            "simdutf": "7.7.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.16.0",
+            "unicode": "16.0",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.23",
+            "v8": "14.4.258.16-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "v40.0.1-release",
+            "chrome": "144.0.7559.76"
+          },
+          "platform": "ohos",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            }
+          ]
+        },
+        {
+          "phase": "candidate",
+          "packageName": "@ohos-ports-electron/console",
+          "packageVersion": "0.7.2-electron-oh.0",
+          "packageSha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+          "target": "electron40",
+          "runId": "948781e3-6532-470a-9fd7-ba97ef436882",
+          "pid": 28644,
+          "startedAt": "2026-12-05T10:33:46.112Z",
+          "versions": {
+            "node": "24.11.1",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.4",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "143",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.66.0",
+            "openssl": "0.0.0",
+            "simdjson": "4.0.7",
+            "simdutf": "7.7.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.16.0",
+            "unicode": "16.0",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.23",
+            "v8": "14.4.258.16-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "v40.0.1-release",
+            "chrome": "144.0.7559.76"
+          },
+          "platform": "ohos",
+          "arch": "arm64",
+          "expectedTotal": 12,
+          "total": 12,
+          "pass": 12,
+          "fail": 0,
+          "results": [
+            {
+              "name": "CJS returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Existing host methods preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "All 22 methods available",
+              "status": "passed",
+              "expected": 22,
+              "actual": 22,
+              "durationMs": 0
+            },
+            {
+              "name": "Missing methods share no-op",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "No-op accepts arbitrary arguments",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Falsy methods replaced",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Truthy values preserved",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "Unlisted properties untouched",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "CJS import cache identity",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "ESM exact source returns host console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "UMD CommonJS returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "Minified UMD returns console",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/console-evidence-0.7.2-electron-oh.0/console-device-evidence.tgz",
+    "sha256": "e81d502e9538fe1799b91c55caa2b0a2eb0e901fd32843fba40e110a99b62efc",
+    "files": {
+      "reports/baseline/electron37.json": "689b6d465c4f1b6e14e93ec45dc4186358abbd99062fff1f187c82c7cf1d3622",
+      "reports/baseline/electron40.json": "1a2b3f6cf135f1d70179521a3ed8a59af2c5e6a7badcc71c52650e83f29373e7",
+      "reports/baseline/electron25.json": "13a33ea60cdb830a0e131f42ee7960b18c9ab108192d6fd3056b47808cdaf810",
+      "reports/baseline/node.json": "1373e26be18390c0ad56fc221e20c80aa09244d37ef8ad035535c2c38d72c25a",
+      "reports/baseline/electron34.json": "0c74c2eba56ab56a24dbb8b607bfea3e8c31bc41b3dc06bf93e4e58602ce9756",
+      "reports/candidate/electron37.json": "8dca47b5c9fc6c6231ca01c0e74d419f466e1455e72b9daf18311728ccb342dc",
+      "reports/candidate/electron40.json": "229f2e6bc03cb01bb102a1812bea01f435bf998c0e30625a86ce7f346ef285d6",
+      "reports/candidate/electron25.json": "827360758a07af832fdf596d84c56fbe75514b75f838809d7b0fe781e3436f57",
+      "reports/candidate/node.json": "0a641d1865265d2f4e091ff7df88a59f738c012ef12c7a7982a39462d665db52",
+      "reports/candidate/electron34.json": "15841f877a80fe5ac0552c535d70352a75a749b66873a5a13cc9211d05bbc174",
+      "reports/device/electron37/run2.json": "6e45a0834450e977125e25a5f87ac362b02bae9cae169df99c95b1556683c378",
+      "reports/device/electron37/run1.json": "1ba740b39ac104fe680e8dfe50cb4383ba4a081b356debd0ff4e24429e81c3b0",
+      "reports/device/electron25/run2.json": "26fc2bd7dc7ee9a21220d89d23027b3591246aeaad5d53dc304e4c4884d7cf8a",
+      "reports/device/electron25/run1.json": "b9421d49f279382080ab00bdc31e396d99cbce9a7a3429d9b480371f1a489a73",
+      "reports/device/electron40/run2.json": "9311e3d62b58aca33aa225b6f68c9cc2a71c9477ac6a329402173e6e6b6c457b",
+      "reports/device/electron40/run1.json": "fb6cb60963ecfd9735c286134a74bb2ff06a24ff8dfc1c15c4def15a900d5378",
+      "reports/device/electron34/run2.json": "9542171122e2fd28da7a58fb021dc1901ae1f8934f013654d1f914e7f7847370",
+      "reports/device/electron34/run1.json": "11756a709aeb139b390e415ed25594dc4b90892a7b386102dd33177ce927c231",
+      "reports/device/node/run2.json": "e3eb6a354b103d8a2e2c62a6af863c93095f0cbabd2feb5ab79b5da7f13cd428",
+      "reports/device/node/run1.json": "3e7e947ab74209f501fc39b58ac5f4c18474bd2b2fdf13de9a920e6985328a64",
+      "demos/test-plan.json": "74e41e74b183862339aa6ffbd3953a714a4641e6d9b231a06d10c7974c5b6739",
+      "demos/shared/suite.cjs": "214df808717ef7b62239782b26c8a1f5c7a24fffd39a7b2563fdacebc6f41b56",
+      "reports/strict-audit.json": "e3ff3c3675d05021208b87cf41bfcfbb15a4ee30ae293d3c6493aed3fef0f224",
+      "reports/validation-matrix.json": "84e5d477c651ae814f98140f821a5ddd622893d8376bc3a022f4179b9c72a24e"
+    }
+  },
+  "scope": "Archived real-device evidence; CI does not execute a fresh HarmonyOS device job."
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "console",
+    "version": "0.7.2",
+    "url": "https://registry.npmjs.org/console/-/console-0.7.2.tgz",
+    "sha256": "97750437ff37d8706cc67d24b64d05c9b7463aac7fd33810ca022f76c0d17b1b",
+    "integrity": "sha512-+JSDwGunA4MTEgAV/4VBKwUHonP8CzJ/6GIuwPi6acKFqFfHUdSGCm89ZxZ5FfGWdZfkdgAroy5bJ5FSeN/t4g=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/console",
+    "version": "0.7.2-electron-oh.0",
+    "sha256": "4f026c5cc5fa7eadbb926512d06c9efef47e656b485764a0ff5d9833f5647117",
+    "integrity": "sha512-3OVsBZoB4jRpQqdI+Ax8zZO3hrsq4Cs8ca/p1POBKFLngJs+/SK9Sq9zybwec/oJe9B8uNwOcq58pRkpP1riuQ=="
+  },
+  "patches": [],
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/console/0.7.2"
+  },
+  "readmeSha256": "a083ea7ffad000f3f03cb8540ff6f57afae7eaba101cc1e5aab3f35b413b9113"
+}
