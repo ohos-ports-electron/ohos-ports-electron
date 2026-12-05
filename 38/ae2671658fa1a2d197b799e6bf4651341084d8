@@ -1,0 +1,104 @@
+ports/electron-screenshots/0.6.2/patchs/0004-signed-native-path.patch
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-16
+ports/electron-screenshots/0.6.2/electron-oh/tools/release.py
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-123
+.github/workflows/pages-deploy.yml
+  s_ebc4d7f9914e48::t_e002468fdd235c 13
+ports/electron-screenshots/0.6.2/electron-oh/native-inputs.lock.json
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-55
+ports/electron-screenshots/0.6.2/electron-oh/README.md
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-21
+docs/COMPATIBILITY.md
+  s_ebc4d7f9914e48::t_745b41071412d1 44
+ports/electron-screenshots/0.6.2/electron-oh/source-output-inventory.json
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-154
+ports/electron-screenshots/0.6.2/electron-oh/package-inventory.json
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-303
+ports/electron-screenshots/0.6.2/patchs/0003-ohos-platform-alias.patch
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-11
+ports/electron-screenshots/0.6.2/patchs/0005-generated-library.patch
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-805
+ports/electron-screenshots/0.6.2/electron-oh/tests/runtime.test.cjs
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-177
+ports/electron-screenshots/0.6.2/electron-oh/tools/rebuild-source.py
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-27
+docs/process-compatibility.json
+  h_3643ac0a69b953 710-713
+  s_ebc4d7f9914e48::t_745b41071412d1 695-709
+ports/electron-screenshots/0.6.2/electron-oh/tools/build.py
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-40
+ports/electron-screenshots/0.6.2/README.md
+  h_3643ac0a69b953 27
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-26,28-33
+ports/electron-screenshots/0.6.2/electron-oh/inputs.lock.json
+  s_ebc4d7f9914e48::t_e002468fdd235c 1-56
+.github/workflows/electron-screenshots-electron-oh.yml
+  s_ebc4d7f9914e48::t_ecdea69bc4ccb7 1-92
+ports/electron-screenshots/0.6.2/build.sh
+  s_ebc4d7f9914e48::t_501ee47e3cee1d 1-4
+ports/electron-screenshots/0.6.2/electron-oh/PACKAGE_README.md
+  s_ebc4d7f9914e48::t_5146107786c5d3 1-9
+ports/electron-screenshots/0.6.2/electron-oh/UPSTREAM_LICENSE
+  s_ebc4d7f9914e48::t_851a55508c4d07 1-21
+ports/electron-screenshots/0.6.2/electron-oh/channel-override.json
+  s_ebc4d7f9914e48::t_fb3b70cb830e77 1-12
+ports/electron-screenshots/0.6.2/electron-oh/licenses/Electron-MIT.txt
+  s_ebc4d7f9914e48::t_3b626a615d5038 1-21
+ports/electron-screenshots/0.6.2/electron-oh/licenses/LLVM-NOTICE.txt
+  s_ebc4d7f9914e48::t_309a29a96a2e42 1-3099
+ports/electron-screenshots/0.6.2/electron-oh/licenses/OHOS-NDK-NOTICE.txt
+  s_ebc4d7f9914e48::t_be2ca0afd54075 1-13236
+ports/electron-screenshots/0.6.2/electron-oh/package-template.json
+  s_ebc4d7f9914e48::t_1dd256490af7e3 1-52
+ports/electron-screenshots/0.6.2/electron-oh/release-evidence.json
+  s_ebc4d7f9914e48::t_5971ae65bcd0c6 1-188
+ports/electron-screenshots/0.6.2/electron-oh/tests/release-contract.py
+  s_ebc4d7f9914e48::t_7c82994c7cb09a 1-34
+ports/electron-screenshots/0.6.2/electron-oh/tests/source-pnpm-lock.yaml
+  s_ebc4d7f9914e48::t_3bc330e0a5c074 1-1536
+ports/electron-screenshots/0.6.2/electron-oh/tools/release_channel.py
+  s_ebc4d7f9914e48::t_8a9d7230415546 1-201
+ports/electron-screenshots/0.6.2/patchs/0001-source-ohos.patch
+  s_ebc4d7f9914e48::t_99cfb785880e6c 1-1101
+ports/electron-screenshots/0.6.2/patchs/0002-dispose-pending-reset.patch
+  s_ebc4d7f9914e48::t_7712d3a480b832 1-30
+ports/electron-screenshots/0.6.2/publish.sh
+  s_ebc4d7f9914e48::t_7b1a0b226ae2be 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "38ae2671658fa1a2d197b799e6bf4651341084d8",
+  "prompts": {},
+  "humans": {
+    "h_3643ac0a69b953": {
+      "author": "mzsylr <mazheng20@huawei.com>"
+    }
+  },
+  "sessions": {
+    "s_ebc4d7f9914e48": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a245d7-1522-7ba2-8152-c9f4252c64d1",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 1935,
+      "total_deletions": 94,
+      "overridden_lines": 4,
+      "model_overridden": {
+        "gpt-6-astra": 4
+      },
+      "turn_models": {
+        "t_745b41071412d1": "gpt-6-astra",
+        "t_e002468fdd235c": "gpt-6-astra"
+      },
+      "model_totals": {
+        "gpt-6-astra": {
+          "additions": 1935,
+          "deletions": 94
+        }
+      }
+    }
+  }
+}
