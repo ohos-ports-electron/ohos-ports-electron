@@ -686,7 +686,7 @@
     "main": true,
     "main_note": "同一冻结 tgz 在四版主进程真实验证；preload/IPC 页面展示逐项结果。",
     "renderer": false,
-    "renderer_status": "not-tested",
+    "renderer_status": "unverified",
     "renderer_note": "未将主进程验证外推为 renderer 直接调用；沙箱页面通过受限 IPC 调用。",
     "evidence": [
       "ports/console/0.7.2/electron-oh/release-evidence.json"
