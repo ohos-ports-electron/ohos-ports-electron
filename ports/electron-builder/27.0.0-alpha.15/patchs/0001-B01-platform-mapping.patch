@@ -1,0 +1,17 @@
+diff --git a/node_modules/app-builder-lib/dist/core.js b/node_modules/app-builder-lib/dist/core.js
+--- a/node_modules/app-builder-lib/dist/core.js
++++ b/node_modules/app-builder-lib/dist/core.js
+@@ -35,6 +35,13 @@
+             case Platform.WINDOWS.name:
+             case Platform.WINDOWS.buildConfigurationKey:
+                 return Platform.WINDOWS;
++            // HarmonyOS PC: DevNode-OH node and Electron-OH 34/37 report
++            // process.platform === "openharmony"; Electron-OH 40 reports "ohos".
++            // Both are musl Linux-class targets, so resolve them as Linux in
++            // Platform.fromString; the default (no explicit --linux/--win/--mac)
++            // build path then works instead of throwing "Unknown platform".
++            case "ohos":
++            case "openharmony":
+             case Platform.LINUX.nodeName:
+                 return Platform.LINUX;
+             default:

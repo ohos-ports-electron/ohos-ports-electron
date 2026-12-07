@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "electron-builder",
+  "upstreamVersion": "27.0.0-alpha.15",
+  "baseline": {
+    "name": "electron-builder",
+    "version": "27.0.0-alpha.15",
+    "url": "https://registry.npmjs.org/electron-builder/-/electron-builder-27.0.0-alpha.15.tgz",
+    "sha256": "96e89c5a4efeff46d7d82fccc09a7bc222b937513e79e180de0bc36f899455e2",
+    "integrity": "sha512-ZVxOt3VigfCAeFdZ1E+ZlIPGSPeSduKRPFQz+a390VnJd3+qi9BuE96ZFO5BHUtthUvNCyT7qF3yCT5HDITLpw=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/electron-builder",
+    "version": "27.0.0-alpha.15-electron-oh.0",
+    "sha256": "f0bd1fa3f214f2cdbca2315d3ca179d264eaceec2a3bcc599a18a9af8f6ec732",
+    "integrity": "sha512-czweSeFWm8RAcvEqxlj9kIB8AWiUdm5l7pR2rzgI+mYeT0vva5Ev6jFxd20LQK/+eeEIKKLLqj8pdJioL6b0Pg==",
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/electron-builder-evidence-27.0.0-alpha.15-electron-oh.0/candidate.tgz"
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-B01-platform-mapping.patch",
+      "sha256": "eda585dedb9450dbd127a3948898d8bd3d957373b5486e6895f1eb161d5db5ae",
+      "target": "node_modules/app-builder-lib/dist/core.js",
+      "purpose": "Platform.fromString maps process.platform \"openharmony\" (DevNode-OH node, Electron-OH 34/37) and \"ohos\" (Electron-OH 40) to Platform.LINUX; the compiled file is the registry app-builder-lib@27.0.0-alpha.15 artifact of packages/app-builder-lib/src/core.ts"
+    }
+  ],
+  "closure": {
+    "file": "electron-oh/closure.lock.json",
+    "sha256": "f332e3271eb9f9c74804cc6a94f6abe49861be8755d32328bd06f7a47015d2ce",
+    "packages": 211
+  },
+  "readmeSha256": "1a259ff1a2fa1d5d4dba799589964884468282d94d5de8a8cbbbf8860b3dc90e",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/electron-builder/27.0.0-alpha.15"
+  },
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "distTag": "beta"
+}

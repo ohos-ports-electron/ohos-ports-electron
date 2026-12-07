@@ -749,5 +749,23 @@
       "ports/vue-cli-plugin-electron-builder/2.1.1/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-07"
+  },
+  "@ohos-ports-electron/electron-builder": {
+    "version": "27.0.0-alpha.15-electron-oh.0",
+    "electron": [
+      "37",
+      "40"
+    ],
+    "electron_note": "37.2.0/40.0.1 主进程库 API 8/8（各两次冷启动，同一冻结候选）；34.8.6 内嵌 Node 20.18.1 低于 electron-builder v27 的 engines.node >= 22.12.0 上游引擎下限，基线与候选均无法加载（3/8），排除 34。",
+    "main": true,
+    "main_note": "同一发行候选包已有独立 DevNode-OH node 24.13.0（库 API+CLI 16/16 x2）与 Electron-OH 37/40 主进程库 API 真机验收记录；CLI 需用独立 node 运行（Electron 宿主 process.execPath 为 electron 二进制）。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "构建工具与 CLI，依赖 Node fs/child_process/网络，在应用构建阶段使用；普通沙箱渲染页面不直接调用本库。",
+    "evidence": [
+      "ports/electron-builder/27.0.0-alpha.15/electron-oh/release-evidence.json",
+      "ports/electron-builder/27.0.0-alpha.15/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-07"
   }
 }
