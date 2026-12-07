@@ -255,3 +255,21 @@ verified matrix: typeorm 1.1.2 requires Node ^20.19.0 (the require(esm)
 backport) while Electron 34 bundles Node 20.18.x, so its ESM-only runtime
 dependencies cannot load on that engine family. See
 [the port](../ports/typeorm/1.1.2/README.md).
+
+## electron-builder
+
+`electron-builder-electron-oh.yml` builds `@ohos-ports-electron/electron-builder@27.0.0-alpha.15-electron-oh.0`
+once from the locked upstream tarball plus the 211-package registry closure of
+`electron-oh/closure.lock.json` and the B-01 platform-mapping patch on `app-builder-lib`, then verifies the
+frozen bytes, the bound recipe hashes and the device evidence archive. Host compatibility installs the same tgz on
+Node 22.17.0 / 24.11.1 / 24.13.0 and runs 14 host cases; host CI is not fresh device execution. Main push
+publication uses `npm-publish`, the same frozen tgz, npm OIDC with `--tag beta`, and verifies both `latest`
+and `beta`. Configure the package Trusted Publisher for this exact workflow with direct publish and independent
+dist-tag permissions.
+
+The required device matrix is the standalone DevNode-OH node 24.13.0 (16/16 x2) plus Electron-OH 37.2.0 and
+40.0.1 (8/8 x2 each). Electron-OH 34.8.6 is intentionally outside the matrix: electron-builder v27 is pure ESM and
+requires Node >= 22.12.0 while Electron-OH 34 embeds Node 20.18.1, which fails identically on the unpatched
+baseline (3/8 x2) - the same engines boundary as typeorm 1.1.2. The first publication of the package needs the
+maintainer's browser-authenticated upload; later runs use OIDC. See
+[the port](../ports/electron-builder/27.0.0-alpha.15/README.md).
