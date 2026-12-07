@@ -1,0 +1,11 @@
+{
+  "package.json": "35adfc212745e20564d44bcda67bf2f1941d58de0795c37cadd95c257005a4bf",
+  "LICENSE": "f79b4becfeaa3de88a48a0139fe4a1b35459c3d0b37a0053be77752f5a8528f4",
+  "es/index.js": "0c5d551881c13bcbf7b2fea98f5ece7a5fca902fa96df444d29305bbf01aadc0",
+  "lib/index.js": "cf9e3e149da79bbff37c930d03228979cdd939221b5649fe67b9e4e498a14081",
+  "umd/console.js": "0279a1959d93c545a99d070ed96e68cf9924f5c03fccac985952d443c64237d3",
+  "umd/console.min.js": "dbac44aecbd22231c3258f3a35d79ab13557039ab4128bf58bdb42d649175ff6",
+  "umd/console.min.js.map": "94207e20358289f26dd8d1413bd8b374c4788a05029401b0170de8b2342b2df8",
+  "README.upstream.markdown": "935c84c24ec65a67f55899f6e98fc7ab783ce9f47b72cae082063e53f187dd3c",
+  "README.md": "a083ea7ffad000f3f03cb8540ff6f57afae7eaba101cc1e5aab3f35b413b9113"
+}

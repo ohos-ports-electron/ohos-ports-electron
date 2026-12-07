@@ -1,0 +1,52 @@
+{
+  "name": "@ohos-ports-electron/electron-screenshots",
+  "version": "0.6.2-electron-oh.0",
+  "description": "electron \u622a\u56fe\u63d2\u4ef6",
+  "types": "lib/index.d.ts",
+  "main": "lib/index.cjs.js",
+  "module": "lib/index.js",
+  "type": "commonjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/electron-screenshots/0.6.2"
+  },
+  "keywords": [
+    "electron",
+    "shortcut",
+    "screenshot",
+    "cropper"
+  ],
+  "author": "nashaofu",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/nashaofu/screenshots/issues"
+  },
+  "homepage": "https://github.com/nashaofu/screenshots/tree/master/packages/electron-screenshots#readme",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "debug": "^4.4.3",
+    "fs-extra": "^11.3.3",
+    "react-screenshots": "0.6.1"
+  },
+  "peerDependencies": {
+    "electron": ">=20"
+  },
+  "optionalDependencies": {
+    "node-screenshots": "^0.2.8"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  },
+  "bundleDependencies": [
+    "debug",
+    "fs-extra",
+    "react-screenshots",
+    "react",
+    "react-dom"
+  ]
+}

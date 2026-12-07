@@ -1,6 +1,6 @@
 # 构建与自动发布
 
-Electron OH 专用 npm 标签统一为 `beta`，原先维护 `latest` 和 `electron-oh` 的流程改为维护 `latest` 和 `beta`。自动发布不得创建 `electron-oh` dist-tag；已有旧标签仅在指向当前已校验候选时迁移并删除。冻结 tgz 中历史 publishConfig.tag 与版本号的 electron-oh 后缀保持原字节，原先使用旧标签的发布入口显式改为 `--tag beta`，避免重新打包已发布版本。
+Electron OH 专用 npm 标签统一为 `beta`，原先维护 `latest` 和 `electron-oh` 的流程改为维护 `latest` 和 `beta`。默认自动发布不得创建 `electron-oh` dist-tag；明确的单库用户覆盖须带可审查通道记录（本次 console 例外见下文）。已有旧标签仅在指向当前已校验候选时迁移并删除。冻结 tgz 中历史 publishConfig.tag 与版本号的 electron-oh 后缀保持原字节，原先使用旧标签的发布入口显式改为 `--tag beta`，避免重新打包已发布版本。
 
 本仓库发布 scope 为 **@ohos-ports-electron**。当前自动发行接入 vscode-deviceid 和下文的 onnxruntime-node 独立流程；继承的其他上游 ports 保留为构建检查，不自动向任何 scope 发布。将它们迁入新 scope 前还需各自的 Electron 验证、包名/依赖审查和 npm Trusted Publisher 配置。
 
@@ -255,6 +255,26 @@ verified matrix: typeorm 1.1.2 requires Node ^20.19.0 (the require(esm)
 backport) while Electron 34 bundles Node 20.18.x, so its ESM-only runtime
 dependencies cannot load on that engine family. See
 [the port](../ports/typeorm/1.1.2/README.md).
+
+## console 0.7.2 通道例外
+
+本次用户明确要求 latest 和 electron-oh，已记录在 [channel-override.json](../ports/console/0.7.2/electron-oh/channel-override.json)。该例外仅适用于 @ohos-ports-electron/console@0.7.2-electron-oh.0；所有本地/CI 上传、标签写入和验收共用 release_channel.py。独立 workflow 为 console-electron-oh.yml，environment 为 npm-publish，发布条件为主仓 main push。Trusted Publisher 需 direct publish 和独立 dist-tag 权限。
+
+该工作流构建一次，5 个准确宿主 Node 版本运行同一 tgz，核对归档的 5 目标双冷启动真机证据。未配置 fresh device runner；网站按已注册成功发布事件刷新 npm 数据，展示 latest 固定版本、4 个 Electron 主版本以及主进程标记，electron-oh 标签同时保留在公开数据中。
+
+## native-keymap 3.4.0 独立流程
+
+`native-keymap-electron-oh.yml` 构建锁定基线 `native-keymap@3.4.0` + 三份补丁 + 锁定原生归档
+（`native-keymap-native-3.4.0-electron-oh.0.tar.gz`，sha256 `a73f8619c0fe19bc1f2b7d89b37e781a8d17f8e4dd551ed8b1156b0b143aa885`），产出
+`@ohos-ports-electron/native-keymap@3.4.0-electron-oh.0`；同一冻结 tgz 在独立 Node 24.13.0 与
+Electron-OH 34.8.6 / 37.2.0 / 40.0.1 上各两次冷启动（10/10，主线程 + Worker 线程）。宿主 CI 在四个
+设备的实际 Node 版本（20.18.1 / 22.17.0 / 24.11.1 / 24.13.0）普通安装同一 tgz 并做身份回归；CI 不做
+fresh device 执行。只有可信 main push 进入 `npm-publish` environment，使用 npm OIDC 上传同一冻结
+tgz（`--tag beta`），并核验 `latest` 与 `beta`。该包需单独配置 Trusted Publisher（owner/repo
+`ohos-ports-electron/ohos-ports-electron`，workflow `native-keymap-electron-oh.yml`，environment
+`npm-publish`，direct publish + 独立 dist-tag 权限）。设备验证中未打补丁的基线为 3/10（源码分发
+N-API 插件在设备上无法 node-gyp 构建）。完整证据见 [port](../ports/native-keymap/3.4.0/README.md)
+与单库工程 `E:\jsAdaptPublish\native-keymap-3.4.0\`。
 
 ## electron-builder
 

@@ -11,6 +11,12 @@ catalog = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(catalog)
 
 
+class CheckedInCatalog(unittest.TestCase):
+    def test_checked_in_process_annotations_match_collector_schema(self):
+        # Exercise real repository data; synthetic fixtures alone missed a deployment error.
+        self.assertIsInstance(catalog.load_process_compatibility(), dict)
+
+
 class PackageDescription(unittest.TestCase):
     def detail(self, data):
         name = "@ohos-ports-electron/example"

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "better-sqlite3-multiple-ciphers",
+    "version": "13.2.0",
+    "url": "https://registry.npmjs.org/better-sqlite3-multiple-ciphers/-/better-sqlite3-multiple-ciphers-13.2.0.tgz",
+    "sha256": "dba57692448288c8fbab8a31c055e1aecd3f72d6bd88e4e571237e4b77e269ab",
+    "integrity": "sha512-e85mBgBIA79uJqct6E/QwqPEVVLihiEpV2dEH5J9b1L1hyZQOegR1XBfa68l0fbvqk2oCpmPQOz6R44x+BOOLg==",
+    "sourceCommit": "773f6c681f1ca9a458520ba7d9e7bbcd140f39db"
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/better-sqlite3-multiple-ciphers",
+    "version": "13.2.0-electron-oh.0",
+    "sha256": "7f2a6f2feb2fa2243ed5db894a300111b288eac659e9e1c88a6f1e5fb540c651",
+    "integrity": "sha512-upGj+/+lRVKDicKZnLAQ/wWumvh5u21X6oO2V03Fm3OE2WlTzmPB6Qlid1OWrUgpJm2BXHkG0M6C4svVI234lA=="
+  },
+  "packagePatches": [
+    {
+      "file": "patchs/0001-ohos-runtime-and-distribution.patch",
+      "sha256": "379bd715bd744854f581545dfa8e5e6c24bc499f3b536b75bbd2cdb2e07b891d",
+      "inputDomain": "npm package"
+    },
+    {
+      "file": "patchs/0002-node-api8-primitive-references.patch",
+      "sha256": "776a6d4b0e96f982349de0f5089ab4ab9de4f6929f265357ea0a5f135d9bd8c4",
+      "inputDomain": "native source and npm package"
+    }
+  ],
+  "nativeSourcePatches": [
+    {
+      "file": "patchs/0002-node-api8-primitive-references.patch",
+      "sha256": "776a6d4b0e96f982349de0f5089ab4ab9de4f6929f265357ea0a5f135d9bd8c4",
+      "inputDomain": "native source and npm package"
+    }
+  ],
+  "nativeCompileConfiguration": "Node-API 8; primitive references retained through object holders; OHOS clang aarch64; generated forwarding layer",
+  "nativeOutputs": {
+    "node/test_extension.so": "d39c372c461f5524b003aca52b81ebfe0f1aad0ae47e294d53363284b3bca56d",
+    "node/better_sqlite3.node": "72d1dec2fd0013e07b5953b91caf6cdb9238f46748137bb1572df4b9ef79a8ab",
+    "electron/test_extension.so": "d39c372c461f5524b003aca52b81ebfe0f1aad0ae47e294d53363284b3bca56d",
+    "electron/better_sqlite3.node": "ebc2eb17222e58e2fb71f256d85d2194ff40a74e965dadb978a52726bc13c3f2"
+  },
+  "nativeManifestSha256": "cacde36f584466203cde9c9daa46c66410169a2c3c582a0354b2caffe7fb304b",
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "supportFiles": {
+    "licenses/forwarders-LICENSE.txt": "817019851488cc6eee880005955f435906dbe9731e5089ca132bd40868ef8f22",
+    "licenses/OHOS-NDK-6.0.2.130-NATIVE-NOTICE.txt": "b28cdd10e2600e0fc28f9d7ae4f6c6c2ad71671b2d5cb0c4973ff47299345a21",
+    "licenses/node-addon-api-LICENSE.md": "89024017b88a9f2b763f79b941a4f2db3b4428edfcacdc0b23866b2da633ad0c",
+    "licenses/OHOS-NDK-6.0.2.130-LLVM-NOTICE.txt": "0c3e828f1d91ce25fee65845c657050abb50fa23309124e60e02f14adc4f2863",
+    "licenses/Node-v24.20.0-LICENSE.txt": "5888dbb9a1d2b18f2c3e6c5f6af1b39de658372b402a0577b002777f14c62ace"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/better-sqlite3-multiple-ciphers/13.2.0"
+  }
+}

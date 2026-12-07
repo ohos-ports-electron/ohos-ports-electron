@@ -1,0 +1,3 @@
+'use strict';
+const {parentPort,workerData}=require('worker_threads'),fs=require('fs'),crypto=require('crypto');
+try{const Database=require(workerData.packageName),d=new Database(workerData.file);const stmt=d.prepare('SELECT 1'),sawFoo=typeof stmt.constructor.foo;stmt.constructor.foo=27;const changes=d.prepare('INSERT INTO t VALUES(1),(2)').run().changes;d.close();const native=Object.keys(require.cache).find(p=>p.endsWith('.node'));const h=crypto.createHash('sha256').update(fs.readFileSync(native)).digest('hex');parentPort.postMessage({ok:true,sawFoo,changes,native,versions:process.versions,nativeHashMatches:Object.values(workerData.hashes).includes(h)});}catch(e){parentPort.postMessage({error:e.stack});}

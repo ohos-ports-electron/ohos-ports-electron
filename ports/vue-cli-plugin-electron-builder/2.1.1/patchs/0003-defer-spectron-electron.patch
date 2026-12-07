@@ -1,0 +1,17 @@
+--- a/lib/testWithSpectron.js
++++ b/lib/testWithSpectron.js
+@@ -1,5 +1,4 @@
+ const execa = require('execa')
+-const electronPath = require('electron')
+ const merge = require('lodash.merge')
+ const portfinder = require('portfinder')
+ 
+@@ -41,7 +40,7 @@
+         if (!options.noSpectron) {
+           const spectronOptions = merge(
+             {
+-              path: electronPath,
++              path: require('electron'),
+               args: [`${outputDir}`],
+               env: {
+                 IS_TEST: true

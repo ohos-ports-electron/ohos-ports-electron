@@ -94,22 +94,24 @@
     "reviewed_at": "2026-11-10"
   },
   "@ohos-ports-electron/better-sqlite3-multiple-ciphers": {
-    "version": "13.0.4-beta.0-electron-oh.0",
+    "version": "13.2.0-electron-oh.0",
     "electron": [
+      "25",
+      "34",
       "37",
       "40"
     ],
-    "electron_note": "37/40 成功；34 因 N-API 9 与插件要求 N-API 10 冲突导致真实装载崩溃，排除 34。",
+    "electron_note": "同一 13.2.0 候选已在 Electron-OH 25.3.2 / 34.8.6 / 37.2.0 / 40.0.1 真机双冷启动通过；Node-API 8 原始值引用兼容修复，具体运行时哈希见证据。",
     "main": true,
-    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "main_note": "每个目标两次冷启动、每次 25 项通过；含真实目标安装入口、加密数据库、聚合和 Worker 清理。",
     "renderer": false,
     "renderer_status": "not-applicable",
-    "renderer_note": "加密 SQLite 原生 Node 插件，依赖 N-API 10；普通沙箱渲染页面通过主进程数据库接口访问。",
+    "renderer_note": "加密 SQLite 原生插件在主进程运行；隔离渲染页面通过 IPC 使用数据库，未声明直接 renderer 原生加载支持。",
     "evidence": [
-      "ports/better-sqlite3-multiple-ciphers/13.0.4-beta.0/electron-oh/release-evidence.json",
-      "ports/better-sqlite3-multiple-ciphers/13.0.4-beta.0/electron-oh/PACKAGE_README.md"
+      "ports/better-sqlite3-multiple-ciphers/13.2.0/electron-oh/release-evidence.json",
+      "ports/better-sqlite3-multiple-ciphers/13.2.0/electron-oh/PACKAGE_README.md"
     ],
-    "reviewed_at": "2026-11-10"
+    "reviewed_at": "2026-12-04"
   },
   "@ohos-ports-electron/bytenode": {
     "version": "1.7.0-electron-oh.0",
@@ -323,6 +325,25 @@
       "ports/napi-rs-canvas/1.0.2/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-11-10"
+  },
+  "@ohos-ports-electron/native-keymap": {
+    "version": "3.4.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH 34.8.6 / 37.2.0 / 40.0.1 主线程与 Worker 线程各两次冷启动 10/10；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有独立 Node 与 Electron 主进程真机验收记录（node/e34/37/40 各 10/10 两次冷启动）；Electron 版本及宿主接入条件见证据。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "N-API 键盘布局查询插件，依赖主进程加载包内预编译 addon；普通沙箱渲染页面不直接装载原生模块。",
+    "evidence": [
+      "ports/native-keymap/3.4.0/electron-oh/release-evidence.json",
+      "ports/native-keymap/3.4.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-07"
   },
   "@ohos-ports-electron/node-gyp-build": {
     "version": "4.8.4-electron-oh.0",
@@ -671,6 +692,63 @@
       "ports/nut-js-fork/4.2.6/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-02"
+  },
+  "@ohos-ports-electron/console": {
+    "version": "0.7.2-electron-oh.0",
+    "electron": [
+      "25",
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "五目标真机双冷启动：25.3.2、v34.8.6-release、37.2.0、v40.0.1-release，12/12；独立 Node 24.13.0。详见本库证据。",
+    "main": true,
+    "main_note": "同一冻结 tgz 在四版主进程真实验证；preload/IPC 页面展示逐项结果。",
+    "renderer": false,
+    "renderer_status": "unverified",
+    "renderer_note": "未将主进程验证外推为 renderer 直接调用；沙箱页面通过受限 IPC 调用。",
+    "evidence": [
+      "ports/console/0.7.2/electron-oh/release-evidence.json"
+    ],
+    "reviewed_at": "2026-12-05"
+  },
+  "@ohos-ports-electron/electron-screenshots": {
+    "version": "0.6.2-electron-oh.0",
+    "main": true,
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "main_note": "通过真实屏幕采集、编辑、剪贴板、保存/取消和生命周期双冷启动验收；要求带权限与签名原生库的适配 HAP。",
+    "renderer_note": "包主入口用于 Electron 主进程；内置 React 编辑器及受限 preload/IPC 已实测，不代表普通渲染页面可直接加载主入口。",
+    "electron_note": "单屏范围；34.8.6 / 37.2.0 / 40.0.1，使用 release-evidence 列出的精确引擎与框架条件。多显示器未验收。",
+    "evidence": [
+      "ports/electron-screenshots/0.6.2/electron-oh/release-evidence.json",
+      "ports/electron-screenshots/0.6.2/README.md"
+    ],
+    "reviewed_at": "2026-12-05"
+  },
+  "@ohos-ports-electron/vue-cli-plugin-electron-builder": {
+    "version": "2.1.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "四目标真机双冷启动：Electron-OH 34.8.6、37.2.0、40.0.1 及独立 Node 24.13.0，各 16/16。完整 HAP 打包仍需鸿蒙 electron-builder 分支、SDK 和签名配置。",
+    "main": true,
+    "main_note": "主进程中验证生成器、命令注册、真实 webpack 配置及 builder 跳过路径；hdc 启停桥在开发主机另做真机验证。Vue CLI 接入须按包内说明以原包名安装 npm alias。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "开发构建插件依赖 Node 文件系统和子进程，不是普通沙箱渲染页面运行库；Spectron UI 自动化未认证。",
+    "evidence": [
+      "ports/vue-cli-plugin-electron-builder/2.1.1/electron-oh/release-evidence.json",
+      "ports/vue-cli-plugin-electron-builder/2.1.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-07"
   },
   "@ohos-ports-electron/electron-builder": {
     "version": "27.0.0-alpha.15-electron-oh.0",

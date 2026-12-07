@@ -1,0 +1,805 @@
+--- a/lib/demo.d.ts.map
++++ b/lib/demo.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"demo.d.ts","sourceRoot":"","sources":["../src/demo.ts"],"names":[],"mappings":""}
+\ No newline at end of file
++{"version":3,"file":"demo.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/demo.ts"],"names":[],"mappings":""}
+\ No newline at end of file
+--- a/lib/demo.js.map
++++ b/lib/demo.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"demo.js","sourceRoot":"","sources":["../src/demo.ts"],"names":[],"mappings":";;;;;AAAA,+BAA+B;AAC/B,uCAA8D;AAC9D,0DAAqC;AAErC,cAAG,CAAC,SAAS,EAAE,CAAC,IAAI,CAAC,GAAG,EAAE;IACxB,MAAM,WAAW,GAAG,IAAI,kBAAW,CAAC;QAClC,IAAI,EAAE;YACJ,yBAAyB,EAAE,QAAQ;SACpC;QACD,YAAY,EAAE,IAAI;KACnB,CAAC,CAAC;IACH,WAAW,CAAC,KAAK,CAAC,WAAW,CAAC,YAAY,EAAE,CAAC;IAE7C,yBAAc,CAAC,QAAQ,CAAC,cAAc,EAAE,GAAG,EAAE;QAC3C,WAAW,CAAC,YAAY,EAAE,CAAC;IAC7B,CAAC,CAAC,CAAC;IAEH,WAAW,CAAC,EAAE,CAAC,eAAe,EAAE,CAAC,IAAI,EAAE,EAAE;QACvC,IAAI,CAAC,EAAE,CAAC,OAAO,EAAE,GAAG,EAAE;YACpB,yBAAc,CAAC,QAAQ,CAAC,KAAK,EAAE,GAAG,EAAE;gBAClC,IAAI,IAAI,aAAJ,IAAI,uBAAJ,IAAI,CAAE,SAAS,EAAE,EAAE,CAAC;oBACtB,WAAW,CAAC,UAAU,EAAE,CAAC;gBAC3B,CAAC;YACH,CAAC,CAAC,CAAC;QACL,CAAC,CAAC,CAAC;QAEH,IAAI,CAAC,EAAE,CAAC,MAAM,EAAE,GAAG,EAAE;YACnB,yBAAc,CAAC,UAAU,CAAC,KAAK,CAAC,CAAC;QACnC,CAAC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;IAEH,aAAa;IACb,yBAAc,CAAC,QAAQ,CAAC,cAAc,EAAE,GAAG,EAAE;QAC3C,cAAG,CAAC,IAAI,EAAE,CAAC;IACb,CAAC,CAAC,CAAC;IAEH,aAAa;IACb,WAAW,CAAC,EAAE,CAAC,IAAI,EAAE,CAAC,MAAM,EAAE,MAAM,EAAE,MAAM,EAAE,EAAE;QAC9C,OAAO,CAAC,GAAG,CAAC,SAAS,EAAE,MAAM,EAAE,MAAM,CAAC,CAAC;IACzC,CAAC,CAAC,CAAC;IACH,aAAa;IACb,WAAW,CAAC,EAAE,CAAC,QAAQ,EAAE,GAAG,EAAE;QAC5B,OAAO,CAAC,GAAG,CAAC,SAAS,EAAE,SAAS,CAAC,CAAC;QAClC,WAAW,CAAC,OAAO,CAAC;YAClB,uBAAuB,EAAE,SAAS;YAClC,yBAAyB,EAAE,WAAW;SACvC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;IACH,aAAa;IACb,WAAW,CAAC,EAAE,CAAC,MAAM,EAAE,CAAC,MAAM,EAAE,MAAM,EAAE,MAAM,EAAE,EAAE;QAChD,OAAO,CAAC,GAAG,CAAC,SAAS,EAAE,MAAM,EAAE,MAAM,CAAC,CAAC;IACzC,CAAC,CAAC,CAAC;IAEH,MAAM,OAAO,GAAG,IAAI,wBAAa,CAAC;QAChC,IAAI,EAAE,IAAI;KACX,CAAC,CAAC;IACH,OAAO,CAAC,UAAU,EAAE,CAAC;IACrB,OAAO,CAAC,OAAO,CAAC,6BAA6B,CAAC,CAAC;AACjD,CAAC,CAAC,CAAC;AAEH,cAAG,CAAC,EAAE,CAAC,mBAAmB,EAAE,GAAG,EAAE;IAC/B,IAAI,OAAO,CAAC,QAAQ,KAAK,QAAQ,EAAE,CAAC;QAClC,cAAG,CAAC,IAAI,EAAE,CAAC;IACb,CAAC;AACH,CAAC,CAAC,CAAC"}
+\ No newline at end of file
++{"version":3,"file":"demo.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/demo.ts"],"names":[],"mappings":";;;;;AAAA,+BAA+B;AAC/B,uCAA8D;AAC9D,0DAAqC;AAErC,cAAG,CAAC,SAAS,EAAE,CAAC,IAAI,CAAC,GAAG,EAAE;IACxB,MAAM,WAAW,GAAG,IAAI,kBAAW,CAAC;QAClC,IAAI,EAAE;YACJ,yBAAyB,EAAE,QAAQ;SACpC;QACD,YAAY,EAAE,IAAI;KACnB,CAAC,CAAC;IACH,WAAW,CAAC,KAAK,CAAC,WAAW,CAAC,YAAY,EAAE,CAAC;IAE7C,yBAAc,CAAC,QAAQ,CAAC,cAAc,EAAE,GAAG,EAAE;QAC3C,WAAW,CAAC,YAAY,EAAE,CAAC;IAC7B,CAAC,CAAC,CAAC;IAEH,WAAW,CAAC,EAAE,CAAC,eAAe,EAAE,CAAC,IAAI,EAAE,EAAE;QACvC,IAAI,CAAC,EAAE,CAAC,OAAO,EAAE,GAAG,EAAE;YACpB,yBAAc,CAAC,QAAQ,CAAC,KAAK,EAAE,GAAG,EAAE;gBAClC,IAAI,IAAI,aAAJ,IAAI,uBAAJ,IAAI,CAAE,SAAS,EAAE,EAAE,CAAC;oBACtB,WAAW,CAAC,UAAU,EAAE,CAAC;gBAC3B,CAAC;YACH,CAAC,CAAC,CAAC;QACL,CAAC,CAAC,CAAC;QAEH,IAAI,CAAC,EAAE,CAAC,MAAM,EAAE,GAAG,EAAE;YACnB,yBAAc,CAAC,UAAU,CAAC,KAAK,CAAC,CAAC;QACnC,CAAC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;IAEH,aAAa;IACb,yBAAc,CAAC,QAAQ,CAAC,cAAc,EAAE,GAAG,EAAE;QAC3C,cAAG,CAAC,IAAI,EAAE,CAAC;IACb,CAAC,CAAC,CAAC;IAEH,aAAa;IACb,WAAW,CAAC,EAAE,CAAC,IAAI,EAAE,CAAC,MAAM,EAAE,MAAM,EAAE,MAAM,EAAE,EAAE;QAC9C,OAAO,CAAC,GAAG,CAAC,SAAS,EAAE,MAAM,EAAE,MAAM,CAAC,CAAC;IACzC,CAAC,CAAC,CAAC;IACH,aAAa;IACb,WAAW,CAAC,EAAE,CAAC,QAAQ,EAAE,GAAG,EAAE;QAC5B,OAAO,CAAC,GAAG,CAAC,SAAS,EAAE,SAAS,CAAC,CAAC;QAClC,WAAW,CAAC,OAAO,CAAC;YAClB,uBAAuB,EAAE,SAAS;YAClC,yBAAyB,EAAE,WAAW;SACvC,CAAC,CAAC;IACL,CAAC,CAAC,CAAC;IACH,aAAa;IACb,WAAW,CAAC,EAAE,CAAC,MAAM,EAAE,CAAC,MAAM,EAAE,MAAM,EAAE,MAAM,EAAE,EAAE;QAChD,OAAO,CAAC,GAAG,CAAC,SAAS,EAAE,MAAM,EAAE,MAAM,CAAC,CAAC;IACzC,CAAC,CAAC,CAAC;IAEH,MAAM,OAAO,GAAG,IAAI,wBAAa,CAAC;QAChC,IAAI,EAAE,IAAI;KACX,CAAC,CAAC;IACH,OAAO,CAAC,UAAU,EAAE,CAAC;IACrB,OAAO,CAAC,OAAO,CAAC,6BAA6B,CAAC,CAAC;AACjD,CAAC,CAAC,CAAC;AAEH,cAAG,CAAC,EAAE,CAAC,mBAAmB,EAAE,GAAG,EAAE;IAC/B,IAAI,OAAO,CAAC,QAAQ,KAAK,QAAQ,EAAE,CAAC;QAClC,cAAG,CAAC,IAAI,EAAE,CAAC;IACb,CAAC;AACH,CAAC,CAAC,CAAC"}
+\ No newline at end of file
+--- a/lib/event.d.ts.map
++++ b/lib/event.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"event.d.ts","sourceRoot":"","sources":["../src/event.ts"],"names":[],"mappings":"AAAA,MAAM,CAAC,OAAO,OAAO,KAAK;IACjB,gBAAgB,UAAS;IAEzB,cAAc,IAAI,IAAI;CAG9B"}
+\ No newline at end of file
++{"version":3,"file":"event.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/event.ts"],"names":[],"mappings":"AAAA,MAAM,CAAC,OAAO,OAAO,KAAK;IACjB,gBAAgB,UAAS;IAEzB,cAAc,IAAI,IAAI;CAG9B"}
+\ No newline at end of file
+--- a/lib/event.js.map
++++ b/lib/event.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"event.js","sourceRoot":"","sources":["../src/event.ts"],"names":[],"mappings":";;AAAA,MAAqB,KAAK;IAA1B;QACS,qBAAgB,GAAG,KAAK,CAAC;IAKlC,CAAC;IAHQ,cAAc;QACnB,IAAI,CAAC,gBAAgB,GAAG,IAAI,CAAC;IAC/B,CAAC;CACF;AAND,wBAMC"}
+\ No newline at end of file
++{"version":3,"file":"event.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/event.ts"],"names":[],"mappings":";;AAAA,MAAqB,KAAK;IAA1B;QACS,qBAAgB,GAAG,KAAK,CAAC;IAKlC,CAAC;IAHQ,cAAc;QACnB,IAAI,CAAC,gBAAgB,GAAG,IAAI,CAAC;IAC/B,CAAC;CACF;AAND,wBAMC"}
+\ No newline at end of file
+--- a/lib/getDisplay.d.ts.map
++++ b/lib/getDisplay.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"getDisplay.d.ts","sourceRoot":"","sources":["../src/getDisplay.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,KAAK,SAAS,EAAU,MAAM,UAAU,CAAC;AAElD,MAAM,WAAW,OAAQ,SAAQ,SAAS;IACxC,EAAE,EAAE,MAAM,CAAC;IACX,WAAW,EAAE,MAAM,CAAC;CACrB;8BAEkB,OAAO;AAA1B,wBAaE"}
+\ No newline at end of file
++{"version":3,"file":"getDisplay.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/getDisplay.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,KAAK,SAAS,EAAU,MAAM,UAAU,CAAC;AAElD,MAAM,WAAW,OAAQ,SAAQ,SAAS;IACxC,EAAE,EAAE,MAAM,CAAC;IACX,WAAW,EAAE,MAAM,CAAC;CACrB;8BAEkB,OAAO;AAA1B,wBAaE"}
+\ No newline at end of file
+--- a/lib/getDisplay.js.map
++++ b/lib/getDisplay.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"getDisplay.js","sourceRoot":"","sources":["../src/getDisplay.ts"],"names":[],"mappings":";;AAAA,uCAAkD;AAOlD,kBAAe,GAAY,EAAE;IAC3B,MAAM,KAAK,GAAG,iBAAM,CAAC,oBAAoB,EAAE,CAAC;IAC5C,MAAM,EAAE,EAAE,EAAE,MAAM,EAAE,WAAW,EAAE,GAAG,iBAAM,CAAC,sBAAsB,CAAC,KAAK,CAAC,CAAC;IAEzE,oDAAoD;IACpD,OAAO;QACL,EAAE;QACF,CAAC,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,CAAC,CAAC;QACvB,CAAC,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,CAAC,CAAC;QACvB,KAAK,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,KAAK,CAAC;QAC/B,MAAM,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,MAAM,CAAC;QACjC,WAAW;KACZ,CAAC;AACJ,CAAC,CAAC"}
+\ No newline at end of file
++{"version":3,"file":"getDisplay.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/getDisplay.ts"],"names":[],"mappings":";;AAAA,uCAAkD;AAOlD,kBAAe,GAAY,EAAE;IAC3B,MAAM,KAAK,GAAG,iBAAM,CAAC,oBAAoB,EAAE,CAAC;IAC5C,MAAM,EAAE,EAAE,EAAE,MAAM,EAAE,WAAW,EAAE,GAAG,iBAAM,CAAC,sBAAsB,CAAC,KAAK,CAAC,CAAC;IAEzE,oDAAoD;IACpD,OAAO;QACL,EAAE;QACF,CAAC,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,CAAC,CAAC;QACvB,CAAC,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,CAAC,CAAC;QACvB,KAAK,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,KAAK,CAAC;QAC/B,MAAM,EAAE,IAAI,CAAC,KAAK,CAAC,MAAM,CAAC,MAAM,CAAC;QACjC,WAAW;KACZ,CAAC;AACJ,CAAC,CAAC"}
+\ No newline at end of file
+--- a/lib/index.cjs.d.ts.map
++++ b/lib/index.cjs.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"index.cjs.d.ts","sourceRoot":"","sources":["../src/index.cjs.ts"],"names":[],"mappings":""}
+\ No newline at end of file
++{"version":3,"file":"index.cjs.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/index.cjs.ts"],"names":[],"mappings":""}
+\ No newline at end of file
+--- a/lib/index.cjs.js.map
++++ b/lib/index.cjs.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"index.cjs.js","sourceRoot":"","sources":["../src/index.cjs.ts"],"names":[],"mappings":";;AAAA,MAAM,CAAC,OAAO,GAAG,OAAO,CAAC,GAAG,CAAC,CAAC,OAAO,CAAC"}
+\ No newline at end of file
++{"version":3,"file":"index.cjs.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/index.cjs.ts"],"names":[],"mappings":";;AAAA,MAAM,CAAC,OAAO,GAAG,OAAO,CAAC,GAAG,CAAC,CAAC,OAAO,CAAC"}
+\ No newline at end of file
+--- a/lib/index.d.ts
++++ b/lib/index.d.ts
+@@ -22,6 +22,9 @@
+     lang?: Lang;
+     logger?: Logger;
+     singleWindow?: boolean;
++    /** Bounded waits; failure rejects startCapture instead of hanging indefinitely. */
++    captureTimeoutMs?: number;
++    rendererTimeoutMs?: number;
+ }
+ export type { Bounds };
+ export default class Screenshots extends Events {
+@@ -29,7 +32,20 @@
+     $view: BrowserView;
+     private logger;
+     private singleWindow;
++    private disposed;
++    private generation;
++    private captureTimeoutMs;
++    private rendererTimeoutMs;
++    private starting;
++    private ipcListeners;
++    private resolveReady;
+     private isReady;
++    private rendererLoad;
++    private saving;
++    private pendingResets;
++    private onIpc;
++    /** Release this instance only. endCapture remains reusable. */
++    dispose(): Promise<void>;
+     constructor(opts?: ScreenshotsOpts);
+     /**
+      * 开始截图
+@@ -49,6 +65,7 @@
+      */
+     private createWindow;
+     private capture;
++    private captureDesktop;
+     /**
+      * 绑定ipc时间处理
+      */
+--- a/lib/index.d.ts.map
++++ b/lib/index.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"index.d.ts","sourceRoot":"","sources":["../src/index.ts"],"names":[],"mappings":"AAAA,OAAO,MAAM,MAAM,aAAa,CAAC;AACjC,OAAc,EAAE,KAAK,QAAQ,EAAE,MAAM,OAAO,CAAC;AAC7C,OAAO,EACL,WAAW,EACX,aAAa,EAQd,MAAM,UAAU,CAAC;AAKlB,OAAO,KAAK,EAAE,MAAM,EAAmB,MAAM,cAAc,CAAC;AAE5D,MAAM,MAAM,QAAQ,GAAG,CAAC,GAAG,IAAI,EAAE,OAAO,EAAE,KAAK,IAAI,CAAC;AACpD,MAAM,MAAM,MAAM,GAAG,QAAQ,GAAG,QAAQ,CAAC;AAEzC,MAAM,WAAW,IAAI;IACnB,wBAAwB,CAAC,EAAE,MAAM,CAAC;IAClC,kBAAkB,CAAC,EAAE,MAAM,CAAC;IAC5B,sBAAsB,CAAC,EAAE,MAAM,CAAC;IAChC,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,sBAAsB,CAAC,EAAE,MAAM,CAAC;IAChC,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,uBAAuB,CAAC,EAAE,MAAM,CAAC;IACjC,yBAAyB,CAAC,EAAE,MAAM,CAAC;CACpC;AAED,MAAM,WAAW,eAAe;IAC9B,IAAI,CAAC,EAAE,IAAI,CAAC;IACZ,MAAM,CAAC,EAAE,MAAM,CAAC;IAChB,YAAY,CAAC,EAAE,OAAO,CAAC;CACxB;AAED,YAAY,EAAE,MAAM,EAAE,CAAC;AAEvB,MAAM,CAAC,OAAO,OAAO,WAAY,SAAQ,MAAM;IAEtC,IAAI,EAAE,aAAa,GAAG,IAAI,CAAQ;IAElC,KAAK,EAAE,WAAW,CAMtB;IAEH,OAAO,CAAC,MAAM,CAAS;IAEvB,OAAO,CAAC,YAAY,CAAU;IAE9B,OAAO,CAAC,OAAO,CAMZ;gBAES,IAAI,CAAC,EAAE,eAAe;IAalC;;OAEG;IACU,YAAY,IAAI,OAAO,CAAC,IAAI,CAAC;IAY1C;;OAEG;IACU,UAAU,IAAI,OAAO,CAAC,IAAI,CAAC;IAsBxC;;OAEG;IACU,OAAO,CAAC,IAAI,EAAE,OAAO,CAAC,IAAI,CAAC,GAAG,OAAO,CAAC,IAAI,CAAC;YAQ1C,KAAK;IAenB;;OAEG;YACW,YAAY;YA0FZ,OAAO;IA0ErB;;OAEG;IACH,OAAO,CAAC,SAAS;CA0FlB"}
+\ No newline at end of file
++{"version":3,"file":"index.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/index.ts"],"names":[],"mappings":"AAAA,OAAO,MAAM,MAAM,aAAa,CAAC;AACjC,OAAc,EAAE,KAAK,QAAQ,EAAE,MAAM,OAAO,CAAC;AAC7C,OAAO,EACL,WAAW,EACX,aAAa,EASd,MAAM,UAAU,CAAC;AAMlB,OAAO,KAAK,EAAE,MAAM,EAAmB,MAAM,cAAc,CAAC;AAE5D,MAAM,MAAM,QAAQ,GAAG,CAAC,GAAG,IAAI,EAAE,OAAO,EAAE,KAAK,IAAI,CAAC;AACpD,MAAM,MAAM,MAAM,GAAG,QAAQ,GAAG,QAAQ,CAAC;AAEzC,MAAM,WAAW,IAAI;IACnB,wBAAwB,CAAC,EAAE,MAAM,CAAC;IAClC,kBAAkB,CAAC,EAAE,MAAM,CAAC;IAC5B,sBAAsB,CAAC,EAAE,MAAM,CAAC;IAChC,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,sBAAsB,CAAC,EAAE,MAAM,CAAC;IAChC,oBAAoB,CAAC,EAAE,MAAM,CAAC;IAC9B,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,qBAAqB,CAAC,EAAE,MAAM,CAAC;IAC/B,uBAAuB,CAAC,EAAE,MAAM,CAAC;IACjC,yBAAyB,CAAC,EAAE,MAAM,CAAC;CACpC;AAED,MAAM,WAAW,eAAe;IAC9B,IAAI,CAAC,EAAE,IAAI,CAAC;IACZ,MAAM,CAAC,EAAE,MAAM,CAAC;IAChB,YAAY,CAAC,EAAE,OAAO,CAAC;IACvB,mFAAmF;IACnF,gBAAgB,CAAC,EAAE,MAAM,CAAC;IAC1B,iBAAiB,CAAC,EAAE,MAAM,CAAC;CAC5B;AAED,YAAY,EAAE,MAAM,EAAE,CAAC;AAEvB,MAAM,CAAC,OAAO,OAAO,WAAY,SAAQ,MAAM;IAEtC,IAAI,EAAE,aAAa,GAAG,IAAI,CAAQ;IAElC,KAAK,EAAE,WAAW,CAMtB;IAEH,OAAO,CAAC,MAAM,CAAS;IAEvB,OAAO,CAAC,YAAY,CAAU;IAE9B,OAAO,CAAC,QAAQ,CAAS;IACzB,OAAO,CAAC,UAAU,CAAK;IACvB,OAAO,CAAC,gBAAgB,CAAS;IACjC,OAAO,CAAC,iBAAiB,CAAS;IAClC,OAAO,CAAC,QAAQ,CAA8B;IAC9C,OAAO,CAAC,YAAY,CAAqF;IACzG,OAAO,CAAC,YAAY,CAAc;IAClC,OAAO,CAAC,OAAO,CAAoE;IACnF,OAAO,CAAC,YAAY,CAAgB;IACpC,OAAO,CAAC,MAAM,CAAS;IACvB,OAAO,CAAC,aAAa,CAAyB;IAE9C,OAAO,CAAC,KAAK;IAab,+DAA+D;IAClD,OAAO,IAAI,OAAO,CAAC,IAAI,CAAC;gBAwBzB,IAAI,CAAC,EAAE,eAAe;IAiBlC;;OAEG;IACU,YAAY,IAAI,OAAO,CAAC,IAAI,CAAC;IAuB1C;;OAEG;IACU,UAAU,IAAI,OAAO,CAAC,IAAI,CAAC;IAuBxC;;OAEG;IACU,OAAO,CAAC,IAAI,EAAE,OAAO,CAAC,IAAI,CAAC,GAAG,OAAO,CAAC,IAAI,CAAC;YAU1C,KAAK;IAYnB;;OAEG;YACW,YAAY;YA2FZ,OAAO;YA6CP,cAAc;IA0C5B;;OAEG;IACH,OAAO,CAAC,SAAS;CAoGlB"}
+\ No newline at end of file
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -19,7 +19,55 @@
+ const event_js_1 = __importDefault(require("./event.js"));
+ const getDisplay_js_1 = __importDefault(require("./getDisplay.js"));
+ const padStart_js_1 = __importDefault(require("./padStart.js"));
++const ohosCapture_js_1 = __importDefault(require("./ohosCapture.js"));
+ class Screenshots extends node_events_1.default {
++    onIpc(channel, listener) {
++        const fn = (event, ...args) => {
++            if (this.disposed || event.sender !== this.$view.webContents)
++                return;
++            // Never let an asynchronous IPC callback become an unhandled rejection.
++            Promise.resolve().then(() => listener(event, ...args)).catch((error) => {
++                this.logger('%s failed %o', channel, error);
++                this.emit('operationFailed', { operation: channel, error });
++            });
++        };
++        this.ipcListeners.push({ channel, fn });
++        electron_1.ipcMain.on(channel, fn);
++    }
++    /** Release this instance only. endCapture remains reusable. */
++    dispose() {
++        return __awaiter(this, void 0, void 0, function* () {
++            var _a;
++            if (this.disposed)
++                return;
++            this.disposed = true;
++            this.generation++;
++            for (const finish of this.pendingResets)
++                finish();
++            for (const { channel, fn } of this.ipcListeners)
++                electron_1.ipcMain.removeListener(channel, fn);
++            this.ipcListeners = [];
++            (_a = this.$win) === null || _a === void 0 ? void 0 : _a.destroy();
++            this.$win = null;
++            const contents = this.$view.webContents;
++            if (!contents.isDestroyed()) {
++                let destroyed;
++                const closed = new Promise((resolve) => { destroyed = resolve; contents.once('destroyed', destroyed); });
++                try {
++                    contents.close();
++                    if (contents.isDestroyed())
++                        destroyed();
++                    yield withTimeout(closed, this.rendererTimeoutMs, 'Renderer disposal');
++                }
++                finally {
++                    contents.removeListener('destroyed', destroyed);
++                    this.removeAllListeners();
++                }
++            }
++            else
++                this.removeAllListeners();
++        });
++    }
+     constructor(opts) {
+         super();
+         // 截图窗口对象
+@@ -31,18 +79,25 @@
+                 contextIsolation: true,
+             },
+         });
+-        this.isReady = new Promise((resolve) => {
+-            electron_1.ipcMain.once('SCREENSHOTS:ready', () => {
+-                this.logger('SCREENSHOTS:ready');
+-                resolve();
+-            });
+-        });
++        this.disposed = false;
++        this.generation = 0;
++        this.starting = null;
++        this.ipcListeners = [];
++        this.isReady = new Promise((resolve) => { this.resolveReady = resolve; });
++        this.saving = false;
++        this.pendingResets = new Set();
+         this.logger = (opts === null || opts === void 0 ? void 0 : opts.logger) || (0, debug_1.default)('electron-screenshots');
+         this.singleWindow = (opts === null || opts === void 0 ? void 0 : opts.singleWindow) || false;
++        this.captureTimeoutMs = validTimeout(opts === null || opts === void 0 ? void 0 : opts.captureTimeoutMs, 30000);
++        this.rendererTimeoutMs = validTimeout(opts === null || opts === void 0 ? void 0 : opts.rendererTimeoutMs, 15000);
++        this.onIpc('SCREENSHOTS:ready', () => this.resolveReady());
+         this.listenIpc();
+-        this.$view.webContents.loadURL(`file://${require.resolve('react-screenshots/dist/electron.html')}`);
++        // OHOS 拒绝 file:// 导航（13900001）；浮层渲染层改由已注册的自定义协议提供。
++        this.rendererLoad = ensureRendererProtocol().then(() => this.$view.webContents.loadURL(rendererUrl()));
++        // Keep the rejection for callers of startCapture/setLang, without an unhandled rejection.
++        void this.rendererLoad.catch((error) => this.logger('renderer load failed %o', error));
+         if (opts === null || opts === void 0 ? void 0 : opts.lang) {
+-            this.setLang(opts.lang);
++            void this.setLang(opts.lang).catch((error) => this.logger('initial language failed %o', error));
+         }
+     }
+     /**
+@@ -50,11 +105,36 @@
+      */
+     startCapture() {
+         return __awaiter(this, void 0, void 0, function* () {
+-            this.logger('startCapture');
+-            const display = (0, getDisplay_js_1.default)();
+-            const [imageUrl] = yield Promise.all([this.capture(display), this.isReady]);
+-            yield this.createWindow(display);
+-            this.$view.webContents.send('SCREENSHOTS:capture', display, imageUrl);
++            if (this.disposed)
++                throw new Error('Screenshots instance is disposed');
++            if (this.starting)
++                return this.starting;
++            const generation = this.generation;
++            this.starting = (() => __awaiter(this, void 0, void 0, function* () {
++                this.logger('startCapture');
++                yield withTimeout(Promise.all([this.rendererLoad, this.isReady]), this.rendererTimeoutMs, 'Renderer readiness');
++                if (this.disposed || generation !== this.generation)
++                    return;
++                // A repeated start must not capture the previous overlay.
++                if (this.$win && !this.$win.isDestroyed()) {
++                    this.$win.hide();
++                    yield new Promise((resolve) => setTimeout(resolve, 100));
++                }
++                const display = (0, getDisplay_js_1.default)();
++                const imageUrl = yield withTimeout(this.capture(display), this.captureTimeoutMs, 'Screen capture');
++                if (this.disposed || generation !== this.generation)
++                    return;
++                yield this.createWindow(display, generation);
++                if (this.disposed || generation !== this.generation)
++                    return;
++                this.$view.webContents.send('SCREENSHOTS:capture', display, imageUrl);
++            }))();
++            try {
++                yield this.starting;
++            }
++            finally {
++                this.starting = null;
++            }
+         });
+     }
+     /**
+@@ -62,16 +142,17 @@
+      */
+     endCapture() {
+         return __awaiter(this, void 0, void 0, function* () {
++            this.generation++;
+             this.logger('endCapture');
+             yield this.reset();
+             if (!this.$win) {
+                 return;
+             }
+             // 先清除 Kiosk 模式，然后取消全屏才有效
+-            this.$win.setKiosk(false);
++            callWin(this.$win, 'setKiosk', false);
+             this.$win.blur();
+-            this.$win.blurWebView();
+-            this.$win.unmaximize();
++            callWin(this.$win, 'blurWebView');
++            callWin(this.$win, 'unmaximize');
+             this.$win.removeBrowserView(this.$view);
+             if (this.singleWindow) {
+                 this.$win.hide();
+@@ -87,33 +168,45 @@
+     setLang(lang) {
+         return __awaiter(this, void 0, void 0, function* () {
+             this.logger('setLang', lang);
+-            yield this.isReady;
++            if (this.disposed)
++                throw new Error('Screenshots instance is disposed');
++            yield withTimeout(Promise.all([this.rendererLoad, this.isReady]), this.rendererTimeoutMs, 'Renderer readiness');
++            if (this.disposed)
++                throw new Error('Screenshots instance is disposed');
+             this.$view.webContents.send('SCREENSHOTS:setLang', lang);
+         });
+     }
+     reset() {
+         return __awaiter(this, void 0, void 0, function* () {
+-            // 重置截图区域
+-            this.$view.webContents.send('SCREENSHOTS:reset');
+-            // 保证 UI 有足够的时间渲染
+-            yield Promise.race([
+-                new Promise((resolve) => {
+-                    setTimeout(() => resolve(), 500);
+-                }),
+-                new Promise((resolve) => {
+-                    electron_1.ipcMain.once('SCREENSHOTS:reset', () => resolve());
+-                }),
+-            ]);
++            if (this.disposed || this.$view.webContents.isDestroyed())
++                return;
++            yield new Promise((resolve) => {
++                const finish = () => { clearTimeout(timer); electron_1.ipcMain.removeListener('SCREENSHOTS:reset', listener); this.pendingResets.delete(finish); resolve(); };
++                const listener = (event) => { if (event.sender === this.$view.webContents)
++                    finish(); };
++                const timer = setTimeout(finish, 500);
++                this.pendingResets.add(finish);
++                electron_1.ipcMain.on('SCREENSHOTS:reset', listener);
++                try {
++                    this.$view.webContents.send('SCREENSHOTS:reset');
++                }
++                catch (error) {
++                    finish();
++                    throw error;
++                }
++            });
+         });
+     }
+     /**
+      * 初始化窗口
+      */
+-    createWindow(display) {
++    createWindow(display, generation) {
+         return __awaiter(this, void 0, void 0, function* () {
+             var _a, _b;
+             // 重置截图区域
+             yield this.reset();
++            if (this.disposed || generation !== this.generation)
++                return;
+             // 复用未销毁的窗口
+             if (!this.$win || ((_b = (_a = this.$win) === null || _a === void 0 ? void 0 : _a.isDestroyed) === null || _b === void 0 ? void 0 : _b.call(_a))) {
+                 const windowTypes = {
+@@ -134,7 +227,7 @@
+                     frame: false,
+                     show: false,
+                     autoHideMenuBar: true,
+-                    transparent: true,
++                    transparent: !isOHOS(),
+                     resizable: false,
+                     movable: false,
+                     minimizable: false,
+@@ -150,7 +243,7 @@
+                     fullscreen: false,
+                     // mac fullscreenable 设置为 true 会导致应用崩溃
+                     fullscreenable: false,
+-                    kiosk: true,
++                    kiosk: !isOHOS(),
+                     backgroundColor: '#00000000',
+                     titleBarStyle: 'hidden',
+                     hasShadow: false,
+@@ -162,9 +255,9 @@
+                 });
+                 this.emit('windowCreated', this.$win);
+                 this.$win.on('show', () => {
+-                    var _a, _b;
++                    var _a;
+                     (_a = this.$win) === null || _a === void 0 ? void 0 : _a.focus();
+-                    (_b = this.$win) === null || _b === void 0 ? void 0 : _b.setKiosk(true);
++                    callWin(this.$win, 'setKiosk', true);
+                 });
+                 this.$win.on('closed', () => {
+                     this.emit('windowClosed', this.$win);
+@@ -176,8 +269,8 @@
+             if (process.platform === 'darwin') {
+                 this.$win.setWindowButtonVisibility(false);
+             }
+-            if (process.platform !== 'win32') {
+-                this.$win.setVisibleOnAllWorkspaces(true, {
++            if (process.platform !== 'win32' && !isOHOS()) {
++                callWin(this.$win, 'setVisibleOnAllWorkspaces', true, {
+                     visibleOnFullScreen: true,
+                     skipTransformProcessType: true,
+                 });
+@@ -197,6 +290,9 @@
+     capture(display) {
+         return __awaiter(this, void 0, void 0, function* () {
+             this.logger('SCREENSHOTS:capture');
++            // OHOS has no supported node-screenshots native backend. Do not load a substitute.
++            if (isOHOS())
++                return (0, ohosCapture_js_1.default)(display);
+             try {
+                 const { Monitor } = yield import('node-screenshots');
+                 let point = {
+@@ -229,30 +325,43 @@
+             }
+             catch (err) {
+                 this.logger('SCREENSHOTS:capture Monitor capture() error %o', err);
+-                const sources = yield electron_1.desktopCapturer.getSources({
+-                    types: ['screen'],
+-                    thumbnailSize: {
+-                        width: Math.floor(display.width * display.scaleFactor),
+-                        height: Math.floor(display.height * display.scaleFactor),
+-                    },
+-                });
+-                let source;
+-                // Linux系统上，screen.getDisplayNearestPoint 返回的 Display 对象的 id
+-                // 和这里 source 对象上的 display_id(Linux上，这个值是空字符串) 或 id 的中间部分，都不一致
+-                // 但是，如果只有一个显示器的话，其实不用判断，直接返回就行
+-                if (sources.length === 1) {
+-                    [source] = sources;
+-                }
+-                else {
+-                    source = sources.find((item) => item.display_id === display.id.toString() ||
+-                        item.id.startsWith(`screen:${display.id}:`));
+-                }
+-                if (!source) {
+-                    this.logger("SCREENSHOTS:capture Can't find screen source. sources: %o, display: %o", sources, display);
+-                    throw new Error("Can't find screen source");
+-                }
+-                return source.thumbnail.toDataURL();
+-            }
++                return this.captureDesktop(display);
++            }
++        });
++    }
++    captureDesktop(display) {
++        return __awaiter(this, void 0, void 0, function* () {
++            const sources = yield electron_1.desktopCapturer.getSources({
++                types: ['screen'],
++                thumbnailSize: {
++                    width: Math.floor(display.width * display.scaleFactor),
++                    height: Math.floor(display.height * display.scaleFactor),
++                },
++            });
++            let source;
++            // Linux系统上，screen.getDisplayNearestPoint 返回的 Display 对象的 id
++            // 和这里 source 对象上的 display_id(Linux上，这个值是空字符串) 或 id 的中间部分，都不一致
++            // 但是，如果只有一个显示器的话，其实不用判断，直接返回就行
++            if (sources.length === 1 && electron_1.screen.getAllDisplays().length === 1) {
++                [source] = sources;
++            }
++            else {
++                source = sources.find((item) => item.display_id === display.id.toString() ||
++                    item.id.startsWith(`screen:${display.id}:`));
++            }
++            if (!source) {
++                this.logger("SCREENSHOTS:capture Can't find screen source. sources: %o, display: %o", sources, display);
++                throw new Error("Can't find screen source");
++            }
++            if (source.thumbnail.isEmpty())
++                throw new Error('Screen capture returned an empty image');
++            const size = source.thumbnail.getSize();
++            const width = Math.floor(display.width * display.scaleFactor);
++            const height = Math.floor(display.height * display.scaleFactor);
++            if (Math.abs(size.width - width) > 2 || Math.abs(size.height - height) > 2) {
++                throw new Error(`Screen capture size mismatch: ${size.width}x${size.height}, expected ${width}x${height}`);
++            }
++            return source.thumbnail.toDataURL();
+         });
+     }
+     /**
+@@ -262,32 +371,38 @@
+         /**
+          * OK事件
+          */
+-        electron_1.ipcMain.on('SCREENSHOTS:ok', (_event, buffer, data) => {
++        this.onIpc('SCREENSHOTS:ok', (_event, buffer, data) => {
+             this.logger('SCREENSHOTS:ok buffer.length %d, data: %o', buffer.length, data);
+             const event = new event_js_1.default();
+             this.emit('ok', event, buffer, data);
+             if (event.defaultPrevented) {
+                 return;
+             }
+-            electron_1.clipboard.writeImage(electron_1.nativeImage.createFromBuffer(buffer));
+-            this.endCapture();
++            try {
++                electron_1.clipboard.writeImage(electron_1.nativeImage.createFromBuffer(buffer));
++            }
++            catch (error) {
++                this.logger('SCREENSHOTS:ok clipboard failed %o', error);
++                this.emit('clipboardError', error, buffer, data);
++            }
++            return this.endCapture();
+         });
+         /**
+          * CANCEL事件
+          */
+-        electron_1.ipcMain.on('SCREENSHOTS:cancel', () => {
++        this.onIpc('SCREENSHOTS:cancel', () => {
+             this.logger('SCREENSHOTS:cancel');
+             const event = new event_js_1.default();
+             this.emit('cancel', event);
+             if (event.defaultPrevented) {
+                 return;
+             }
+-            this.endCapture();
++            return this.endCapture();
+         });
+         /**
+          * SAVE事件
+          */
+-        electron_1.ipcMain.on('SCREENSHOTS:save', (_event, buffer, data) => __awaiter(this, void 0, void 0, function* () {
++        this.onIpc('SCREENSHOTS:save', (_event, buffer, data) => __awaiter(this, void 0, void 0, function* () {
+             this.logger('SCREENSHOTS:save buffer.length %d, data: %o', buffer.length, data);
+             const event = new event_js_1.default();
+             this.emit('save', event, buffer, data);
+@@ -302,28 +417,172 @@
+             const minutes = (0, padStart_js_1.default)(time.getMinutes(), 2, '0');
+             const seconds = (0, padStart_js_1.default)(time.getSeconds(), 2, '0');
+             const milliseconds = (0, padStart_js_1.default)(time.getMilliseconds(), 3, '0');
+-            this.$win.setAlwaysOnTop(false);
+-            const { canceled, filePath } = yield electron_1.dialog.showSaveDialog(this.$win, {
+-                defaultPath: `${year}${month}${date}${hours}${minutes}${seconds}${milliseconds}.png`,
+-                filters: [
+-                    { name: 'Image (png)', extensions: ['png'] },
+-                    { name: 'All Files', extensions: ['*'] },
+-                ],
++            if (this.saving)
++                return;
++            this.saving = true;
++            const win = this.$win;
++            const generation = this.generation;
++            let saved = false;
++            try {
++                win.setAlwaysOnTop(false);
++                const { canceled, filePath } = yield electron_1.dialog.showSaveDialog(win, {
++                    defaultPath: `${year}${month}${date}${hours}${minutes}${seconds}${milliseconds}.png`,
++                    filters: [
++                        { name: 'Image (png)', extensions: ['png'] },
++                        { name: 'All Files', extensions: ['*'] },
++                    ],
++                });
++                if (!canceled && filePath && !win.isDestroyed() && this.$win === win && generation === this.generation) {
++                    yield fs_extra_1.default.writeFile(normalizeSavePath(filePath), buffer);
++                    saved = true;
++                }
++            }
++            catch (error) {
++                this.logger('SCREENSHOTS:save failed %o', error);
++                this.emit('saveError', error, buffer, data);
++            }
++            finally {
++                this.saving = false;
++                if (!win.isDestroyed() && this.$win === win && generation === this.generation) {
++                    callWin(win, 'setAlwaysOnTop', true);
++                }
++                this.emit('afterSave', new event_js_1.default(), buffer, data, saved);
++            }
++            if (saved && this.$win === win && generation === this.generation)
++                yield this.endCapture();
++        }));
++    }
++}
++exports.default = Screenshots;
++// ---------------------------------------------------------------------------
++// OHOS（HarmonyOS PC / Electron-OH）平台适配辅助。
++//
++// 这些定义统一置于文件末尾：`function` 声明会提升，其余模块级绑定在任何实例
++// 被构造之前已完成初始化，因此上方的构造器与 IPC 处理器可以安全调用它们。
++// 这样做同时保持前面被阶段一证据引用的源码行号不变（不侵入原则）。
++// ---------------------------------------------------------------------------
++function isOHOS() {
++    return ['ohos', 'openharmony'].includes(process.platform);
++}
++const RENDERER_SCHEME = 'screenshots';
++let rendererProtocolRegistration;
++const RENDERER_MIME = {
++    '.html': 'text/html',
++    '.js': 'text/javascript',
++    '.mjs': 'text/javascript',
++    '.css': 'text/css',
++    '.json': 'application/json',
++    '.svg': 'image/svg+xml',
++    '.png': 'image/png',
++    '.jpg': 'image/jpeg',
++    '.jpeg': 'image/jpeg',
++    '.ico': 'image/x-icon',
++    '.woff': 'font/woff',
++    '.woff2': 'font/woff2',
++    '.map': 'application/json',
++};
++function mimeFor(file) {
++    const dot = file.lastIndexOf('.');
++    const ext = dot === -1 ? '' : file.slice(dot).toLowerCase();
++    return RENDERER_MIME[ext] || 'application/octet-stream';
++}
++function rendererUrl() {
++    if (!isOHOS()) {
++        return `file://${require.resolve('react-screenshots/dist/electron.html')}`;
++    }
++    return `${RENDERER_SCHEME}://renderer/index.html`;
++}
++function serveRendererFile(requestUrl) {
++    const nodePath = require('node:path');
++    const nodeFs = require('node:fs');
++    const webRoot = nodePath.dirname(require.resolve('react-screenshots/dist/electron.html'));
++    try {
++        const parsed = new URL(requestUrl);
++        let pathname = decodeURIComponent(parsed.pathname || '/');
++        if (pathname === '' || pathname === '/' || pathname === '/index.html') {
++            pathname = '/electron.html';
++        }
++        const target = nodePath.resolve(webRoot, `.${pathname}`);
++        if (target !== webRoot && !target.startsWith(webRoot + nodePath.sep)) {
++            return { error: -6 };
++        }
++        return { mimeType: mimeFor(target), data: nodeFs.readFileSync(target) };
++    }
++    catch (err) {
++        return { error: -6 };
++    }
++}
++function ensureRendererProtocol() {
++    if (!isOHOS())
++        return Promise.resolve();
++    if (rendererProtocolRegistration)
++        return rendererProtocolRegistration;
++    rendererProtocolRegistration = (() => __awaiter(this, void 0, void 0, function* () {
++        const { protocol } = require('electron');
++        if (typeof (protocol === null || protocol === void 0 ? void 0 : protocol.registerBufferProtocol) === 'function') {
++            yield new Promise((resolve, reject) => {
++                const registered = protocol.registerBufferProtocol(RENDERER_SCHEME, (request, callback) => callback(serveRendererFile(request.url)), (error) => error ? reject(error) : resolve());
++                // Electron 37 returns synchronously; older releases invoke the callback.
++                if (typeof registered === 'boolean') {
++                    if (registered)
++                        resolve();
++                    else
++                        reject(new Error('Renderer protocol registration failed'));
++                }
+             });
+-            if (!this.$win) {
+-                this.emit('afterSave', new event_js_1.default(), buffer, data, false); // isSaved = false
+-                return;
+-            }
+-            this.$win.setAlwaysOnTop(true);
+-            if (canceled || !filePath) {
+-                this.emit('afterSave', new event_js_1.default(), buffer, data, false); // isSaved = false
+-                return;
+-            }
+-            yield fs_extra_1.default.writeFile(filePath, buffer);
+-            this.emit('afterSave', new event_js_1.default(), buffer, data, true); // isSaved = true
+-            this.endCapture();
+-        }));
+-    }
+-}
+-exports.default = Screenshots;
++        }
++        else if (typeof (protocol === null || protocol === void 0 ? void 0 : protocol.handle) === 'function' && typeof globalThis.Response === 'function') {
++            yield protocol.handle(RENDERER_SCHEME, (request) => {
++                const served = serveRendererFile(request.url);
++                return served.error ? new Response('Not Found', { status: 404 }) :
++                    new Response(new Uint8Array(served.data), { headers: { 'content-type': served.mimeType } });
++            });
++        }
++        else
++            throw new Error('No supported protocol registration API');
++    }))().catch((error) => { rendererProtocolRegistration = undefined; throw error; });
++    return rendererProtocolRegistration;
++}
++function callWin(win, method, ...args) {
++    const target = win;
++    const fn = target ? target[method] : undefined;
++    if (typeof fn !== 'function') {
++        if (!isOHOS())
++            throw new Error(`Window method ${method} is unavailable`);
++        return;
++    }
++    try {
++        fn.apply(target, args);
++    }
++    catch (err) {
++        if (!isOHOS())
++            throw err;
++        // Electron-OH optional window methods may be unavailable.
++    }
++}
++function normalizeSavePath(filePath) {
++    if (!filePath.startsWith('file:'))
++        return filePath;
++    const url = new URL(filePath);
++    if (url.hostname === 'docs' && isOHOS()) {
++        const decoded = decodeURIComponent(url.pathname);
++        if (url.search || url.hash || decoded.includes('\0'))
++            throw new Error('Invalid document URI');
++        return decoded;
++    }
++    return require('node:url').fileURLToPath(url);
++}
++function validTimeout(value, fallback) {
++    if (value === undefined)
++        return fallback;
++    if (!Number.isFinite(value) || value <= 0)
++        throw new Error('Timeout must be a positive finite number');
++    return value;
++}
++function withTimeout(promise, ms, label) {
++    return new Promise((resolve, reject) => {
++        const timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
++        promise.then((value) => { clearTimeout(timer); resolve(value); }, (error) => { clearTimeout(timer); reject(error); });
++    });
++}
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
+--- a/lib/index.js.map
++++ b/lib/index.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"index.js","sourceRoot":"","sources":["../src/index.ts"],"names":[],"mappings":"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"}
+\ No newline at end of file
++{"version":3,"file":"index.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/index.ts"],"names":[],"mappings":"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"}
+\ No newline at end of file
+--- /dev/null
++++ b/lib/ohosCapture.d.ts
+@@ -0,0 +1,3 @@
++import type { Display } from './getDisplay.js';
++export default function captureOHOS(display: Display): Promise<string>;
++//# sourceMappingURL=ohosCapture.d.ts.map
+\ No newline at end of file
+--- /dev/null
++++ b/lib/ohosCapture.d.ts.map
+@@ -0,0 +1 @@
++{"version":3,"file":"ohosCapture.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/ohosCapture.ts"],"names":[],"mappings":"AAGA,OAAO,KAAK,EAAE,OAAO,EAAE,MAAM,iBAAiB,CAAC;AAO/C,wBAA8B,WAAW,CAAC,OAAO,EAAE,OAAO,GAAG,OAAO,CAAC,MAAM,CAAC,CAsB3E"}
+\ No newline at end of file
+--- /dev/null
++++ b/lib/ohosCapture.js
+@@ -0,0 +1,50 @@
++"use strict";
++var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
++    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
++    return new (P || (P = Promise))(function (resolve, reject) {
++        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
++        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
++        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
++        step((generator = generator.apply(thisArg, _arguments || [])).next());
++    });
++};
++var __importDefault = (this && this.__importDefault) || function (mod) {
++    return (mod && mod.__esModule) ? mod : { "default": mod };
++};
++Object.defineProperty(exports, "__esModule", { value: true });
++exports.default = captureOHOS;
++const node_path_1 = __importDefault(require("node:path"));
++const node_fs_1 = __importDefault(require("node:fs"));
++const electron_1 = require("electron");
++let binding;
++function captureOHOS(display) {
++    return __awaiter(this, void 0, void 0, function* () {
++        const permissions = electron_1.systemPreferences;
++        if (typeof permissions.requestSystemPermission !== 'function')
++            throw Error('Electron-OH screen permission API is unavailable');
++        if (!(yield permissions.requestSystemPermission('screen-capture')))
++            throw Error('Screen capture permission denied; declare ohos.permission.CUSTOM_SCREEN_CAPTURE in the host HAP');
++        if (!binding) {
++            // HAP native libraries carry executable signatures; resfile copies do not on Electron-OH 40.
++            const dirs = [
++                '/data/storage/el1/bundle/electron/libs/arm64', '/data/storage/el1/bundle/libs/arm64',
++                '/data/storage/el1/bundle/electron/libs/arm64-v8a', '/data/storage/el1/bundle/libs/arm64-v8a',
++                node_path_1.default.resolve(__dirname, '../native')
++            ];
++            const file = dirs.map(dir => node_path_1.default.join(dir, 'screenshots_capture.node')).find(file => node_fs_1.default.existsSync(file));
++            if (!file)
++                throw Error('screenshots_capture.node is missing from the host HAP native libraries');
++            binding = require(file);
++        }
++        const image = yield binding.capture(display.id);
++        const width = Math.floor(display.width * display.scaleFactor), height = Math.floor(display.height * display.scaleFactor);
++        if (Math.abs(image.width - width) > 2 || Math.abs(image.height - height) > 2 || image.pixels.length !== image.width * image.height * 4) {
++            throw Error(`Screen capture size mismatch: ${image.width}x${image.height}, expected ${width}x${height}`);
++        }
++        const captured = electron_1.nativeImage.createFromBitmap(image.pixels, { width: image.width, height: image.height, scaleFactor: 1 });
++        if (captured.isEmpty())
++            throw Error('Screen capture returned an empty image');
++        return captured.toDataURL();
++    });
++}
++//# sourceMappingURL=ohosCapture.js.map
+\ No newline at end of file
+--- /dev/null
++++ b/lib/ohosCapture.js.map
+@@ -0,0 +1 @@
++{"version":3,"file":"ohosCapture.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/ohosCapture.ts"],"names":[],"mappings":";;;;;;;;;;;;;;AAUA,8BAsBC;AAhCD,0DAA6B;AAC7B,sDAAyB;AACzB,uCAA0D;AAM1D,IAAI,OAAmC,CAAC;AAExC,SAA8B,WAAW,CAAC,OAAgB;;QACxD,MAAM,WAAW,GAAG,4BAA2F,CAAC;QAChH,IAAI,OAAO,WAAW,CAAC,uBAAuB,KAAK,UAAU;YAAE,MAAM,KAAK,CAAC,kDAAkD,CAAC,CAAC;QAC/H,IAAI,CAAC,CAAA,MAAM,WAAW,CAAC,uBAAuB,CAAC,gBAAgB,CAAC,CAAA;YAAE,MAAM,KAAK,CAAC,iGAAiG,CAAC,CAAC;QACjL,IAAI,CAAC,OAAO,EAAE,CAAC;YACb,6FAA6F;YAC7F,MAAM,IAAI,GAAG;gBACX,8CAA8C,EAAE,qCAAqC;gBACrF,kDAAkD,EAAE,yCAAyC;gBAC7F,mBAAI,CAAC,OAAO,CAAC,SAAS,EAAE,WAAW,CAAC;aAAC,CAAC;YACxC,MAAM,IAAI,GAAG,IAAI,CAAC,GAAG,CAAC,GAAG,CAAC,EAAE,CAAC,mBAAI,CAAC,IAAI,CAAC,GAAG,EAAE,0BAA0B,CAAC,CAAC,CAAC,IAAI,CAAC,IAAI,CAAC,EAAE,CAAC,iBAAE,CAAC,UAAU,CAAC,IAAI,CAAC,CAAC,CAAC;YAC3G,IAAI,CAAC,IAAI;gBAAE,MAAM,KAAK,CAAC,wEAAwE,CAAC,CAAC;YACjG,OAAO,GAAG,OAAO,CAAC,IAAI,CAAmB,CAAC;QAC5C,CAAC;QACD,MAAM,KAAK,GAAG,MAAM,OAAO,CAAC,OAAO,CAAC,OAAO,CAAC,EAAE,CAAC,CAAC;QAChD,MAAM,KAAK,GAAG,IAAI,CAAC,KAAK,CAAC,OAAO,CAAC,KAAK,GAAG,OAAO,CAAC,WAAW,CAAC,EAAE,MAAM,GAAG,IAAI,CAAC,KAAK,CAAC,OAAO,CAAC,MAAM,GAAG,OAAO,CAAC,WAAW,CAAC,CAAC;QACzH,IAAI,IAAI,CAAC,GAAG,CAAC,KAAK,CAAC,KAAK,GAAG,KAAK,CAAC,GAAG,CAAC,IAAI,IAAI,CAAC,GAAG,CAAC,KAAK,CAAC,MAAM,GAAG,MAAM,CAAC,GAAG,CAAC,IAAI,KAAK,CAAC,MAAM,CAAC,MAAM,KAAK,KAAK,CAAC,KAAK,GAAG,KAAK,CAAC,MAAM,GAAG,CAAC,EAAE,CAAC;YACvI,MAAM,KAAK,CAAC,iCAAiC,KAAK,CAAC,KAAK,IAAI,KAAK,CAAC,MAAM,cAAc,KAAK,IAAI,MAAM,EAAE,CAAC,CAAC;QAC3G,CAAC;QACD,MAAM,QAAQ,GAAG,sBAAW,CAAC,gBAAgB,CAAC,KAAK,CAAC,MAAM,EAAE,EAAE,KAAK,EAAE,KAAK,CAAC,KAAK,EAAE,MAAM,EAAE,KAAK,CAAC,MAAM,EAAE,WAAW,EAAE,CAAC,EAAE,CAAC,CAAC;QAC1H,IAAI,QAAQ,CAAC,OAAO,EAAE;YAAE,MAAM,KAAK,CAAC,wCAAwC,CAAC,CAAC;QAC9E,OAAO,QAAQ,CAAC,SAAS,EAAE,CAAC;IAC9B,CAAC;CAAA"}
+\ No newline at end of file
+--- a/lib/padStart.d.ts.map
++++ b/lib/padStart.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"padStart.d.ts","sourceRoot":"","sources":["../src/padStart.ts"],"names":[],"mappings":"AAAA;;;;;;GAMG;AACH,MAAM,CAAC,OAAO,UAAU,QAAQ,CAC9B,MAAM,EAAE,OAAO,EACf,MAAM,SAAI,EACV,KAAK,SAAM,GACV,MAAM,CAMR"}
+\ No newline at end of file
++{"version":3,"file":"padStart.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/padStart.ts"],"names":[],"mappings":"AAAA;;;;;;GAMG;AACH,MAAM,CAAC,OAAO,UAAU,QAAQ,CAC9B,MAAM,EAAE,OAAO,EACf,MAAM,SAAI,EACV,KAAK,SAAM,GACV,MAAM,CAMR"}
+\ No newline at end of file
+--- a/lib/padStart.js.map
++++ b/lib/padStart.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"padStart.js","sourceRoot":"","sources":["../src/padStart.ts"],"names":[],"mappings":";;AAOA,2BAUC;AAjBD;;;;;;GAMG;AACH,SAAwB,QAAQ,CAC9B,MAAe,EACf,MAAM,GAAG,CAAC,EACV,KAAK,GAAG,GAAG;IAEX,IAAI,GAAG,GAAG,MAAM,CAAC,MAAM,CAAC,CAAC;IACzB,OAAO,GAAG,CAAC,MAAM,GAAG,MAAM,EAAE,CAAC;QAC3B,GAAG,GAAG,GAAG,KAAK,GAAG,GAAG,EAAE,CAAC;IACzB,CAAC;IACD,OAAO,GAAG,CAAC;AACb,CAAC"}
+\ No newline at end of file
++{"version":3,"file":"padStart.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/padStart.ts"],"names":[],"mappings":";;AAOA,2BAUC;AAjBD;;;;;;GAMG;AACH,SAAwB,QAAQ,CAC9B,MAAe,EACf,MAAM,GAAG,CAAC,EACV,KAAK,GAAG,GAAG;IAEX,IAAI,GAAG,GAAG,MAAM,CAAC,MAAM,CAAC,CAAC;IACzB,OAAO,GAAG,CAAC,MAAM,GAAG,MAAM,EAAE,CAAC;QAC3B,GAAG,GAAG,GAAG,KAAK,GAAG,GAAG,EAAE,CAAC;IACzB,CAAC;IACD,OAAO,GAAG,CAAC;AACb,CAAC"}
+\ No newline at end of file
+--- a/lib/preload.d.ts.map
++++ b/lib/preload.d.ts.map
+@@ -1 +1 @@
+-{"version":3,"file":"preload.d.ts","sourceRoot":"","sources":["../src/preload.ts"],"names":[],"mappings":"AAEA,OAAO,KAAK,EAAE,OAAO,EAAE,MAAM,iBAAiB,CAAC;AAQ/C,MAAM,WAAW,MAAM;IACrB,CAAC,EAAE,MAAM,CAAC;IACV,CAAC,EAAE,MAAM,CAAC;IACV,KAAK,EAAE,MAAM,CAAC;IACd,MAAM,EAAE,MAAM,CAAC;CAChB;AAED,MAAM,WAAW,eAAe;IAC9B,MAAM,EAAE,MAAM,CAAC;IACf,OAAO,EAAE,OAAO,CAAC;CAClB"}
+\ No newline at end of file
++{"version":3,"file":"preload.d.ts","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/preload.ts"],"names":[],"mappings":"AAEA,OAAO,KAAK,EAAE,OAAO,EAAE,MAAM,iBAAiB,CAAC;AAQ/C,MAAM,WAAW,MAAM;IACrB,CAAC,EAAE,MAAM,CAAC;IACV,CAAC,EAAE,MAAM,CAAC;IACV,KAAK,EAAE,MAAM,CAAC;IACd,MAAM,EAAE,MAAM,CAAC;CAChB;AAED,MAAM,WAAW,eAAe;IAC9B,MAAM,EAAE,MAAM,CAAC;IACf,OAAO,EAAE,OAAO,CAAC;CAClB"}
+\ No newline at end of file
+--- a/lib/preload.js
++++ b/lib/preload.js
+@@ -32,6 +32,8 @@
+             fn(...args);
+         };
+         const listeners = (_a = map.get(fn)) !== null && _a !== void 0 ? _a : {};
++        if (listeners[channel])
++            electron_1.ipcRenderer.off(`SCREENSHOTS:${channel}`, listeners[channel]);
+         listeners[channel] = listener;
+         map.set(fn, listeners);
+         electron_1.ipcRenderer.on(`SCREENSHOTS:${channel}`, listener);
+@@ -42,6 +44,8 @@
+         const listeners = (_a = map.get(fn)) !== null && _a !== void 0 ? _a : {};
+         const listener = listeners[channel];
+         delete listeners[channel];
++        if (Object.keys(listeners).length === 0)
++            map.delete(fn);
+         if (!listener) {
+             return;
+         }
+--- a/lib/preload.js.map
++++ b/lib/preload.js.map
+@@ -1 +1 @@
+-{"version":3,"file":"preload.js","sourceRoot":"","sources":["../src/preload.ts"],"names":[],"mappings":";;AAAA,+BAA+B;AAC/B,uCAA6E;AAqB7E,MAAM,GAAG,GAAG,IAAI,GAAG,EAA4D,CAAC;AAEhF,wBAAa,CAAC,iBAAiB,CAAC,aAAa,EAAE;IAC7C,KAAK,EAAE,GAAG,EAAE;QACV,OAAO,CAAC,GAAG,CAAC,qBAAqB,CAAC,CAAC;QAEnC,sBAAW,CAAC,IAAI,CAAC,mBAAmB,CAAC,CAAC;IACxC,CAAC;IACD,KAAK,EAAE,GAAG,EAAE;QACV,OAAO,CAAC,GAAG,CAAC,qBAAqB,CAAC,CAAC;QAEnC,sBAAW,CAAC,IAAI,CAAC,mBAAmB,CAAC,CAAC;IACxC,CAAC;IACD,IAAI,EAAE,CAAC,WAAwB,EAAE,IAAqB,EAAE,EAAE;QACxD,OAAO,CAAC,GAAG,CAAC,oBAAoB,EAAE,WAAW,EAAE,IAAI,CAAC,CAAC;QAErD,sBAAW,CAAC,IAAI,CAAC,kBAAkB,EAAE,MAAM,CAAC,IAAI,CAAC,WAAW,CAAC,EAAE,IAAI,CAAC,CAAC;IACvE,CAAC;IACD,MAAM,EAAE,GAAG,EAAE;QACX,OAAO,CAAC,GAAG,CAAC,sBAAsB,CAAC,CAAC;QAEpC,sBAAW,CAAC,IAAI,CAAC,oBAAoB,CAAC,CAAC;IACzC,CAAC;IACD,EAAE,EAAE,CAAC,WAAwB,EAAE,IAAqB,EAAE,EAAE;QACtD,OAAO,CAAC,GAAG,CAAC,kBAAkB,EAAE,WAAW,EAAE,IAAI,CAAC,CAAC;QAEnD,sBAAW,CAAC,IAAI,CAAC,gBAAgB,EAAE,MAAM,CAAC,IAAI,CAAC,WAAW,CAAC,EAAE,IAAI,CAAC,CAAC;IACrE,CAAC;IACD,EAAE,EAAE,CAAC,OAAe,EAAE,EAAuB,EAAE,EAAE;;QAC/C,OAAO,CAAC,GAAG,CAAC,kBAAkB,EAAE,EAAE,CAAC,CAAC;QAEpC,MAAM,QAAQ,GAAG,CAAC,MAAwB,EAAE,GAAG,IAAe,EAAE,EAAE;YAChE,OAAO,CAAC,GAAG,CAAC,kBAAkB,EAAE,OAAO,EAAE,EAAE,EAAE,GAAG,IAAI,CAAC,CAAC;YACtD,EAAE,CAAC,GAAG,IAAI,CAAC,CAAC;QACd,CAAC,CAAC;QAEF,MAAM,SAAS,GAAG,MAAA,GAAG,CAAC,GAAG,CAAC,EAAE,CAAC,mCAAI,EAAE,CAAC;QACpC,SAAS,CAAC,OAAO,CAAC,GAAG,QAAQ,CAAC;QAC9B,GAAG,CAAC,GAAG,CAAC,EAAE,EAAE,SAAS,CAAC,CAAC;QAEvB,sBAAW,CAAC,EAAE,CAAC,eAAe,OAAO,EAAE,EAAE,QAAQ,CAAC,CAAC;IACrD,CAAC;IACD,GAAG,EAAE,CAAC,OAAe,EAAE,EAAuB,EAAE,EAAE;;QAChD,OAAO,CAAC,GAAG,CAAC,mBAAmB,EAAE,EAAE,CAAC,CAAC;QAErC,MAAM,SAAS,GAAG,MAAA,GAAG,CAAC,GAAG,CAAC,EAAE,CAAC,mCAAI,EAAE,CAAC;QACpC,MAAM,QAAQ,GAAG,SAAS,CAAC,OAAO,CAAC,CAAC;QACpC,OAAO,SAAS,CAAC,OAAO,CAAC,CAAC;QAE1B,IAAI,CAAC,QAAQ,EAAE,CAAC;YACd,OAAO;QACT,CAAC;QAED,sBAAW,CAAC,GAAG,CAAC,eAAe,OAAO,EAAE,EAAE,QAAQ,CAAC,CAAC;IACtD,CAAC;CACF,CAAC,CAAC"}
+\ No newline at end of file
++{"version":3,"file":"preload.js","sourceRoot":"","sources":["../../../packages/electron-screenshots/src/preload.ts"],"names":[],"mappings":";;AAAA,+BAA+B;AAC/B,uCAA6E;AAqB7E,MAAM,GAAG,GAAG,IAAI,GAAG,EAA4D,CAAC;AAEhF,wBAAa,CAAC,iBAAiB,CAAC,aAAa,EAAE;IAC7C,KAAK,EAAE,GAAG,EAAE;QACV,OAAO,CAAC,GAAG,CAAC,qBAAqB,CAAC,CAAC;QAEnC,sBAAW,CAAC,IAAI,CAAC,mBAAmB,CAAC,CAAC;IACxC,CAAC;IACD,KAAK,EAAE,GAAG,EAAE;QACV,OAAO,CAAC,GAAG,CAAC,qBAAqB,CAAC,CAAC;QAEnC,sBAAW,CAAC,IAAI,CAAC,mBAAmB,CAAC,CAAC;IACxC,CAAC;IACD,IAAI,EAAE,CAAC,WAAwB,EAAE,IAAqB,EAAE,EAAE;QACxD,OAAO,CAAC,GAAG,CAAC,oBAAoB,EAAE,WAAW,EAAE,IAAI,CAAC,CAAC;QAErD,sBAAW,CAAC,IAAI,CAAC,kBAAkB,EAAE,MAAM,CAAC,IAAI,CAAC,WAAW,CAAC,EAAE,IAAI,CAAC,CAAC;IACvE,CAAC;IACD,MAAM,EAAE,GAAG,EAAE;QACX,OAAO,CAAC,GAAG,CAAC,sBAAsB,CAAC,CAAC;QAEpC,sBAAW,CAAC,IAAI,CAAC,oBAAoB,CAAC,CAAC;IACzC,CAAC;IACD,EAAE,EAAE,CAAC,WAAwB,EAAE,IAAqB,EAAE,EAAE;QACtD,OAAO,CAAC,GAAG,CAAC,kBAAkB,EAAE,WAAW,EAAE,IAAI,CAAC,CAAC;QAEnD,sBAAW,CAAC,IAAI,CAAC,gBAAgB,EAAE,MAAM,CAAC,IAAI,CAAC,WAAW,CAAC,EAAE,IAAI,CAAC,CAAC;IACrE,CAAC;IACD,EAAE,EAAE,CAAC,OAAe,EAAE,EAAuB,EAAE,EAAE;;QAC/C,OAAO,CAAC,GAAG,CAAC,kBAAkB,EAAE,EAAE,CAAC,CAAC;QAEpC,MAAM,QAAQ,GAAG,CAAC,MAAwB,EAAE,GAAG,IAAe,EAAE,EAAE;YAChE,OAAO,CAAC,GAAG,CAAC,kBAAkB,EAAE,OAAO,EAAE,EAAE,EAAE,GAAG,IAAI,CAAC,CAAC;YACtD,EAAE,CAAC,GAAG,IAAI,CAAC,CAAC;QACd,CAAC,CAAC;QAEF,MAAM,SAAS,GAAG,MAAA,GAAG,CAAC,GAAG,CAAC,EAAE,CAAC,mCAAI,EAAE,CAAC;QACpC,IAAI,SAAS,CAAC,OAAO,CAAC;YAAE,sBAAW,CAAC,GAAG,CAAC,eAAe,OAAO,EAAE,EAAE,SAAS,CAAC,OAAO,CAAC,CAAC,CAAC;QACtF,SAAS,CAAC,OAAO,CAAC,GAAG,QAAQ,CAAC;QAC9B,GAAG,CAAC,GAAG,CAAC,EAAE,EAAE,SAAS,CAAC,CAAC;QAEvB,sBAAW,CAAC,EAAE,CAAC,eAAe,OAAO,EAAE,EAAE,QAAQ,CAAC,CAAC;IACrD,CAAC;IACD,GAAG,EAAE,CAAC,OAAe,EAAE,EAAuB,EAAE,EAAE;;QAChD,OAAO,CAAC,GAAG,CAAC,mBAAmB,EAAE,EAAE,CAAC,CAAC;QAErC,MAAM,SAAS,GAAG,MAAA,GAAG,CAAC,GAAG,CAAC,EAAE,CAAC,mCAAI,EAAE,CAAC;QACpC,MAAM,QAAQ,GAAG,SAAS,CAAC,OAAO,CAAC,CAAC;QACpC,OAAO,SAAS,CAAC,OAAO,CAAC,CAAC;QAC1B,IAAI,MAAM,CAAC,IAAI,CAAC,SAAS,CAAC,CAAC,MAAM,KAAK,CAAC;YAAE,GAAG,CAAC,MAAM,CAAC,EAAE,CAAC,CAAC;QAExD,IAAI,CAAC,QAAQ,EAAE,CAAC;YACd,OAAO;QACT,CAAC;QAED,sBAAW,CAAC,GAAG,CAAC,eAAe,OAAO,EAAE,EAAE,QAAQ,CAAC,CAAC;IACtD,CAAC;CACF,CAAC,CAAC"}
+\ No newline at end of file

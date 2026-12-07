@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('assert/strict'),fs=require('fs'),path=require('path');
+const Database=require('@ohos-ports-electron/better-sqlite3-multiple-ciphers');
+const d=new Database('host.db');
+d.key(Buffer.from('host-key'));d.exec('CREATE TABLE t(id INTEGER PRIMARY KEY,v TEXT)');
+const insert=d.prepare('INSERT INTO t(v) VALUES(@v)');insert.run({v:'hello'});insert.run({v:'world'});
+assert.deepEqual(d.prepare('SELECT v FROM t').pluck().all(),['hello','world']);
+assert.throws(d.transaction(()=>{insert.run({v:'rollback'});throw Error('rollback')}));
+assert.equal(d.prepare('SELECT count(*) FROM t').pluck().get(),2);
+d.aggregate('sumids',{start:0,step:(a,b)=>a+b});assert.equal(d.prepare('SELECT sumids(id) FROM t').pluck().get(),3);
+d.aggregate('wordids',{start:'',step:(a,b)=>a+b});assert.equal(d.prepare('SELECT wordids(id) FROM t').pluck().get(),'12');
+d.close();assert.notEqual(fs.readFileSync('host.db').subarray(0,16).toString(),'SQLite format 3\0');
+const reopen=new Database('host.db');reopen.key(Buffer.from('host-key'));assert.equal(reopen.prepare('SELECT count(*) FROM t').pluck().get(),2);reopen.close();
+const {Worker}=require('worker_threads');const w=new Worker(`const {parentPort}=require('worker_threads');const D=require('@ohos-ports-electron/better-sqlite3-multiple-ciphers');const d=new D(':memory:');parentPort.postMessage(d.prepare('SELECT 42').pluck().get());d.close()`,{eval:true});let seen=false;w.on('message',x=>{assert.equal(x,42);seen=true});w.on('error',e=>{throw e});w.on('exit',code=>{assert.equal(code,0);assert.equal(seen,true);console.log('Host encrypted persistence, bindings, rollback, aggregates and Worker exit passed on '+process.version)});

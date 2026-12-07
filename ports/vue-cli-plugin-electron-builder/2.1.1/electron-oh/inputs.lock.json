@@ -1,0 +1,35 @@
+{
+  "baseline": {
+    "version": "2.1.1",
+    "repository": {
+      "url": "https://github.com/nklayman/vue-cli-plugin-electron-builder.git",
+      "type": "git"
+    },
+    "sha256": "5b903a9d2f0cedb1a8c2c5407c381b9e6dec475cf71de89166e098dc3ef6d969",
+    "integrity": "sha512-ZrxFZ2uxgpwyFUE8LtguYqaTzSfZ1osME1uFlIj/Iz7GtLrATqs23n/BkKEpyEf5nYNAylzIM8ykGAfH/0QdmA==",
+    "tarball": "https://registry.npmjs.org/vue-cli-plugin-electron-builder/-/vue-cli-plugin-electron-builder-2.1.1.tgz",
+    "fileCount": 57
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+    "version": "2.1.1-electron-oh.0",
+    "sha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+    "integrity": "sha512-+M0n6h8y1eJ6f8i10Gt+V7k6ApONclCtNlvAdzuPvHzRHFqPjspkA3zYtsGVm7Rs41OXCSgRkM3UMc8WCNpFlQ=="
+  },
+  "patches": {
+    "patchs/0001-reference.patch": "a51e59dfccf864093c2c688e742cd0b013de4e5a95daf039a783b8cbc4e2e32e",
+    "patchs/0002-launch-lifecycle.patch": "05fc25a7912f93b591b2172a0887ff8f6562e409590c1f2750666dfb7ce5abb9",
+    "patchs/0003-defer-spectron-electron.patch": "9043575f0a747d0ba6bd5c516bd19a0e527901b908ffaacc8178925ced10b07a"
+  },
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/vue-cli-plugin-electron-builder/2.1.1"
+  },
+  "upstreamName": "vue-cli-plugin-electron-builder"
+}
