@@ -326,6 +326,25 @@
     ],
     "reviewed_at": "2026-11-10"
   },
+  "@ohos-ports-electron/native-keymap": {
+    "version": "3.4.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH 34.8.6 / 37.2.0 / 40.0.1 主线程与 Worker 线程各两次冷启动 10/10；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有独立 Node 与 Electron 主进程真机验收记录（node/e34/37/40 各 10/10 两次冷启动）；Electron 版本及宿主接入条件见证据。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "N-API 键盘布局查询插件，依赖主进程加载包内预编译 addon；普通沙箱渲染页面不直接装载原生模块。",
+    "evidence": [
+      "ports/native-keymap/3.4.0/electron-oh/release-evidence.json",
+      "ports/native-keymap/3.4.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-07"
+  },
   "@ohos-ports-electron/node-gyp-build": {
     "version": "4.8.4-electron-oh.0",
     "electron": [
