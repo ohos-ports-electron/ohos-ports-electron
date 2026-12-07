@@ -1,0 +1,81 @@
+diff --git a/package.json b/package.json
+index af897e6..6cc9546 100644
+--- a/package.json
++++ b/package.json
+@@ -1,20 +1,36 @@
+ {
+-  "name": "native-keymap",
+-  "version": "3.4.0",
+-  "description": "Get OS key mapping",
++  "name": "@ohos-ports-electron/native-keymap",
++  "version": "3.4.0-electron-oh.0",
++  "description": "Get OS key mapping (HarmonyOS PC / Electron-OH port of native-keymap)",
+   "main": "index.js",
+   "typings": "index.d.ts",
+   "scripts": {
+-    "test": "node test/test.js"
++    "test": "node test/test.js",
++    "install": "node scripts/install.cjs"
+   },
++  "files": [
++    "index.js",
++    "index.d.ts",
++    "src",
++    "deps",
++    "binding.gyp",
++    "build/Release/keymapping.node",
++    "electron-oh/keymapping.node",
++    "scripts/install.cjs",
++    "License.txt",
++    "ThirdPartyNotices.txt",
++    "SECURITY.md",
++    "PoliCheckExclusions.xml"
++  ],
+   "repository": {
+     "type": "git",
+-    "url": "git+https://github.com/Microsoft/node-native-keymap.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/native-keymap/3.4.0"
+   },
+   "author": "Microsoft Corporation",
+   "license": "MIT",
+   "bugs": {
+-    "url": "https://github.com/Microsoft/node-native-keymap/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+-  "homepage": "https://github.com/Microsoft/node-native-keymap#readme"
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/native-keymap/3.4.0#readme"
+ }
+diff --git a/scripts/install.cjs b/scripts/install.cjs
+new file mode 100644
+index 0000000..7af1549
+--- /dev/null
++++ b/scripts/install.cjs
+@@ -0,0 +1,27 @@
++#!/usr/bin/env node
++'use strict';
++/*---------------------------------------------------------------------------------------------
++ * @ohos-ports-electron/native-keymap install entry (distribution patch 0003).
++ *
++ * - openharmony / ohos: the package ships prebuilt addons and no build toolchain is
++ *   needed, so the node-gyp rebuild is skipped. Electron-OH 40 self-reports
++ *   process.platform === 'ohos', Electron-OH 34 / 37 and standalone Node 'openharmony'.
++ * - every other platform delegates to node-gyp rebuild, which is exactly what npm runs
++ *   automatically for a package with a binding.gyp and no install script.
++ *--------------------------------------------------------------------------------------------*/
++const { spawnSync } = require('child_process');
++const fs = require('fs');
++const path = require('path');
++
++if (process.platform === 'openharmony' || process.platform === 'ohos') {
++  const prebuilt = path.join(__dirname, '..', 'build', 'Release', 'keymapping.node');
++  if (fs.existsSync(prebuilt)) {
++    console.log('[native-keymap] openharmony prebuilt addon present, skipping node-gyp rebuild');
++    process.exit(0);
++  }
++  console.error('[native-keymap] openharmony prebuilt addon missing: ' + prebuilt);
++  process.exit(1);
++}
++
++const r = spawnSync('node-gyp', ['rebuild'], { stdio: 'inherit', shell: process.platform === 'win32' });
++process.exit(r.status === null ? 1 : r.status);

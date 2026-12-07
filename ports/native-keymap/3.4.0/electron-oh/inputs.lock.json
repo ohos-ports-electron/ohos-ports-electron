@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "native-keymap",
+  "upstreamVersion": "3.4.0",
+  "upstreamRepository": "https://github.com/Microsoft/node-native-keymap",
+  "baseline": {
+    "name": "native-keymap",
+    "version": "3.4.0",
+    "npmUrl": "https://www.npmjs.com/package/native-keymap",
+    "url": "https://registry.npmjs.org/native-keymap/-/native-keymap-3.4.0.tgz",
+    "sha256": "324910987b892ffe91e91191afd52ff948d5791e7e89af242ac57b0a2331436d",
+    "integrity": "sha512-xSC6Pyzmjn534oh17R+VyAdK5D/ceM04K36PfHbgRT8ClwiRjHGCbGAjqBpetR4BXZ7NyUMFu/l4njWCNuFUTg==",
+    "commit": "af3e84d8ba495588b4bed7c61a83bb2831de5cbc",
+    "tag": "v3.4.0",
+    "license": "MIT",
+    "fileCount": 24,
+    "publishedLayout": "source-only N-API addon: index.js, index.d.ts, src/*.cc, deps/chromium headers, binding.gyp; no prebuilt addon. npm runs node-gyp rebuild at install time (gypfile), which needs X11/xkbfile on Linux, Cocoa on macOS or MSVC on Windows."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/native-keymap",
+    "version": "3.4.0-electron-oh.0",
+    "sha256": "4b8217079a3e4ae5813f53ac0d295b5edc24b9be10cc9859201329cb1c6268d7",
+    "integrity": "sha512-xZm+3lWJmVYsUTOsKn1N1PoxrGJAJKHXbFGhvvl/jmhdiSPyHYATe42+lp8gWWjwQgRnR7nekgEx256fgOXQuw==",
+    "archiveUrl": null
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-lightweight-native-backend.patch",
+      "sha256": "63879961b0398f90572b3f9a0e27c1f5c8f0c48a694ce766789375c8cd7930cc",
+      "base": "af3e84d8ba495588b4bed7c61a83bb2831de5cbc",
+      "layout": "npm package root (src/, binding.gyp): OHOS backend source compiled into both prebuilt addons"
+    },
+    {
+      "file": "patchs/0002-electron-oh-addon-load-path.patch",
+      "sha256": "ccbf9ae3906562cb8be49334b636c7910929c46ef39372035a029e69e1ab3fbf",
+      "base": "af3e84d8ba495588b4bed7c61a83bb2831de5cbc",
+      "layout": "npm package root (index.js): dual-ABI addon selection, upstream behaviour kept on other platforms"
+    },
+    {
+      "file": "patchs/0003-electron-oh-package.patch",
+      "sha256": "f60e4492bd956f11f8f594ccf5f54bb7a481d781b8b1f58c45c4b998fb2383eb",
+      "base": "af3e84d8ba495588b4bed7c61a83bb2831de5cbc",
+      "layout": "npm package root (package.json, scripts/install.cjs): distribution identity, files whitelist, install entry"
+    }
+  ],
+  "nativeAbi": {
+    "node": "281e038cbd18e845dd2990c085f9b810a611de9177dbc0fd05844aff45c5e0c2",
+    "electron-oh": "501beff8564c651c8dff125f85948e76fff61dd3931d4bea50e53a0610b2a51d"
+  },
+  "native": {
+    "builder": "electron-oh/tools/build-addon.cjs (DevEco OHOS NDK clang++ aarch64-linux-ohos, Electron-OH 37.2.0 electron-napi-library headers + libshim.a)",
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/native-keymap-native-3.4.0-electron-oh.0/native-keymap-native-3.4.0-electron-oh.0.tar.gz",
+    "archiveSha256": "a73f8619c0fe19bc1f2b7d89b37e781a8d17f8e4dd551ed8b1156b0b143aa885",
+    "archiveMembers": ["native-manifest.json", "node/keymapping.node", "electron/keymapping.node"]
+  },
+  "packageFileWhitelist": [
+    "index.js",
+    "index.d.ts",
+    "src",
+    "deps",
+    "binding.gyp",
+    "build/Release/keymapping.node",
+    "electron-oh/keymapping.node",
+    "scripts/install.cjs",
+    "License.txt",
+    "ThirdPartyNotices.txt",
+    "SECURITY.md",
+    "PoliCheckExclusions.xml"
+  ],
+  "readmeSha256": "641f437b7113184997bae315ab27ab63f71a829eba661fb067399aa0d9c4e00a",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/native-keymap/3.4.0"
+  },
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "distTag": "beta"
+}

@@ -1,0 +1,96 @@
+diff --git a/index.js b/index.js
+index cb8ddf6..185e357 100644
+--- a/index.js
++++ b/index.js
+@@ -3,6 +3,75 @@
+  *  Licensed under the MIT License. See License.txt in the project root for license information.
+  *--------------------------------------------------------------------------------------------*/
+ 
++// HarmonyOS PC / Electron-OH ships the addon prebuilt in two ABIs:
++//   build/Release/keymapping.node  device-node ABI: standalone OpenHarmony Node and node child processes
++//   electron-oh/keymapping.node    Electron-OH ABI: installed by the host HAP in its native library directory
++// Linux, macOS and Windows keep loading the upstream node-gyp build output.
++var IS_OHOS = process.platform === 'openharmony' || process.platform === 'ohos';
++// Installed locations of the HAP native library directory (the directory name depends on the
++// HAP layout: the root module or the module that hosts the Electron engine).
++var ELECTRON_ADDON_CANDIDATES = [
++  '/data/storage/el1/bundle/libs/arm64-v8a/keymapping.node',
++  '/data/storage/el1/bundle/libs/arm64/keymapping.node',
++  '/data/storage/el1/bundle/electron/libs/arm64-v8a/keymapping.node',
++  '/data/storage/el1/bundle/electron/libs/arm64/keymapping.node'
++];
++
++function loadKeymapping() {
++  if (!IS_OHOS) {
++    try {
++      return require('./build/Release/keymapping');
++    } catch (err) {
++      // fallback to the debug build
++      return require('./build/Debug/keymapping');
++    }
++  }
++  var fs = require('fs');
++  var path = require('path');
++  var i;
++  if (process.versions.electron) {
++    // Electron-OH process (main thread and worker threads): native code signing only allows the
++    // Electron-ABI addon from the HAP native library directory, where the host application
++    // installs electron-oh/keymapping.node.
++    for (i = 0; i < ELECTRON_ADDON_CANDIDATES.length; i++) {
++      if (fs.existsSync(ELECTRON_ADDON_CANDIDATES[i])) {
++        return require(ELECTRON_ADDON_CANDIDATES[i]);
++      }
++    }
++    throw new Error('native-keymap: Electron-ABI addon not found in the HAP native library directory; install electron-oh/keymapping.node to libs/arm64-v8a');
++  }
++  // Standalone OpenHarmony Node or a forked node child process: device-node ABI prebuilt in the package.
++  var firstError;
++  try {
++    return require('./build/Release/keymapping');
++  } catch (err) {
++    firstError = err;
++  }
++  // A .node below the application resources can be refused by native code signing; retry the copy
++  // installed next to the running node binary (private HNP bin directory).
++  var binCandidate = path.join(path.dirname(process.execPath), 'keymapping.node');
++  if (fs.existsSync(binCandidate)) {
++    try {
++      return require(binCandidate);
++    } catch (err) {
++      // try the next candidate
++    }
++  }
++  // Defensive path for an Electron-OH thread without the process.versions.electron marker (not
++  // observed on Electron-OH 34/37/40, where worker threads report the Electron version): the
++  // device-node ABI file cannot be loaded there, so fall back to the Electron-ABI addon.
++  for (i = 0; i < ELECTRON_ADDON_CANDIDATES.length; i++) {
++    if (fs.existsSync(ELECTRON_ADDON_CANDIDATES[i])) {
++      try {
++        return require(ELECTRON_ADDON_CANDIDATES[i]);
++      } catch (err) {
++        // try the next candidate
++      }
++    }
++  }
++  throw firstError;
++}
++
+ function NativeBinding() {
+   this._tried = false;
+   this._keymapping = null;
+@@ -12,13 +81,8 @@ NativeBinding.prototype._init = function() {
+     return;
+   }
+   this._tried = true;
+-  try {
+-    this._keymapping = require('./build/Release/keymapping');
+-  } catch (err) {
+-    // fallback to the debug build
+-    this._keymapping = require('./build/Debug/keymapping');
+-  }
+-};
++  this._keymapping = loadKeymapping();
++}
+ NativeBinding.prototype.getKeyMap = function(backend) {
+   try {
+     this._init();

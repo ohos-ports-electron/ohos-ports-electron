@@ -1,0 +1,134 @@
+{
+  "stage": "01-ohos-electron-library-adapt",
+  "library": "native-keymap@3.4.0",
+  "candidate": "@ohos-ports-electron/native-keymap@3.4.0-electron-oh.0",
+  "candidateSha256": "4b8217079a3e4ae5813f53ac0d295b5edc24b9be10cc9859201329cb1c6268d7",
+  "candidateIntegrity": "sha512-xZm+3lWJmVYsUTOsKn1N1PoxrGJAJKHXbFGhvvl/jmhdiSPyHYATe42+lp8gWWjwQgRnR7nekgEx256fgOXQuw==",
+  "candidateFileCount": 29,
+  "nativeAbi": {
+    "node": "281e038cbd18e845dd2990c085f9b810a611de9177dbc0fd05844aff45c5e0c2",
+    "electron-oh": "501beff8564c651c8dff125f85948e76fff61dd3931d4bea50e53a0610b2a51d"
+  },
+  "replayVerified": true,
+  "replayNote": "同一锁定基线 + 补丁 + 两份预编译 addon（不同目录两次完整原生编译字节一致，-ffile-prefix-map）重放得到同一 tgz 字节 4b821707…；包清单与 reports/package-contents.json 一致。",
+  "device": {
+    "id": "3BT0124718000064",
+    "udid": "99A3FB3D72E53226A33F732221D9FADE769B9C7A5AABF6B5AAA18860A7E7AE7F",
+    "system": "OpenHarmony-7.0.0.109",
+    "api": 26,
+    "arch": "aarch64"
+  },
+  "status": "ready",
+  "targets": {
+    "node": {
+      "runtimeId": "node",
+      "engineSelfReported": "node 24.13.0, platform openharmony, arch arm64",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff",
+      "baseline": {
+        "status": "failed",
+        "passRate": "3/10 x2",
+        "hapSha256": "a27a80974bdf40b864563d459de685876085ce4278e4225a9528eefc4feeb1d9",
+        "signatureVerified": true
+      },
+      "candidate": {
+        "status": "passed",
+        "passRate": "10/10 x2",
+        "coldStarts": 2,
+        "pass": 10,
+        "total": 10,
+        "packageSha256": "4b8217079a3e4ae5813f53ac0d295b5edc24b9be10cc9859201329cb1c6268d7",
+        "hapSha256": "5c0063d29855edeaf1bcf1377eb7b587a046cb2443822f4195f105fbd4ff602c",
+        "signatureVerified": true
+      }
+    },
+    "electron34": {
+      "runtimeId": "electron34",
+      "engineSelfReported": "electron v34.8.6-release / node 20.18.1, platform openharmony, arch arm64",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+      "baseline": {
+        "status": "failed",
+        "passRate": "3/10 x2",
+        "hapSha256": "926de9618794f76cd8dcbba888820d8f8b682ac0a97ce6047bd1ea0159d58eb0",
+        "signatureVerified": true
+      },
+      "candidate": {
+        "status": "passed",
+        "passRate": "10/10 x2",
+        "coldStarts": 2,
+        "pass": 10,
+        "total": 10,
+        "packageSha256": "4b8217079a3e4ae5813f53ac0d295b5edc24b9be10cc9859201329cb1c6268d7",
+        "hapSha256": "c4426c296f1ffe310fe680d28a685b3b3343b085d1bda66ba15af6a0c659ea10",
+        "signatureVerified": true
+      }
+    },
+    "electron37": {
+      "runtimeId": "electron37",
+      "engineSelfReported": "electron 37.2.0 / node 22.17.0, platform openharmony, arch arm64",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541",
+      "baseline": {
+        "status": "failed",
+        "passRate": "3/10 x2",
+        "hapSha256": "3ccc560dd10e32dbbf2d64f0d85531dac08a50a4b78f29517c06a07169729de2",
+        "signatureVerified": true
+      },
+      "candidate": {
+        "status": "passed",
+        "passRate": "10/10 x2",
+        "coldStarts": 2,
+        "pass": 10,
+        "total": 10,
+        "packageSha256": "4b8217079a3e4ae5813f53ac0d295b5edc24b9be10cc9859201329cb1c6268d7",
+        "hapSha256": "28b216d5066a69be0933ffc9a2caf4ad187bfc4ca4642dc8079982e15581f3a6",
+        "signatureVerified": true
+      }
+    },
+    "electron40": {
+      "runtimeId": "electron40",
+      "engineSelfReported": "electron v40.0.1-release / node 24.11.1, platform ohos, arch arm64",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+      "baseline": {
+        "status": "failed",
+        "passRate": "3/10 x2",
+        "hapSha256": "28e81983f6cea323ef2b576f5fefd7098b6b7d0490214a44dfe8678fcb2bee24",
+        "signatureVerified": true
+      },
+      "candidate": {
+        "status": "passed",
+        "passRate": "10/10 x2",
+        "coldStarts": 2,
+        "pass": 10,
+        "total": 10,
+        "packageSha256": "4b8217079a3e4ae5813f53ac0d295b5edc24b9be10cc9859201329cb1c6268d7",
+        "hapSha256": "ea2b9ac23fc8709de09a9eb588dba3c5a0953cdeef1eaa499975f47a93c0253b",
+        "signatureVerified": true
+      }
+    }
+  },
+  "caseRoster": [
+    "NK-01 public API exports",
+    "NK-02 native addon loaded from host prebuilt",
+    "NK-03 no swallowed load errors",
+    "NK-04 getKeyMap returns empty mapping",
+    "NK-05 getCurrentKeyboardLayout returns null",
+    "NK-06 onDidChangeKeyboardLayout subscribes silently",
+    "NK-07 isISOKeyboard returns undefined",
+    "NK-08 getKeyboardBackends returns undefined",
+    "NK-09 repeated subscriptions and calls stay healthy",
+    "NK-10 worker thread loads host addon"
+  ],
+  "coldStarts": {
+    "baseline": 8,
+    "candidate": 8
+  },
+  "keyFindings": [
+    "双 ABI 装载：独立 Node 从包内 build/Release/keymapping.node（device-node ABI，sha256 281e038c…）加载；Electron-OH 34/37/40 主线程与 Worker 线程从 HAP 原生库目录 /data/storage/el1/bundle/libs/arm64/keymapping.node（Electron-ABI，sha256 501beff8…）加载，与冻结包内 electron-oh/keymapping.node 及签名 HAP 入口同哈希。",
+    "未打补丁的基线在四个目标均为 3/10：原包为源码分发 N-API 插件，设备上无 X11/xkbfile 与 node-gyp 工具链，index.js 吞掉加载错误后返回 JS 回退值（getKeyMap -> []、isISOKeyboard -> false 且每次 console.error）；NK-01/05/08 与回退值重合而通过。",
+    "Electron-OH 40 自报 process.platform=\"ohos\"（34/37 与独立 Node 为 \"openharmony\"）；ohpt-agent 1.0.0-beta.37 的 node-demo-results 只接受 \"openharmony\"，故 e40 的 results.json 记 completed=false / host_platform_mismatch，逐项结果与 run/build/HAP/PID 绑定完整，报告 runs[].toolNotes 如实保留。",
+    "重复订阅：keyboard_ohos 后端不创建线程安全函数/cleanup hook；OHOS 守卫使 NK-06/NK-09 的 20 次订阅在 Node 24.13.0 与 Electron-OH 34/37/40 上均无 CleanupQueue 断言崩溃。"
+  ],
+  "evidenceArchive": {
+    "note": "完整设备证据（16 次冷启动原始 hilog、run/build/HAP/PID 回执、逐项报告、签名 HAP 与完整工程）位于单库工程 E:\\jsAdaptPublish\\native-keymap-3.4.0（handoff.json，release=ready）；本文件为设备证据摘要。",
+    "handoff": "handoff.json（verify_handoff.py --strict-delivery --require-passed 通过：schema、integrity、functionStatus、四目标 device）"
+  }
+}
