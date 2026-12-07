@@ -1,0 +1,38 @@
+docs/process-compatibility.json
+  s_d58f7844655037::t_8f2e09ce8cad88 714-732
+docs/COMPATIBILITY.md
+  s_d58f7844655037::t_8f2e09ce8cad88 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "c66c23938b4657d047a9d92a5175d4f095864a99",
+  "prompts": {},
+  "humans": {
+    "h_3643ac0a69b953": {
+      "author": "mzsylr <mazheng20@huawei.com>"
+    }
+  },
+  "sessions": {
+    "s_d58f7844655037": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24dfb-04a1-7363-a78c-5cb508ad4ec1",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 20,
+      "total_deletions": 0,
+      "overridden_lines": 0,
+      "turn_models": {
+        "t_8f2e09ce8cad88": "gpt-6-astra"
+      },
+      "model_totals": {
+        "gpt-6-astra": {
+          "additions": 20,
+          "deletions": 0
+        }
+      }
+    }
+  }
+}
