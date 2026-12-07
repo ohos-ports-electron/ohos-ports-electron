@@ -225,7 +225,7 @@ class PublicationContract(unittest.TestCase):
             member = 'reports/candidate/%s/report.json' % role
             reports[member] = json.dumps({'status': report_status if role == 'node' else 'passed', 'execution': 'device',
                                           'packageSha256': sha, 'runs': runs}).encode()
-            targets[role] = {'reportSha256': hashlib.sha256(reports[member]).hexdigest()}
+            targets[role] = {'candidate': {'reportSha256': hashlib.sha256(reports[member]).hexdigest()}}
         archive = tar_gz(reports)
         (port / 'electron-oh/release-evidence.json').write_text(json.dumps({
             'status': status, 'candidateSha256': sha, 'archive': {'url': 'https://example.test/evidence.tar.gz', 'sha256': hashlib.sha256(archive).hexdigest()}, 'targets': targets}))
