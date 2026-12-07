@@ -1,0 +1,1390 @@
+{
+  "status": "ready",
+  "candidateSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+  "targets": {
+    "node": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "target": "node",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "071f6a6c-74fa-4c14-b83b-890cfc80fd97",
+          "pid": 25000,
+          "startedAt": "2026-12-07T01:05:06.877Z",
+          "versions": {
+            "node": "24.13.0",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.5",
+            "ares": "1.34.6",
+            "brotli": "1.1.0",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "137",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.67.1",
+            "openssl": "3.5.4",
+            "simdjson": "4.1.0",
+            "simdutf": "6.4.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.18.2",
+            "unicode": "16.0",
+            "uv": "1.51.0",
+            "uvwasi": "0.0.23",
+            "v8": "13.6.233.17-node.37",
+            "zlib": "1.3.1-470d3a2",
+            "zstd": "1.5.7"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 107
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 351
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        },
+        {
+          "phase": "candidate",
+          "target": "node",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "4103dddd-dfbe-4621-abe9-d19be02333d7",
+          "pid": 25066,
+          "startedAt": "2026-12-07T01:05:10.301Z",
+          "versions": {
+            "node": "24.13.0",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.5",
+            "ares": "1.34.6",
+            "brotli": "1.1.0",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "137",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.67.1",
+            "openssl": "3.5.4",
+            "simdjson": "4.1.0",
+            "simdutf": "6.4.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.18.2",
+            "unicode": "16.0",
+            "uv": "1.51.0",
+            "uvwasi": "0.0.23",
+            "v8": "13.6.233.17-node.37",
+            "zlib": "1.3.1-470d3a2",
+            "zstd": "1.5.7"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 73
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 346
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        }
+      ],
+      "engineSha256": "f91f1fa076d3061db8799f70a50f85e71191764c6a4b2df6fb4936b02885898c",
+      "hapSha256": "bda2d73108780d91528b0420341b1d943da2c8b9b14e6cc0d73413eb13d7e451"
+    },
+    "electron34": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "target": "electron34",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "ca0d2feb-6959-4c7e-9f51-82995af7248d",
+          "pid": 26228,
+          "startedAt": "2026-12-07T01:08:27.929Z",
+          "versions": {
+            "node": "20.18.1",
+            "acorn": "8.12.1",
+            "ada": "2.9.0",
+            "ares": "1.33.1",
+            "base64": "0.5.2",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "1.4.1",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "8.1.2",
+            "modules": "132",
+            "napi": "9",
+            "nghttp2": "1.61.0",
+            "openssl": "0.0.0",
+            "simdutf": "5.5.0",
+            "tz": "2024b",
+            "undici": "6.20.0",
+            "unicode": "15.1",
+            "uv": "1.46.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.2.152.36-electron.0",
+            "zlib": "1.3.0.1-motley",
+            "electron": "v34.8.6-release",
+            "chrome": "132.0.6834.161"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 67
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 22
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        },
+        {
+          "phase": "candidate",
+          "target": "electron34",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "56091e25-1f44-4edf-aed9-cc060ddeec0b",
+          "pid": 26450,
+          "startedAt": "2026-12-07T01:08:31.911Z",
+          "versions": {
+            "node": "20.18.1",
+            "acorn": "8.12.1",
+            "ada": "2.9.0",
+            "ares": "1.33.1",
+            "base64": "0.5.2",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "1.4.1",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "8.1.2",
+            "modules": "132",
+            "napi": "9",
+            "nghttp2": "1.61.0",
+            "openssl": "0.0.0",
+            "simdutf": "5.5.0",
+            "tz": "2024b",
+            "undici": "6.20.0",
+            "unicode": "15.1",
+            "uv": "1.46.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.2.152.36-electron.0",
+            "zlib": "1.3.0.1-motley",
+            "electron": "v34.8.6-release",
+            "chrome": "132.0.6834.161"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 66
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 21
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        }
+      ],
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+      "hapSha256": "dfa0b5d79651ff30e6973dc3bb92ac63709c411d7a73c55397776f950390e2ed"
+    },
+    "electron37": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "target": "electron37",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "0a1fea46-cc8e-4348-8e8f-092baeb80e69",
+          "pid": 23632,
+          "startedAt": "2026-12-07T01:04:17.933Z",
+          "versions": {
+            "node": "22.17.0",
+            "acorn": "8.14.1",
+            "ada": "2.9.2",
+            "amaro": "0.4.1",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "9.3.0",
+            "modules": "136",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.64.0",
+            "openssl": "0.0.0",
+            "simdjson": "3.12.3",
+            "simdutf": "7.0.0",
+            "tz": "2025b",
+            "undici": "6.21.2",
+            "unicode": "15.1",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.8.258.19-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "37.2.0",
+            "chrome": "138.0.7204.45"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 42
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 17
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        },
+        {
+          "phase": "candidate",
+          "target": "electron37",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "8ed4af95-d43d-48e6-b40c-8b6ee8e8f3b6",
+          "pid": 23944,
+          "startedAt": "2026-12-07T01:04:21.532Z",
+          "versions": {
+            "node": "22.17.0",
+            "acorn": "8.14.1",
+            "ada": "2.9.2",
+            "amaro": "0.4.1",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "44.1",
+            "icu": "74.2",
+            "llhttp": "9.3.0",
+            "modules": "136",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.64.0",
+            "openssl": "0.0.0",
+            "simdjson": "3.12.3",
+            "simdutf": "7.0.0",
+            "tz": "2025b",
+            "undici": "6.21.2",
+            "unicode": "15.1",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.21",
+            "v8": "13.8.258.19-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "37.2.0",
+            "chrome": "138.0.7204.45"
+          },
+          "platform": "openharmony",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 42
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 15
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        }
+      ],
+      "engineSha256": "ac04981e723cc8e5ad9d0821948be22e689e3f3be87879c7002e58f4f71aa350",
+      "hapSha256": "db22bfcb5757ce1774ab50cdf22fe07834c5e260b3a8d6193ba8b46220f3a1be"
+    },
+    "electron40": {
+      "runs": [
+        {
+          "phase": "candidate",
+          "target": "electron40",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "20ea8d56-f491-46cd-8def-befa7f06b41a",
+          "pid": 27549,
+          "startedAt": "2026-12-07T01:09:36.395Z",
+          "versions": {
+            "node": "24.11.1",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.4",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "143",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.66.0",
+            "openssl": "0.0.0",
+            "simdjson": "4.0.7",
+            "simdutf": "7.7.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.16.0",
+            "unicode": "16.0",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.23",
+            "v8": "14.4.258.16-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "v40.0.1-release",
+            "chrome": "144.0.7559.76"
+          },
+          "platform": "ohos",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 63
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 20
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        },
+        {
+          "phase": "candidate",
+          "target": "electron40",
+          "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+          "packageVersion": "2.1.1-electron-oh.0",
+          "packageSha256": "dc9e4f02c1fc2d779048b2c6fadd8864af93dceafc5b30e36f6633c5ca8b32eb",
+          "runId": "86037f40-b834-4e8b-ad97-69bae7202df8",
+          "pid": 28102,
+          "startedAt": "2026-12-07T01:09:40.044Z",
+          "versions": {
+            "node": "24.11.1",
+            "acorn": "8.15.0",
+            "ada": "3.3.0",
+            "amaro": "1.1.4",
+            "ares": "1.34.5",
+            "brotli": "1.0.9",
+            "cjs_module_lexer": "2.1.0",
+            "cldr": "47.0",
+            "icu": "77.1",
+            "llhttp": "9.3.0",
+            "modules": "143",
+            "napi": "10",
+            "nbytes": "0.1.1",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.66.0",
+            "openssl": "0.0.0",
+            "simdjson": "4.0.7",
+            "simdutf": "7.7.0",
+            "sqlite": "3.50.4",
+            "tz": "2025b",
+            "undici": "7.16.0",
+            "unicode": "16.0",
+            "uv": "1.52.0",
+            "uvwasi": "0.0.23",
+            "v8": "14.4.258.16-electron.0",
+            "zlib": "1.3.1",
+            "zstd": "1.5.8",
+            "electron": "v40.0.1-release",
+            "chrome": "144.0.7559.76"
+          },
+          "platform": "ohos",
+          "arch": "arm64",
+          "expectedTotal": 16,
+          "total": 16,
+          "pass": 16,
+          "fail": 0,
+          "notRun": 0,
+          "status": "passed",
+          "results": [
+            {
+              "name": "desktop generator preserves lifecycle scripts",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "builderOptions OHOS generator omits native rebuild hooks",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "generator preserves existing background file",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "generator updates gitignore idempotently",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "TypeScript generator rewrites background entry",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "plugin registers commands and default modes",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 63
+            },
+            {
+              "name": "real webpack externals selects native dependency",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "real webpack externals preserves explicit subpath",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "real webpack chain applies renderer options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 1
+            },
+            {
+              "name": "build skip path loads real builder and preserves files",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 19
+            },
+            {
+              "name": "launch supports openharmony and ohos",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "launch rejects other platforms",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "aa uses typed parameters and lossless argv",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 2
+            },
+            {
+              "name": "nested launch config resolves bundle and ability",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            },
+            {
+              "name": "package types expose OHOS options",
+              "status": "passed",
+              "expected": true,
+              "actual": true,
+              "durationMs": 0
+            }
+          ],
+          "scope": "Real package, generator filesystem operations, webpack config, real builder skip path; platform selection helpers take explicit test inputs. No full HAP packaging or Spectron UI claim."
+        }
+      ],
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+      "hapSha256": "f05f454a45c1be0eb6e170fa403f53d5ed71f291193b9d38a0ddddea27fae982"
+    }
+  },
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/vue-cli-plugin-electron-builder-2.1.1-electron-oh.0-evidence/device-evidence.tar.gz",
+    "sha256": "64bfbaebb81767d73114a572ff3fdb4824e0c4a4e11c309e9824c6716ad65669",
+    "files": {
+      "PROVENANCE.md": "71d661efd3ec6fe9cd8795ec723c70f143e4bc74c329bb42371375a1c82f1b7d",
+      "demos/electron34/attempts/final1/build.log": "c457a688d4fa04badd947ca9d0f1e5fcc0ed0720cd9c007bb963253254267201",
+      "demos/electron34/attempts/final1/dependencies.log": "3ed35041b45b91bfffebd3977319cd8072658d1cfd1ed03d6040f5cdbd8d01bd",
+      "demos/electron34/attempts/final1/install.log": "70aca48083f74f2d4ffebf82a1ed3600f6b4825b82ab7edf6af32f891f81e2f1",
+      "demos/electron34/attempts/final1/sign.log": "0d21ebd67673806af9df0a0b3851f83649b830d3f2849d8f76d65309fa999e83",
+      "demos/electron34/attempts/final1/start1.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/electron34/attempts/final1/start2.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/electron34/attempts/final1/stop1.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/electron34/attempts/final1/stop2.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/electron34/attempts/final1/verify.log": "8c5a1d3a0d9462f644dc3b14be23b6c83ce9dccb17b7feb257a60bb9b3d04b76",
+      "demos/electron37/attempts/final1/build.log": "4f6115154c3a59ac84a4f4c2e9fb78310801a1d3672322afe88900bef296fc3f",
+      "demos/electron37/attempts/final1/dependencies.log": "260295e40343d3fdccc38ece4968bdf3a1f49e1424371c542457507b2fb50cc4",
+      "demos/electron37/attempts/final1/install.log": "d73206011f2d02b52ebcdbd0266e749b7ffa8d60fa525e739aff14e3235b62bf",
+      "demos/electron37/attempts/final1/sign.log": "5b6d920edb61d28b0f1d9adb0de93acc514974a2f2af54738fffe7fa5c11a84c",
+      "demos/electron37/attempts/final1/start1.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/electron37/attempts/final1/start2.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/electron37/attempts/final1/stop1.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/electron37/attempts/final1/stop2.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/electron37/attempts/final1/verify.log": "2d800cf623f3ffc034137b9e0fa5e0602e4e16a82e06d0344e37130cd543b9a7",
+      "demos/electron40/attempts/final1/build.log": "18c8c56342404efd1b89a244b12d4950771a6733cdc0904b62e3f10a5db5df41",
+      "demos/electron40/attempts/final1/dependencies.log": "77718bb01bbd5c42322d2a269e38a2a77ef5b060a55a9595a3e535442d4488d2",
+      "demos/electron40/attempts/final1/install.log": "34a07be7f1a8fde6ea3a85d00edb3822339e0e749c2c007a74c0c241d9721340",
+      "demos/electron40/attempts/final1/sign.log": "4230c279a96ef3e1f8522dd35ff2a376d6fa1d0ee3fc786d765506a5c4b1acac",
+      "demos/electron40/attempts/final1/start1.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/electron40/attempts/final1/start2.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/electron40/attempts/final1/stop1.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/electron40/attempts/final1/stop2.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/electron40/attempts/final1/verify.log": "e3b40390c9aa8f35c90f11e8dd3c400b49b31754f93248b68691e456c022530b",
+      "demos/node/attempts/final1/build.log": "22fe670492b15c81daae0f71422e40121ce38c5d531f68869fea39ae046d741b",
+      "demos/node/attempts/final1/dependencies.log": "4f88eac56f468b2272d9042f9f4f601340cbf5b5005e8a208e8a0e9fe55a1dd6",
+      "demos/node/attempts/final1/install.log": "1299cb73de2fc3c882b32f4f1dfe8b34635a59a27b70124e1545bee9af05c80e",
+      "demos/node/attempts/final1/sign.log": "7f5a1321e940a58ed76346dd1f783a929a9c668711edd09005ccb3710c18525e",
+      "demos/node/attempts/final1/start1.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/node/attempts/final1/start2.log": "4765cf6e38f61be3ce9fa13fdcf53077b79f3da39c947a2123d1facd6c0e3962",
+      "demos/node/attempts/final1/stop1.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/node/attempts/final1/stop2.log": "53bda99775900a8eb24b7e4c17a3b142e6b674bf68d7e742d00ca899428f90ba",
+      "demos/node/attempts/final1/verify.log": "a169ebfe44866f69673688a18bd07ac51f5d06bc43b3b5b9e914bdc2f630bbda",
+      "demos/shared/suite.cjs": "a997980af8bfc791e3cbd20283be129deaa8997170e7c824ee9f47f97855c659",
+      "demos/test-plan.json": "1db3f96563b259263af73ecb3bbf5069a894e7e5c46d148b75029843a5953d06",
+      "reports/baseline/electron34.json": "f83eb1f0c7a2d128a8d8a6163f1941acb2219ffaa21428f34b1054b7bbf1ceef",
+      "reports/baseline/electron37.json": "2a05b775bd0fb197f84d5e3a90a65a236a010f3eb86faa0b10cebc12597582ad",
+      "reports/baseline/electron40.json": "d712709c5534038a7b5e317fed4072d13299232952ae56ab876abfa2ea1d2235",
+      "reports/baseline/node.json": "73a73a4665ed2a77804924f576c39a231eab4865a8135e9938e3da74431f6e00",
+      "reports/candidate/electron34.json": "1253f8b964aa27a09a460faeaac7a1de748dba27fab039a0152f18a6ded1a0b5",
+      "reports/candidate/electron37.json": "30d70fbbfaf47cff157865cdb7ae87ddb3e01937cd88037849b1d2841f796849",
+      "reports/candidate/electron40.json": "08bbc7eba2fd85d6c16e2f37b0e505f96dcea675e6b8a674a33b140b3f7fb983",
+      "reports/candidate/node.json": "9f43fb2b69f1e26161d02938385b00e560951d5d8f53040bd44aa0d843fd72e3",
+      "reports/candidate-host-final.json": "af8cdb3630d261b7a0a1300e250cde6cedbea9c09f700bdbb74aa0ffd23c75b4",
+      "reports/device/electron34/run1.json": "d4f3d9ca44a17fe8042a33324246f110538c650f07bea3a612e753e8a9e5ae77",
+      "reports/device/electron34/run2.json": "c09e72a619110faf87d0bedd515d05a31c32963a6a5bccd0f0365e5f0375d510",
+      "reports/device/electron37/run1.json": "e0bd028354a5176bf2f79f5aa1686ab14c1d6c426020bb18c988bfd8530b5889",
+      "reports/device/electron37/run2.json": "05d9df03c75f737ba2adaa7db4af0c74e9a3f9b822bda4afc36732b080b91c04",
+      "reports/device/electron40/run1.json": "83f210bb175156aa8aeb6153f8f5773405b33fe4942fcc98ff0809cef62496ad",
+      "reports/device/electron40/run2.json": "eb0d14add5254c337008fd275f63efb605e745b7238654e63169036993a05967",
+      "reports/device/node/run1.json": "9c7053512f11dee5840637457e920d33fc17d8d06cdcb937510ec5054faf7c52",
+      "reports/device/node/run2.json": "b6a0607e4ce0870133a7a756cf1afe78def4590bc73cc0ded0cc216730792662",
+      "reports/launcher-device.json": "d71388d3f9187dc88017a0e2362bcc0778445faab35b444c7b293cc8d59fa976",
+      "reports/launcher-host.tap": "9e6471c9995022466dc493329cee6880d6ffdc3137ccd9cd9faf06b99c0b3b14"
+    }
+  }
+}

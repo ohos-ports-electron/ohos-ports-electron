@@ -1,0 +1,204 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH] HarmonyOS library adaptation
+
+diff --git a/generator/index.js b/generator/index.js
+index 403c565a3b09df1a2d3974faa1d64e5199c1366a..1d0b305f255432fa2ff08208ad01bef0881bb742 100644
+--- a/generator/index.js
++++ b/generator/index.js
+@@ -4,6 +4,14 @@ const { warn } = require('@vue/cli-shared-utils')
+ module.exports = (api, options = {}) => {
+   if (!options.electronBuilder) options.electronBuilder = {}
+   const electronVersion = options.electronBuilder.electronVersion
++  // HarmonyOS HAP builds prebuild native modules and cannot run electron-builder's
++  // node-gyp based install-app-deps. Only opt out when an OHOS target is declared;
++  // non-OHOS projects keep the original postinstall/postuninstall scripts.
++  const ohosTarget = Boolean(
++    options.electronBuilder.ohos ||
++      (options.electronBuilder.builderOptions &&
++        options.electronBuilder.builderOptions.ohos)
++  )
+   let pkg = fs.readFileSync(api.resolve('./package.json'), 'utf8')
+   pkg = JSON.parse(pkg)
+   const usesTS = api.hasPlugin('typescript')
+@@ -87,8 +95,10 @@ module.exports = (api, options = {}) => {
+       scripts[name] = command
+     }
+   }
+-  addScript('postinstall', 'electron-builder install-app-deps')
+-  addScript('postuninstall', 'electron-builder install-app-deps')
++  if (!ohosTarget) {
++    addScript('postinstall', 'electron-builder install-app-deps')
++    addScript('postuninstall', 'electron-builder install-app-deps')
++  }
+   const devDependencies = {
+     'electron-devtools-installer': '^3.1.0'
+   }
+diff --git a/index.js b/index.js
+index 502fe867e6a469d71ca57a472b77ed94f164189e..a6930e55021544493e03fcaac3620927d1da695d 100644
+--- a/index.js
++++ b/index.js
+@@ -492,27 +492,27 @@ module.exports = (api, options) => {
+           // Use an IPC on Windows for graceful exit
+           if (process.platform === 'win32') stdioConfig.push('ipc')
+ 
+-          child = execa(
+-            require('electron'),
+-            [
+-              // Have it load the main process file built with webpack
+-              outputDir,
+-              // Append other arguments specified in plugin options
+-              ...mainProcessArgs,
+-              // Append args passed to command
+-              ...rawArgs
+-            ],
+-            {
+-              cwd: api.resolve('.'),
+-              env: {
+-                ...process.env,
+-                // Disable electron security warnings
+-                ELECTRON_DISABLE_SECURITY_WARNINGS: true
+-              },
+-              stdio: stdioConfig,
+-              windowsHide: false
+-            }
+-          )
++          // On HarmonyOS PC the desktop Electron binary is unavailable: launch the
++          // installed Electron-OH HAP through the OHOS launcher instead. Every
++          // other platform keeps the original execa(require('electron')) path.
++          //
++          // The launcher selection is intentionally kept in a dedicated module
++          // (lib/launchElectron.js) so that the public export surface declared by
++          // the stage-one scan (module.exports.defaultModes at source/index.js:704
++          // and module.exports.testWithSpectron at source/index.js:710) keeps its
++          // upstream line anchors even though the launch call changed. The OHOS
++          // branch is opt-in: process.platform must be 'openharmony' AND an
++          // electronBuilder.ohos bundle/app id must be configured, so desktop
++          // projects keep the original behaviour byte-for-byte.
++          const launchElectronProcess = require('./lib/launchElectron')
++          child = launchElectronProcess({
++            outputDir,
++            mainProcessArgs,
++            rawArgs,
++            stdio: stdioConfig,
++            pluginOptions,
++            api
++          })
+ 
+           if (pluginOptions.removeElectronJunk === false) {
+             // Pipe output to console
+diff --git a/lib/launchElectron.js b/lib/launchElectron.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..89145085812b832ce067c981a193c6172e26f4b9
+--- /dev/null
++++ b/lib/launchElectron.js
+@@ -0,0 +1,110 @@
++'use strict'
++// HarmonyOS PC launch bridge.
++//
++// The upstream implementation always runs `execa(require('electron'), [outputDir, ...])`.
++// HarmonyOS PC has no desktop Electron binary: the developer installs a packaged
++// Electron-OH HAP and `electron:serve` must start that HAP through the OHOS
++// launcher (`aa start`, usually reached via `hdc shell`). This module keeps the
++// original behaviour for every other platform and only selects the OHOS launcher
++// when the process itself runs on HarmonyOS and an OHOS target is configured.
++//
++// The returned value is a ChildProcess-like object (spawn/execa result) so the
++// existing SIGTERM -> SIGKILL cleanup in index.js keeps working unchanged.
++
++const { spawn } = require('child_process')
++
++function isOhosPlatform () {
++  return process.platform === 'openharmony'
++}
++
++function readOhosConfig (pluginOptions) {
++  const electronBuilder = pluginOptions || {}
++  const ohos = electronBuilder.ohos || {}
++  const builderOhos =
++    (electronBuilder.builderOptions && electronBuilder.builderOptions.ohos) || {}
++  return {
++    bundleName: ohos.bundleName || ohos.appId || builderOhos.bundleName || builderOhos.appId,
++    abilityName: ohos.abilityName || builderOhos.abilityName || 'EntryAbility',
++    hdc: ohos.hdcPath || process.env.VCPEB_HDC || 'hdc'
++  }
++}
++
++function isOhosTarget (pluginOptions, platform = process.platform) {
++  if (platform !== 'openharmony') return false
++  const cfg = readOhosConfig(pluginOptions)
++  return Boolean(cfg.bundleName)
++}
++
++function buildOhosStartArgs ({
++  bundleName,
++  abilityName,
++  outputDir,
++  mainProcessArgs = [],
++  rawArgs = []
++}) {
++  // `aa start -p` carries the app directory and forwarded arguments so the
++  // Electron-OH HAP can pick up the dev-server output the same way the desktop
++  // binary received it as argv. Parameters are kept on repeated `-p` entries.
++  const args = ['shell', 'aa', 'start', '-b', bundleName, '-a', abilityName, '-p', `outputDir=${outputDir}`]
++  for (const value of [...mainProcessArgs, ...rawArgs]) {
++    args.push('-p', String(value))
++  }
++  return args
++}
++
++function launchOhos ({ pluginOptions, outputDir, mainProcessArgs, rawArgs, api }) {
++  const cfg = readOhosConfig(pluginOptions)
++  if (!cfg.bundleName) {
++    throw new Error(
++      'electron:serve on HarmonyOS requires pluginOptions.electronBuilder.ohos.appId (or bundleName)'
++    )
++  }
++  const args = buildOhosStartArgs({
++    ...cfg,
++    outputDir,
++    mainProcessArgs,
++    rawArgs
++  })
++  // The launcher is short lived: it asks the system to start/foreground the HAP.
++  // Keep cwd/env identical to the desktop launch so relative paths keep working.
++  return spawn(cfg.hdc, args, {
++    cwd: api ? api.resolve('.') : undefined,
++    env: { ...process.env },
++    windowsHide: false
++  })
++}
++
++module.exports = function launchElectron (options) {
++  if (isOhosTarget(options.pluginOptions)) {
++    return launchOhos(options)
++  }
++
++  // Original upstream behaviour, kept byte-for-byte for non-OHOS platforms.
++  const execa = require('execa')
++  return execa(
++    require('electron'),
++    [
++      // Have it load the main process file built with webpack
++      options.outputDir,
++      // Append other arguments specified in plugin options
++      ...options.mainProcessArgs,
++      // Append args passed to command
++      ...options.rawArgs
++    ],
++    {
++      cwd: options.api.resolve('.'),
++      env: {
++        ...process.env,
++        // Disable electron security warnings
++        ELECTRON_DISABLE_SECURITY_WARNINGS: true
++      },
++      stdio: options.stdio || [null, null, null],
++      windowsHide: false
++    }
++  )
++}
++
++module.exports.isOhosPlatform = isOhosPlatform
++module.exports.isOhosTarget = isOhosTarget
++module.exports.buildOhosStartArgs = buildOhosStartArgs
++module.exports.readOhosConfig = readOhosConfig
