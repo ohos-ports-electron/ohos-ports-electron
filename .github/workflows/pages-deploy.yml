@@ -9,6 +9,7 @@ on:
   workflow_run:
     # 鍙戝竷绫?workflow 鍦?main 涓婃垚鍔熷畬鎴愬悗绔嬪嵆鍒锋柊绔欑偣鏁版嵁锛屾柊鍖呮棤闇€绛夊緟姣忔棩瀹氭椂鍚屾
     workflows:
+      - 'vue-cli-plugin-electron-builder build and npm publish'
       - 'console build and npm publish'
       - 'electron-screenshots build and npm publish'
       - 'vscode-deviceid build and npm publish'

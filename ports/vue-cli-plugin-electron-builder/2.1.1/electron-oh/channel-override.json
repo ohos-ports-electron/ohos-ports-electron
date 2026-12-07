@@ -1,0 +1,12 @@
+{
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "packageName": "@ohos-ports-electron/vue-cli-plugin-electron-builder",
+  "version": "2.1.1-electron-oh.0",
+  "userInstruction": "完成适配、Electron-OH 34/37/40 和独立鸿蒙 Node 真机验证，再完成贡献合入、npm 发布、latest 和 electron-oh 标签及网站展示核验。",
+  "userInstructionSource": "2026-12-07 本次用户请求，指定 vue-cli-plugin-electron-builder npm URL 及本地适配目录"
+}
