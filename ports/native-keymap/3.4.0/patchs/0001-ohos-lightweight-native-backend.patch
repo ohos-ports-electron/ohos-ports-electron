@@ -1,0 +1,120 @@
+diff --git a/binding.gyp b/binding.gyp
+index 5e144ea..e0ff720 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -83,6 +83,14 @@
+             "src/keyboard_win.cc"
+           ]
+         }],
++        ['OS=="ohos"', {
++          "sources": [
++            "src/keyboard_ohos.cc"
++          ],
++          "defines": [
++            "NODE_GYP_MODULE_NAME=keymapping"
++          ]
++        }],
+         ['OS=="mac"', {
+           "sources": [
+             "src/keyboard_mac.mm"
+diff --git a/src/keyboard_ohos.cc b/src/keyboard_ohos.cc
+new file mode 100644
+index 0000000..319dacc
+--- /dev/null
++++ b/src/keyboard_ohos.cc
+@@ -0,0 +1,60 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++#include "keymapping.h"
++#include "common.h"
++
++namespace vscode_keyboard {
++
++// OHOS lightweight backend
++// HarmonyOS PC exposes no public API for static keyboard-layout / key mapping queries
++// (Input Kit only offers event-level KeyEvent.unicodeChar and key states: no layout
++// identifier, no full static mapping) and the device has neither an X11/Wayland display
++// service nor their runtime libraries. Following the documented "backend not readable"
++// semantics of the upstream library the backend returns the empty results:
++//   getKeyMap -> {}, getCurrentKeyboardLayout -> null, getKeyboardBackends -> undefined,
++//   isISOKeyboard -> undefined (same as the Windows and Linux implementations),
++//   onDidChangeKeyboardLayout -> subscribes without error but never fires
++// (README.md "getKeyMap() returns an empty object if the keyboard layout could not be read";
++//  index.d.ts: getKeyMap(): IKeyboardMapping, getCurrentKeyboardLayout(): IKeyboardLayoutInfo).
++
++napi_value GetKeyMapImpl(napi_env env, napi_callback_info info) {
++  napi_value result;
++  NAPI_CALL(env, napi_create_object(env, &result));
++  return result;
++}
++
++napi_value GetCurrentKeyboardLayoutImpl(napi_env env, napi_callback_info info) {
++  return napi_fetch_null(env);
++}
++
++void RegisterKeyboardLayoutChangeListenerImpl(NotificationCallbackData *data) {
++  // OHOS has no keyboard layout change event source; the subscription stays silent
++  // (upstream: the listener follows the default backend and a backend that cannot be
++  // read has no event to report).
++}
++
++void DisposeKeyboardLayoutChangeListenerImpl(NotificationCallbackData *data) {
++  // No listener thread was created, nothing to dispose.
++}
++
++napi_value IsISOKeyboardImpl(napi_env env, napi_callback_info info) {
++  return napi_fetch_undefined(env);
++}
++
++napi_value GetKeyboardBackendsImpl(napi_env env, napi_callback_info info) {
++  return napi_fetch_undefined(env);
++}
++
++// Node 22+ and Electron-OH locate the module entry of a .node addon with
++// dlsym("napi_register_module_v1"). The NAPI_MODULE macro in keymapping.cc registers the
++// same Init through its constructor; this explicit C export is the second route to it.
++napi_value Init(napi_env env, napi_value exports);  // defined in keymapping.cc
++
++extern "C" NAPI_MODULE_EXPORT napi_value napi_register_module_v1(napi_env env, napi_value exports) {
++  return vscode_keyboard::Init(env, exports);
++}
++
++}  // namespace vscode_keyboard
+diff --git a/src/keymapping.cc b/src/keymapping.cc
+index 15d0e4e..8371b0b 100644
+--- a/src/keymapping.cc
++++ b/src/keymapping.cc
+@@ -4,7 +4,7 @@
+  *--------------------------------------------------------------------------------------------*/
+ 
+ #define NODE_API_EXPERIMENTAL_NOGC_ENV_OPT_OUT
+-#include <node.h>
++#include <node_api.h>
+ #include <map>
+ 
+ #include "keymapping.h"
+@@ -90,6 +90,13 @@ napi_value OnDidChangeKeyboardLayoutImpl(napi_env env, napi_callback_info info)
+   NAPI_CALL(env, napi_typeof(env, args[0], &valuetype0));
+   NAPI_ASSERT(env, valuetype0 == napi_function, "Wrong type of arguments. Expects a function as first argument.");
+ 
++#if defined(__OHOS__)
++  // OHOS lightweight backend: there is no keyboard layout change event source, so the
++  // subscription succeeds and stays silent. No thread-safe function and no cleanup hook
++  // are created: registering the same cleanup hook again on a repeated subscription
++  // trips the Node CleanupQueue::Add assertion (observed on device with Node 24.13.0).
++  return napi_fetch_undefined(env);
++#else
+   napi_value func = args[0];
+ 
+   napi_value resource_name;
+@@ -107,6 +114,7 @@ napi_value OnDidChangeKeyboardLayoutImpl(napi_env env, napi_callback_info info)
+   napi_add_env_cleanup_hook(env, EnvCleanupHook, data);
+ 
+   return napi_fetch_undefined(env);
++#endif
+ }
+ 
+ void DeleteInstanceData(napi_env env, void *raw_data, void *hint) {

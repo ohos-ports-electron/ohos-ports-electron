@@ -1,0 +1,123 @@
+name: native-keymap build and npm publish
+
+on:
+  pull_request:
+    paths:
+      - 'ports/native-keymap/**'
+      - '.github/workflows/native-keymap-electron-oh.yml'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/pages-deploy.yml'
+      - 'docs/RELEASING.md'
+  push:
+    branches: [main]
+    paths:
+      - 'ports/native-keymap/**'
+      - '.github/workflows/native-keymap-electron-oh.yml'
+      - '.github/workflows/ci.yml'
+      - '.github/workflows/pages-deploy.yml'
+      - 'docs/RELEASING.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-keymap-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PORT: ports/native-keymap/3.4.0
+  PYTHONDONTWRITEBYTECODE: '1'
+  BASELINE_URL: https://registry.npmjs.org/native-keymap/-/native-keymap-3.4.0.tgz
+  BASELINE_SHA: 324910987b892ffe91e91191afd52ff948d5791e7e89af242ac57b0a2331436d
+  NATIVE_URL: https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/native-keymap-native-3.4.0-electron-oh.0/native-keymap-native-3.4.0-electron-oh.0.tar.gz
+  NATIVE_SHA: a73f8619c0fe19bc1f2b7d89b37e781a8d17f8e4dd551ed8b1156b0b143aa885
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download locked baseline npm tarball
+        run: |
+          curl -fsSL "$BASELINE_URL" -o "$RUNNER_TEMP/baseline.tgz"
+          echo "$BASELINE_SHA  $RUNNER_TEMP/baseline.tgz" | sha256sum -c -
+      - name: Download locked native archive (device-verified prebuilt addons)
+        run: |
+          curl -fsSL "$NATIVE_URL" -o "$RUNNER_TEMP/native.tar.gz"
+          echo "$NATIVE_SHA  $RUNNER_TEMP/native.tar.gz" | sha256sum -c -
+      - name: Build the frozen candidate once and bind the current recipe
+        run: |
+          bash "$PORT/build.sh" --output "$RUNNER_TEMP/bundle" --archive "$RUNNER_TEMP/baseline.tgz" --native "$RUNNER_TEMP/native.tar.gz"
+          python3 "$PORT/electron-oh/tests/release-contract.py" --bundle "$RUNNER_TEMP/bundle"
+          python3 "$PORT/electron-oh/tools/release.py" bind --bundle "$RUNNER_TEMP/bundle"
+          python3 "$PORT/electron-oh/tools/release.py" verify --bundle "$RUNNER_TEMP/bundle"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-keymap-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+          if-no-files-found: error
+          retention-days: 30
+
+  compatibility:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20.18.1', '22.17.0', '24.11.1', '24.13.0']
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-keymap-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+      - name: Install and run the host identity regression on the same tgz
+        run: python3 "$PORT/electron-oh/tools/release.py" host --bundle "$RUNNER_TEMP/bundle"
+
+  publish:
+    needs: [build, compatibility]
+    if: >-
+      github.repository == 'ohos-ports-electron/ohos-ports-electron' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.13.0'
+          registry-url: https://registry.npmjs.org
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --global npm@11.21.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-keymap-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+      - name: Publish frozen bytes and verify latest and beta tags
+        env:
+          ENABLE_ELECTRON_OH_PUBLISH: '1'
+          ELECTRON_OH_BUNDLE: ${{ runner.temp }}/bundle
+          GITHUB_ENVIRONMENT: npm-publish
+        run: bash "$PORT/publish.sh"

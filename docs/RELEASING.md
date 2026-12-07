@@ -261,3 +261,17 @@ dependencies cannot load on that engine family. See
 本次用户明确要求 latest 和 electron-oh，已记录在 [channel-override.json](../ports/console/0.7.2/electron-oh/channel-override.json)。该例外仅适用于 @ohos-ports-electron/console@0.7.2-electron-oh.0；所有本地/CI 上传、标签写入和验收共用 release_channel.py。独立 workflow 为 console-electron-oh.yml，environment 为 npm-publish，发布条件为主仓 main push。Trusted Publisher 需 direct publish 和独立 dist-tag 权限。
 
 该工作流构建一次，5 个准确宿主 Node 版本运行同一 tgz，核对归档的 5 目标双冷启动真机证据。未配置 fresh device runner；网站按已注册成功发布事件刷新 npm 数据，展示 latest 固定版本、4 个 Electron 主版本以及主进程标记，electron-oh 标签同时保留在公开数据中。
+
+## native-keymap 3.4.0 独立流程
+
+`native-keymap-electron-oh.yml` 构建锁定基线 `native-keymap@3.4.0` + 三份补丁 + 锁定原生归档
+（`native-keymap-native-3.4.0-electron-oh.0.tar.gz`，sha256 `a73f8619c0fe19bc1f2b7d89b37e781a8d17f8e4dd551ed8b1156b0b143aa885`），产出
+`@ohos-ports-electron/native-keymap@3.4.0-electron-oh.0`；同一冻结 tgz 在独立 Node 24.13.0 与
+Electron-OH 34.8.6 / 37.2.0 / 40.0.1 上各两次冷启动（10/10，主线程 + Worker 线程）。宿主 CI 在四个
+设备的实际 Node 版本（20.18.1 / 22.17.0 / 24.11.1 / 24.13.0）普通安装同一 tgz 并做身份回归；CI 不做
+fresh device 执行。只有可信 main push 进入 `npm-publish` environment，使用 npm OIDC 上传同一冻结
+tgz（`--tag beta`），并核验 `latest` 与 `beta`。该包需单独配置 Trusted Publisher（owner/repo
+`ohos-ports-electron/ohos-ports-electron`，workflow `native-keymap-electron-oh.yml`，environment
+`npm-publish`，direct publish + 独立 dist-tag 权限）。设备验证中未打补丁的基线为 3/10（源码分发
+N-API 插件在设备上无法 node-gyp 构建）。完整证据见 [port](../ports/native-keymap/3.4.0/README.md)
+与单库工程 `E:\jsAdaptPublish\native-keymap-3.4.0\`。
