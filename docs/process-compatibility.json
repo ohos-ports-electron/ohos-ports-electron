@@ -711,5 +711,24 @@
       "ports/electron-screenshots/0.6.2/README.md"
     ],
     "reviewed_at": "2026-12-05"
+  },
+  "@ohos-ports-electron/vue-cli-plugin-electron-builder": {
+    "version": "2.1.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "四目标真机双冷启动：Electron-OH 34.8.6、37.2.0、40.0.1 及独立 Node 24.13.0，各 16/16。完整 HAP 打包仍需鸿蒙 electron-builder 分支、SDK 和签名配置。",
+    "main": true,
+    "main_note": "主进程中验证生成器、命令注册、真实 webpack 配置及 builder 跳过路径；hdc 启停桥在开发主机另做真机验证。Vue CLI 接入须按包内说明以原包名安装 npm alias。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "开发构建插件依赖 Node 文件系统和子进程，不是普通沙箱渲染页面运行库；Spectron UI 自动化未认证。",
+    "evidence": [
+      "ports/vue-cli-plugin-electron-builder/2.1.1/electron-oh/release-evidence.json",
+      "ports/vue-cli-plugin-electron-builder/2.1.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-07"
   }
 }
