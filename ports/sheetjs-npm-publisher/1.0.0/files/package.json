@@ -1,0 +1,28 @@
+{
+  "name": "@ohos-ports-electron/sheetjs-npm-publisher",
+  "version": "1.0.0-electron-oh.0",
+  "description": "sheetjs npm publisher (Electron-OH port)",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "sheetjs-npm-publisher": "./index.js"
+  },
+  "dependencies": {
+    "semver": "^7.8.5"
+  },
+  "license": "MIT",
+  "author": "Dmitry <inbox@e965.ru> (https://e965.ru)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/sheetjs-npm-publisher/1.0.0"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "candidateSha256": "aeff0fde851d97d6673ab83f30f836348d7dbb4e7f546a6e9a142ef60cd1a2ec",
+  "candidateIntegrity": "sha512-s/OVkMHpuCDSsBcELaRwwuuypFF47/U6IdSxFCuJ58ksysO/Y22cGYK6Jo27DVshyQ/p1yaxTVH/vY1QD4bLpw==",
+  "sourceCommit": "2b9a6bb4d697ee9b8d7a99aee6d37c7c183525ad",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "serial": "3BT0124816000207",
+    "class": "HAD-W32",
+    "system": "OpenHarmony-7.0.0.109",
+    "arch": "aarch64"
+  },
+  "targets": {
+    "node-24": {
+      "candidate": { "status": "passed", "execution": "device", "passRate": "4/4 x2", "reportSha256": "c9ce272b554cd017e01dd8c7ec84895e478a880e42d71f4d2380ffc1a09816d1" },
+      "baseline": { "status": "not-run", "note": "same index.js as candidate; see the full project handoff" }
+    },
+    "electron34": {
+      "candidate": { "status": "passed", "execution": "device", "passRate": "3/3 x2", "reportSha256": "368373cce2f05e34a4412e0372376dbb4c7d84976521b2280c2f611a76e69693" },
+      "baseline": { "status": "not-run", "note": "same index.js as candidate" }
+    },
+    "electron37": {
+      "candidate": { "status": "passed", "execution": "device", "passRate": "3/3 x2", "reportSha256": "eb010559a67ccde54d8260e376b4448fed9e58ef322d22d87a2eaa463889a5e8" },
+      "baseline": { "status": "not-run", "note": "same index.js as candidate" }
+    },
+    "electron40": {
+      "candidate": { "status": "passed", "execution": "device", "passRate": "3/3 x2", "reportSha256": "cfb46499d7bf173838f3521e0c6c7d043898bca1345c1d61f6e01ec2a1cba1ca" },
+      "baseline": { "status": "not-run", "note": "same index.js as candidate; Electron 40 reports platform=ohos" }
+    }
+  },
+  "archive": null,
+  "notes": [
+    "Full evidence (signed HAPs, device logs, strict handoff audit) is in the single-library project handoff referenced by the contribution PR.",
+    "Zero functional patch: index.js is byte-identical in baseline and candidate; only npm identity metadata differs.",
+    "CASE-03 (external tar/npm subprocess) is node-only; Electron targets validate CASE-01/02/04 on the embedded Node runtime."
+  ]
+}

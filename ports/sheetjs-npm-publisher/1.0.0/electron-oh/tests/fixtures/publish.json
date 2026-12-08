@@ -1,0 +1,5 @@
+{
+  "cdnList": "1.9.0\n2.0.0\n2.0.0-rc.1\n",
+  "npmJson": { "dist-tags": { "latest": "1.9.0" } },
+  "tgzPath": "xlsx-2.0.0.tgz"
+}

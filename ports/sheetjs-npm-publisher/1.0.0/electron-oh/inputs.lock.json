@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "sheetjs-npm-publisher",
+    "version": "1.0.0",
+    "url": "https://github.com/e965/sheetjs-npm-publisher/archive/2b9a6bb4d697ee9b8d7a99aee6d37c7c183525ad.tar.gz",
+    "sha256": "470dfe49af9d9d50c2ef5e58bf4d42c808f0bb4293a85ef0749ca9218e5a70ab",
+    "integrity": "sha512-Mf9aoLhxX+yGq6fthu2w/cBL+Gi7vxO7D//PJGkbuIjDZpHrsyplBNzZ3SI+7dTXElphpPXW/CahF0t7E767kw==",
+    "note": "Source commit compiled to index.js; no functional patch. The local baseline tgz is the frozen compiled baseline."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/sheetjs-npm-publisher",
+    "version": "1.0.0-electron-oh.0",
+    "sha256": "aeff0fde851d97d6673ab83f30f836348d7dbb4e7f546a6e9a142ef60cd1a2ec",
+    "integrity": "sha512-s/OVkMHpuCDSsBcELaRwwuuypFF47/U6IdSxFCuJ58ksysO/Y22cGYK6Jo27DVshyQ/p1yaxTVH/vY1QD4bLpw==",
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/sheetjs-npm-publisher-evidence-1.0.0-electron-oh.0/sheetjs-npm-publisher-1.0.0-electron-oh.0-candidate.tgz"
+  },
+  "patches": [],
+  "readmeSha256": "ad3b55ee4fb20de9cb5e9ab1d105eec4f8f44b42a59e5e5441b67378d777b204",
+  "sourceFiles": {
+    "index.js": "d8695dbe33829d81fabf2b55fbcd46d7a3be433fc8fbc4d2a99e8de7ebcefd70",
+    "README.md": "ad3b55ee4fb20de9cb5e9ab1d105eec4f8f44b42a59e5e5441b67378d777b204",
+    "LICENSE": "1f59520df0832c54721900312a24017876b378bc0748cb86fcfcfae0608741cb"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/sheetjs-npm-publisher/1.0.0"
+  },
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

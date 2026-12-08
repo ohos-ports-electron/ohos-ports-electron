@@ -1,0 +1,5 @@
+{
+  "cdnList": "1.9.0\n",
+  "npmJson": { "dist-tags": { "latest": "1.8.0" } },
+  "httpErrors": { "xlsx.lst": 500 }
+}

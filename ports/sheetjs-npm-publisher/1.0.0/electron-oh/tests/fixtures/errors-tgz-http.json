@@ -1,0 +1,6 @@
+{
+  "cdnList": "2.0.0\n",
+  "npmJson": { "dist-tags": { "latest": "1.9.0" } },
+  "tgzPath": "xlsx-2.0.0.tgz",
+  "httpErrors": { ".tgz": 500 }
+}
