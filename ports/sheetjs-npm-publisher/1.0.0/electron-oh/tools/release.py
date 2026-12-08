@@ -11,6 +11,9 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
 
 PORT = pathlib.Path(__file__).resolve().parents[2]
 REGISTRY = 'https://registry.npmjs.org/'
@@ -109,14 +112,37 @@ def guard():
         require(os.environ.get(key) == value, 'untrusted publication context: ' + key)
 
 
+def registry_get(path):
+    request = urllib.request.Request(REGISTRY + path, headers={'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            return json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+
+
 def publish(bundle):
     guard()
     bundle = pathlib.Path(bundle)
-    verify(bundle)
-    tarball = str(bundle / 'candidate.tgz')
-    npm_run(['publish', tarball, '--tag', 'beta', '--access', 'public', '--ignore-scripts'], check=True)
+    manifest = verify(bundle)
+    lock = read(PORT / 'electron-oh' / 'inputs.lock.json')
+    existing = registry_get(urllib.parse.quote(NAME, safe='') + '/' + urllib.parse.quote(VERSION, safe=''))
+    if existing:
+        require(existing['dist']['integrity'] == lock['candidate']['integrity'] == manifest['integrity'],
+                'same version already exists with different bytes; refusing to overwrite')
+        print('Already published with the same bytes; skipping upload')
+    else:
+        npm_run(['publish', str(bundle / 'candidate.tgz'), '--tag', 'beta', '--access', 'public', '--ignore-scripts'], check=True)
+    tags = registry_get('-/package/' + urllib.parse.quote(NAME, safe='') + '/dist-tags') or {}
     for tag in ('latest', 'beta'):
-        npm_run(['dist-tag', 'add', NAME + '@' + VERSION, tag], check=True)
+        if tags.get(tag) != VERSION:
+            npm_run(['dist-tag', 'add', NAME + '@' + VERSION, tag], check=True)
+    observed = registry_get('-/package/' + urllib.parse.quote(NAME, safe='') + '/dist-tags') or {}
+    require(observed.get('latest') == VERSION and observed.get('beta') == VERSION,
+            'latest/beta tags do not point at the target version')
+    print('Verified latest and beta tags point at ' + VERSION)
 
 
 def bind(bundle):
