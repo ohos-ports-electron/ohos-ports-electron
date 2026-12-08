@@ -55,6 +55,7 @@ on:
       - 'nut-js-fork build and npm publish'
       - 'native-keymap build and npm publish'
       - 'electron-builder build and npm publish'
+      - 'sheetjs-npm-publisher build and npm publish'
     types: [completed]
   schedule:
     # 姣忓ぉ鍖椾含鏃堕棿鍑屾櫒 2:17锛圲TC 18:17锛夛紝瀹為檯杩愯鏃堕棿鐢?GitHub 璋冨害銆?

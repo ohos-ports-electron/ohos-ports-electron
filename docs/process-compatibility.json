@@ -767,5 +767,24 @@
       "ports/electron-builder/27.0.0-alpha.15/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-07"
+  },
+  "@ohos-ports-electron/sheetjs-npm-publisher": {
+    "version": "1.0.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "Confirmed by two cold starts on Electron-OH 34.8.6 / 37.2.0 / 40.0.1 (CASE-01/02/04; the external tar/npm scenario is node-only).",
+    "main": true,
+    "main_note": "The publisher CLI runs on the embedded Node runtime in the Electron main process; no renderer or native-addon use.",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "CLI uses node:child_process/fs/os and global fetch in the Node runtime; renderer usage is not a supported scenario.",
+    "evidence": [
+      "ports/sheetjs-npm-publisher/1.0.0/electron-oh/release-evidence.json",
+      "ports/sheetjs-npm-publisher/1.0.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-08"
   }
 }
