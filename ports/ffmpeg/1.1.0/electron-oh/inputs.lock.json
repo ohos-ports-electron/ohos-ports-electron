@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@ffmpeg-installer/ffmpeg",
+    "version": "1.1.0",
+    "url": "https://registry.npmjs.org/@ffmpeg-installer/ffmpeg/-/ffmpeg-1.1.0.tgz",
+    "sha256": "4b471374f50c6c53b04f8a805c2281517030e2b4a1f015db526855ce71ca75f9",
+    "integrity": "sha512-Uq4rmwkdGxIa9A6Bd/VqqYbT7zqh1GrT5/rFwCwKM70b42W5gIjWeVETq6SdcL0zXqDtY081Ws/iJWhr1+xvQg=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/ffmpeg",
+    "version": "1.1.0-electron-oh.0",
+    "sha256": "070cc0194f2e9774d372a539056a4c3dff814096db88a54428dff39a7d80798d",
+    "integrity": "sha512-glUrx2+XEV0j32ja3caOPevmfPSk87L5F9Xq9VB2MP2/v+rk0KKsETTKR6PMFNqcD4bvZ9+qJTHboM2oVJCctg=="
+  },
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "binary": {
+    "sourceUrl": "https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz",
+    "sourceSha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+    "sha256": "bf92d035615324c0bc06cd82895b2248a2d42a5aafe6f2b85827534d92e719af"
+  },
+  "packagePatches": [
+    {
+      "path": "patchs/0001-ohos-package-and-path.patch",
+      "sha256": "25766a692415e74e5271e04f06e0af31b6be86f88a22990e6e0e8f3f37d637d4"
+    }
+  ],
+  "packageFiles": {
+    "LICENSE": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+    "README.md": "38e4c8bc862fd704495c981b0ba997e8531bdb3943246a7a172d8b0eda0c730e",
+    "build-ohos-ffmpeg.sh": "4d0665096280187b84379648b6b46472f1b0d86df779cfff98af5a636affd7c9",
+    "index.js": "ac1a95a5c34b360fb2c388ea444a78a3b0ab1197c303dbebd7e1521baa974f7b",
+    "lib/ohos.js": "6d9d70e5e5963bfade12abd17d308d3d7b46469d9a9b9c9567ee139d1bdda9d2",
+    "lib/verify-file.js": "3103f0dfc18bb9e5e13a6f3809b768244fc4cb3d109548321abca17883246cac",
+    "openharmony/arm64/ffmpeg": "bf92d035615324c0bc06cd82895b2248a2d42a5aafe6f2b85827534d92e719af",
+    "package.json": "e55d9a3f47bce09791c05597e515d09dbd7a8b791b3d1fdacbe4783f9c4e5bb5",
+    "types/index.d.ts": "386e45bd390269f4181b28338755c02bc0536d86aae147a95fd499d06286531d",
+    "types/lib/verify-file.d.ts": "41bac9b6f6eb9375c27b0d0ccad3da0834bf273fcd3e9749c068cd46ffff37d4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/ffmpeg/1.1.0"
+  },
+  "upstreamName": "@ffmpeg-installer/ffmpeg"
+}

@@ -1,0 +1,89 @@
+--- a/index.js
++++ b/index.js
+@@ -4,6 +4,11 @@
+ var path = require('path');
+ 
+ var verifyFile = require('./lib/verify-file');
++
++if (os.platform() === 'ohos' || os.platform() === 'openharmony') {
++    module.exports = require('./lib/ohos')();
++    return;
++}
+ 
+ var platform = os.platform() + '-' + os.arch();
+ 
+--- a/package.json
++++ b/package.json
+@@ -1,15 +1,7 @@
+ {
+-  "name": "@ffmpeg-installer/ffmpeg",
+-  "version": "1.1.0",
++  "name": "@ohos-ports-electron/ffmpeg",
++  "version": "1.1.0-electron-oh.0",
+   "main": "index.js",
+-  "scripts": {
+-    "lint": "jshint *.js",
+-    "preversion": "npm run lint",
+-    "types": "tsc",
+-    "preupload": "npm run types",
+-    "upload": "npm --userconfig=.npmrc publish --access public",
+-    "test": "tsd"
+-  },
+   "types": "types/index.d.ts",
+   "keywords": [
+     "ffmpeg",
+@@ -18,7 +10,7 @@
+     "audio",
+     "sound"
+   ],
+-  "author": "Kristoffer Lundén <kristoffer.lunden@gmail.com>",
++  "author": "Kristoffer Lund\u00e9n <kristoffer.lunden@gmail.com>",
+   "license": "LGPL-2.1",
+   "description": "Platform independent binary installer of FFmpeg for node projects",
+   "optionalDependencies": {
+@@ -31,17 +23,17 @@
+     "@ffmpeg-installer/win32-ia32": "4.1.0",
+     "@ffmpeg-installer/win32-x64": "4.1.0"
+   },
+-  "devDependencies": {
+-    "jshint": "^2.9.3",
+-    "tsd": "^0.14.0",
+-    "typescript": "^4.2.3"
+-  },
+   "repository": {
+     "type": "git",
+-    "url": "git+https://github.com/kribblo/node-ffmpeg-installer.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/ffmpeg/1.1.0"
+   },
+   "bugs": {
+-    "url": "https://github.com/kribblo/node-ffmpeg-installer/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+-  "homepage": "https://github.com/kribblo/node-ffmpeg-installer#readme"
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/ffmpeg/1.1.0",
++  "publishConfig": {
++    "access": "public",
++    "tag": "electron-oh"
++  }
+ }
+--- /dev/null
++++ b/lib/ohos.js
+@@ -0,0 +1,17 @@
++'use strict';
++var fs=require('fs'),path=require('path'),crypto=require('crypto');
++var hash='bf92d035615324c0bc06cd82895b2248a2d42a5aafe6f2b85827534d92e719af';
++module.exports=function(){
++  if(require('os').arch()!=='arm64')throw 'Unsupported platform/architecture: '+require('os').platform()+'-'+require('os').arch();
++  var bundled=path.join(__dirname,'..','openharmony','arm64','ffmpeg');
++  var home=process.env.HNP_PRIVATE_HOME||'/data/app';
++  var supplied=path.join(home,'ffmpeg.org','ffmpeg_9.1.0','bin','ffmpeg');
++  var executable=bundled;
++  if(fs.existsSync(supplied)){
++    var actual=crypto.createHash('sha256').update(fs.readFileSync(supplied)).digest('hex');
++    if(actual!==hash)throw new Error('FFmpeg HNP SHA256 mismatch: '+supplied);
++    executable=supplied;
++  }
++  if(!fs.statSync(executable).isFile())throw new Error('Missing FFmpeg binary: '+executable);
++  return {path:executable,version:'9.1',url:'https://ffmpeg.org/'};
++};

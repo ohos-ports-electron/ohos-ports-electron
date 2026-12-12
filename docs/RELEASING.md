@@ -293,3 +293,7 @@ requires Node >= 22.12.0 while Electron-OH 34 embeds Node 20.18.1, which fails i
 baseline (3/8 x2) - the same engines boundary as typeorm 1.1.2. The first publication of the package needs the
 maintainer's browser-authenticated upload; later runs use OIDC. See
 [the port](../ports/electron-builder/27.0.0-alpha.15/README.md).
+
+## FFmpeg installer
+
+[ffmpeg/1.1.0](../ports/ffmpeg/1.1.0/README.md) is an explicit single-package channel exception: maintain `latest` and `electron-oh`, as recorded in its channel-override.json. The `ffmpeg-electron-oh.yml` workflow replays a hash-locked native archive, validates archived standalone Node and Electron-OH 34/37/40 device evidence, then runs real host FFmpeg regressions under the measured Node versions. Host jobs do not perform fresh device tests. The publish job is restricted to this repository's main push and `npm-publish` environment. Configure npm Trusted Publishing for this workflow with direct publish and independent dist-tag permissions before new OIDC releases. This release also permits the user's existing local npm authentication; that path does not validate OIDC upload authority. Same-byte existing versions are verified and never uploaded again.
