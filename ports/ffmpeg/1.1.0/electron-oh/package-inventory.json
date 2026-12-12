@@ -1,0 +1,12 @@
+{
+  "LICENSE": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+  "README.md": "38e4c8bc862fd704495c981b0ba997e8531bdb3943246a7a172d8b0eda0c730e",
+  "build-ohos-ffmpeg.sh": "4d0665096280187b84379648b6b46472f1b0d86df779cfff98af5a636affd7c9",
+  "index.js": "ac1a95a5c34b360fb2c388ea444a78a3b0ab1197c303dbebd7e1521baa974f7b",
+  "lib/ohos.js": "6d9d70e5e5963bfade12abd17d308d3d7b46469d9a9b9c9567ee139d1bdda9d2",
+  "lib/verify-file.js": "3103f0dfc18bb9e5e13a6f3809b768244fc4cb3d109548321abca17883246cac",
+  "openharmony/arm64/ffmpeg": "bf92d035615324c0bc06cd82895b2248a2d42a5aafe6f2b85827534d92e719af",
+  "package.json": "e55d9a3f47bce09791c05597e515d09dbd7a8b791b3d1fdacbe4783f9c4e5bb5",
+  "types/index.d.ts": "386e45bd390269f4181b28338755c02bc0536d86aae147a95fd499d06286531d",
+  "types/lib/verify-file.d.ts": "41bac9b6f6eb9375c27b0d0ccad3da0834bf273fcd3e9749c068cd46ffff37d4"
+}

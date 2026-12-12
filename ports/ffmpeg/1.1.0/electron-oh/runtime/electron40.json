@@ -1,0 +1,9 @@
+{
+  "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+  "helperSha256": "a4dc6648f089e3ee97e502484dc526d494d537584e942184fc5c3244cdefb017",
+  "sourceSha256": "04f48c6db5264d9ac3a0cef5626e49db0b33af9c0cac16eef351c67ce833f1e0",
+  "sourceArchiveSha256": "7159359033b51e10a48ccc872a227393e5dc71dd9025329154b91dc349436a6b",
+  "nodeHeadersVersion": "22.17.0",
+  "scope": "Main-process async child reaping; validation is recorded separately for this exact engine",
+  "compiler": "OHOS (dev) clang version 15.0.4 (llvm-project 15b1c2bd53b4c3961c7b75000251612d2cbfe2cf)\nTarget: aarch64-unknown-linux-ohos\nThread model: posix\nInstalledDir: /Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm/bin\n"
+}

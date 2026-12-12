@@ -786,5 +786,24 @@
       "ports/sheetjs-npm-publisher/1.0.0/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-08"
+  },
+  "@ohos-ports-electron/ffmpeg": {
+    "version": "1.1.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已测 Electron v34.8.6-release、37.2.0、v40.0.1-release；37/40 需与准确引擎哈希匹配的子进程回收辅助模块，所有版本需私有 HNP。",
+    "main": true,
+    "main_note": "FFmpeg CLI 路径解析与真实音频生成/解码已有主进程双冷启动验证。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "二进制调用在主进程执行；沙箱页面通过受限 IPC 展示真实结果。",
+    "evidence": [
+      "ports/ffmpeg/1.1.0/electron-oh/release-evidence.json",
+      "ports/ffmpeg/1.1.0/electron-oh/README.md"
+    ],
+    "reviewed_at": "2026-12-12"
   }
 }

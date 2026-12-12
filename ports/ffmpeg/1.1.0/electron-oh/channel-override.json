@@ -1,0 +1,12 @@
+{
+  "packageName": "@ohos-ports-electron/ffmpeg",
+  "version": "1.1.0-electron-oh.0",
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "userInstruction": "完成适配、Electron-OH 34/37/40 和独立鸿蒙 Node 真机验证，再完成贡献合入、npm 发布、latest 和 electron-oh 标签及网站展示核验。",
+  "userInstructionSource": "2026-12-12 本会话用户初始请求"
+}
