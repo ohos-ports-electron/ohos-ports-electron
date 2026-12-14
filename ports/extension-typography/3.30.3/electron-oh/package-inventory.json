@@ -1,0 +1,15 @@
+{
+  "LICENSE.md": "c96e5ecb55ac593157ad1d21d1f44a611187f494a0f04c235a1ae692c88d6ba9",
+  "README.md": "25a48360412a614b65bcc68ef695778deccb431b4c552bbcc142405e71cb4e39",
+  "dist/index.cjs": "9f66e869a77b0d940bb055ed9f5d3655a7ae4e7fd00fed6f4841df91f278f62f",
+  "dist/index.cjs.map": "b8b061b2e89fa9daff8d3cddd5fe9ac9b84be2add98aaeae5586eb5fb808feb7",
+  "dist/index.d.cts": "1345151bf3302da7e3db1c0a20462b14844b4df42738f26df466c79f95c0bf8a",
+  "dist/index.d.cts.map": "d80afe13c3204e591bd39ab1dd56ca0834067d5bc418d261ad05e3c4adac14e0",
+  "dist/index.d.ts": "8cc73661b7ffd035205445e6a0ec1c078d1c82074b12eb261e791d17e0736411",
+  "dist/index.d.ts.map": "d74eaf844d4932ffdc83d561e6ca7f7fa286d375178dc693e5309d8112a6fdb1",
+  "dist/index.js": "b0cd28a1fcf0aaccd52f1cba8b4b0aad4a86bbecb2dc68e7f5adfda94ff97d87",
+  "dist/index.js.map": "6018db4ce8bbdcea33366f1e1e069c2298ad42e8bd954b03e3a512ca37e9f67e",
+  "package.json": "014697e92eddd5d8bb30d1dc3d5cf6fca362a522f2f088ffe6c176a032707630",
+  "src/index.ts": "7ebc1805837b6dd4239b4d7ffe13302584b4f9846840f46d6c65f009663995d7",
+  "src/typography.ts": "9a4b8f3c8937ec10bd72a56c5507cd37a69cca556885c4ac44d4653daa6269d7"
+}

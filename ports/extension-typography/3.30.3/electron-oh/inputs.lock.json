@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@tiptap/extension-typography",
+    "version": "3.30.3",
+    "url": "https://registry.npmjs.org/@tiptap/extension-typography/-/extension-typography-3.30.3.tgz",
+    "sha256": "89447df385397b5d551668e47a00aac0ad5032f270a820d78cee13080c5c05d9",
+    "integrity": "sha512-Y/tYXUu6sH02yeQHWjz4CVI4ikRLoaWELJjyBUmponUlR8my/rEOQ14AnIZzra3zFdNkv+ZC4B2IkqO/2rtxCA=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/extension-typography",
+    "version": "3.30.3-electron-oh.0",
+    "sha256": "b737d31e912d7332c2a55c2da279777d7a6f8dda6d021b2db3f145b8155a2b51",
+    "integrity": "sha512-1KAhD2QZk76T5Sa1YQMNVsctIZsAgvPhi8bjop+bjg89UG0q4Ot39qivMHWg3Topq5M2+Hmn7+QF8VIs6x34Uw=="
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/extension-typography/3.30.3"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
