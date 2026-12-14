@@ -1,0 +1,22 @@
+ports/react-dialog/1.3.4/electron-oh/tests/host.cjs
+  s_b64adcffb701d1::t_dadcec7e609a20 6-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "cfb988b4dcc03f5bad3c6e8c149544333da99342",
+  "prompts": {},
+  "sessions": {
+    "s_b64adcffb701d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8da79c6bffeAzpnRxPxZlr0qK",
+        "model": "qwen4-max"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 0,
+      "total_deletions": 0,
+      "overridden_lines": 0
+    }
+  }
+}
