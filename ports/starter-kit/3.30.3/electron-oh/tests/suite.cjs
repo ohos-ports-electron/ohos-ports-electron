@@ -4,9 +4,9 @@
 // HTML 导出、view DOM、链接点击、键位与输入规则等 view 类断言由 harmony-demo-electron 承接。
 const path = require('node:path');
 
-const starterKitDir = path.dirname(require.resolve('@tiptap/starter-kit'));
+const starterKitDir = path.dirname(require.resolve('@ohos-ports-electron/starter-kit'));
 const core = require(require.resolve('@tiptap/core', { paths: [starterKitDir] }));
-const starterKitModule = require('@tiptap/starter-kit');
+const starterKitModule = require('@ohos-ports-electron/starter-kit');
 const StarterKit = starterKitModule.default || starterKitModule.StarterKit;
 
 const paragraphDoc = (text) => ({
