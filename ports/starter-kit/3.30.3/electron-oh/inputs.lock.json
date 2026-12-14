@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@tiptap/starter-kit",
+    "version": "3.30.3",
+    "url": "https://registry.npmjs.org/@tiptap/starter-kit/-/starter-kit-3.30.3.tgz",
+    "sha256": "64ce08916c7b12dda54a2acb772c3aa8b513ce61617b6a55c17e5a44c781fc1a",
+    "integrity": "sha512-hj4rAhAoQm+wRk8eLNTyK+wK81+epbuo4O9PvPRv7GJGwYycej+xUN7jGM7Tney7GuTZpHoDCuwLKD2n1oG+pg=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/starter-kit",
+    "version": "3.30.3-electron-oh.0",
+    "sha256": "7fd65ae0755644a6d55abfc8e8fd47e778ae1b14921a1acf0bab1a5bc5c015a0",
+    "integrity": "sha512-kFHdXITymwGIeXVYRSAL2z9L0aH5XJH2PtnnAQTxxqMT2Cgj6n4WfePZebyjgn5c2PoOPnhrg547wb3JqvulWw==",
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/starter-kit-evidence-3.30.3-electron-oh.0/candidate.tgz"
+  },
+  "patches": [
+    "patchs/0001-ohos-windows-pack-bundle.patch"
+  ],
+  "readmeSha256": "5ebba5979e56a17a0361c66b3a15f5bc04b668887a0483db680e44958386f517",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/starter-kit/3.30.3"
+  },
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "distTag": "beta"
+}
