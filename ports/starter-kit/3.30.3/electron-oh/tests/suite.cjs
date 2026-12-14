@@ -24,7 +24,7 @@ const same = (actual, expected) => JSON.stringify(actual) === JSON.stringify(exp
 const eq = (ctx, cp, actual, expected) => ctx.check(cp, same(actual, expected), actual, expected);
 const is = (ctx, cp, actual, expected) => ctx.check(cp, actual === expected, actual, expected);
 
-module.exports = {
+const cases = {
   // CASE-01 默认装配 22 个内置扩展与 configure 选项语义（headless 可观测部分）
   'CASE-01': async (ctx) => {
     const editor = createEditor(paragraphDoc('hello'));
@@ -191,3 +191,33 @@ module.exports = {
     is(ctx, 6, throwsWith({ text: false }, /Every schema needs a 'text' type/), true);
   },
 };
+const fs = require('node:fs');
+const nodePath = require('node:path');
+// Host regression entry (release.py `host` action): run every case headless against the
+// installed scoped candidate and return {status}. Device verification is separate.
+async function run(config, resultsPath) {
+  const results = [];
+  let allPassed = true;
+  for (const [id, fn] of Object.entries(cases)) {
+    const checks = [];
+    const ctx = {
+      case: { id },
+      inContext: async () => { throw new Error('host regression is headless (no Electron context)'); },
+      block(reason, evidence) { throw new Error(reason); },
+      check(cp, ok) { checks.push({ cp, ok: ok === true }); },
+    };
+    let result = 'pass';
+    try { await fn(ctx); } catch (error) { result = 'fail'; }
+    if (result === 'pass' && (checks.length === 0 || checks.some((c) => !c.ok))) result = 'fail';
+    if (result !== 'pass') allPassed = false;
+    results.push({ id, name: id, result, checks: checks.length });
+  }
+  const out = { status: allPassed ? 'passed' : 'failed', phase: 'candidate', targetId: 'host-' + process.version, results };
+  if (resultsPath) {
+    const target = /\.json$/.test(resultsPath) ? resultsPath : nodePath.join(resultsPath, 'results.json');
+    fs.writeFileSync(target, JSON.stringify(out, null, 2) + '\n');
+  }
+  return out;
+}
+
+module.exports = Object.assign({ run }, cases);
