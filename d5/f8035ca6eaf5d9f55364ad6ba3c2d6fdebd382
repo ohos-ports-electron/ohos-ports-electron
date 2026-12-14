@@ -1,0 +1,97 @@
+ports/jsdom/31.3.0/electron-oh/tests/release-contract.py
+  s_cc9117db4f4985::t_03d80530da1c3c 20-36
+  s_cc9117db4f4985::t_d447e62f07b519 1-19
+.github/workflows/ci.yml
+  s_cc9117db4f4985::t_5ee51f4fd61bf6 42
+.github/workflows/jsdom-electron-oh.yml
+  s_cc9117db4f4985::t_df8c82bfc2ce4a 1-93
+.github/workflows/pages-deploy.yml
+  s_cc9117db4f4985::t_9f5691fe9a7ed0 27
+docs/process-compatibility.json
+  s_cc9117db4f4985::t_5a54ae48b877d0 808-826
+ports/jsdom/31.3.0/README.md
+  s_cc9117db4f4985::t_57c1610a16f334 1-74
+ports/jsdom/31.3.0/build.sh
+  s_cc9117db4f4985::t_99191d02a9d942 1-4
+ports/jsdom/31.3.0/electron-oh/PACKAGE_README.md
+  s_cc9117db4f4985::t_10b26fe8b23fcd 1-587
+ports/jsdom/31.3.0/electron-oh/README.md
+  s_cc9117db4f4985::t_885cb7bea05f3d 1-13
+ports/jsdom/31.3.0/electron-oh/build-tools/package-lock.json
+  s_cc9117db4f4985::t_40c120996b8f4b 1-476
+ports/jsdom/31.3.0/electron-oh/build-tools/package.json
+  s_cc9117db4f4985::t_ab68aa74df7645 1-6
+ports/jsdom/31.3.0/electron-oh/channel-override.json
+  s_cc9117db4f4985::t_c80bfbcc9f8b9d 1-12
+ports/jsdom/31.3.0/electron-oh/inputs.lock.json
+  s_cc9117db4f4985::t_b270b37ed5c470 1-1770
+ports/jsdom/31.3.0/electron-oh/package-inventory.json
+  s_cc9117db4f4985::t_5286700ba94485 1-1544
+ports/jsdom/31.3.0/electron-oh/release-evidence.json
+  s_cc9117db4f4985::t_ca745b587b0dbe 1-329
+ports/jsdom/31.3.0/electron-oh/tests/host.cjs
+  s_cc9117db4f4985::t_55c87fa50b2c7e 1-28
+ports/jsdom/31.3.0/electron-oh/tests/package-lock.json
+  s_cc9117db4f4985::t_2a3abe368acb3d 1-352
+ports/jsdom/31.3.0/electron-oh/tests/shared/core-suite.cjs
+  s_cc9117db4f4985::t_3feea16641147b 1-1154
+ports/jsdom/31.3.0/electron-oh/tests/shared/fixtures/local-page.html
+  s_cc9117db4f4985::t_dad1984d5752bf 1-11
+ports/jsdom/31.3.0/electron-oh/tests/shared/fixtures/sample.xhtml
+  s_cc9117db4f4985::t_da7e01f4ff2a73 1-6
+ports/jsdom/31.3.0/electron-oh/tests/shared/http-fixture-server.cjs
+  s_cc9117db4f4985::t_166609f1043a0d 1-99
+ports/jsdom/31.3.0/electron-oh/tests/shared/suite.cjs
+  s_cc9117db4f4985::t_f7953c87232471 1-17
+ports/jsdom/31.3.0/electron-oh/tests/test-plan.json
+  s_cc9117db4f4985::t_99e374dcfdc3a1 1-59
+ports/jsdom/31.3.0/electron-oh/tests/test_release_channel.py
+  s_cc9117db4f4985::t_59e714d0cd0fa3 1-203
+ports/jsdom/31.3.0/electron-oh/tools/build.py
+  s_cc9117db4f4985::t_c1c2336abc0edb 1-52
+ports/jsdom/31.3.0/electron-oh/tools/convert-esm.cjs
+  s_cc9117db4f4985::t_8ea00da1100fe8 1-6
+ports/jsdom/31.3.0/electron-oh/tools/release.py
+  s_cc9117db4f4985::t_3c1be29c6d9d63 1-178
+ports/jsdom/31.3.0/electron-oh/tools/release_channel.py
+  s_cc9117db4f4985::t_68564617b0e837 1-201
+ports/jsdom/31.3.0/patchs/0001-ohos-jsdom.patch
+  s_cc9117db4f4985::t_f344d15e226cdb 1-411
+ports/jsdom/31.3.0/patchs/0002-node20-runtime-dependencies.patch
+  s_cc9117db4f4985::t_7b8b2359042c90 1-66
+ports/jsdom/31.3.0/publish.sh
+  s_cc9117db4f4985::t_48bcdc2c2b6951 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "d5f8035ca6eaf5d9f55364ad6ba3c2d6fdebd382",
+  "prompts": {},
+  "humans": {
+    "h_3643ac0a69b953": {
+      "author": "mzsylr <mazheng20@huawei.com>"
+    }
+  },
+  "sessions": {
+    "s_cc9117db4f4985": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27224-c73b-7d33-aaa7-97f051ddd13b",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 17,
+      "total_deletions": 0,
+      "overridden_lines": 0,
+      "turn_models": {
+        "t_03d80530da1c3c": "gpt-6-astra"
+      },
+      "model_totals": {
+        "gpt-6-astra": {
+          "additions": 17,
+          "deletions": 0
+        }
+      }
+    }
+  }
+}
