@@ -1,0 +1,45 @@
+{
+  "status": "ready",
+  "candidateSha256": "7fd65ae0755644a6d55abfc8e8fd47e778ae1b14921a1acf0bab1a5bc5c015a0",
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "31dd31bdceb893e90ef52d1010866e2486ec535f24c0c2c57152b1e6cb92700d"
+      },
+      "candidate": {
+        "reportSha256": "f4dfdc6a95396aed15238edd0e2906a28e9b92c874a8985ef5cdd7b09b0b10f6"
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "db2c0e5436d317fbcea5667fd5d419682a1d32c86f182263936e0c5e40e349d4"
+      },
+      "candidate": {
+        "reportSha256": "0b17faa4e524083fc7c44a7ba6a8f9bb81c6e950d69fe8f4cb66646a85433a71"
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "bdbe45e2ddde492bfb6322e5bb2a5211a53be4ef3895b834cad0e004eedbc9e5"
+      },
+      "candidate": {
+        "reportSha256": "fed1f75e1fae527cbb3a26e145d1df2b84b22bd0aa24e77445e5bef3dd2b82c8"
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "2f40048c371da7967c4005e5502766547aca61cef1e86e1e2c1d7b129645cfbf"
+      },
+      "candidate": {
+        "reportSha256": "ef06bf20484548b13ca926f030e6bc1d1e4f766b14a0d507d05584fe29576885"
+      }
+    }
+  },
+  "archive": {
+    "path": ".local/starter-kit-3.30.3-device-evidence.tar.gz",
+    "url": "file:///E:/jsAdaptPublish/starter-kit-3.30.3/.local/starter-kit-3.30.3-device-evidence.tar.gz",
+    "sha256": "8e4928ffcbd28bd3ef4d11ec5fda7129988abdac9e85ddb6f25ce213cf596ab4"
+  },
+  "note": "16 device cold starts (4 targets x 2 phases x 2 runs), 6/6 each, on HAD-W32 real device; reportSha256 per report.",
+  "generatedAt": "2026-12-14T02:53:36.772Z"
+}

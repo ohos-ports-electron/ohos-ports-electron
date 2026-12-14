@@ -1,0 +1,22 @@
+{
+  "sourceHash": "b1cc3477417a2224573cb4a67da4f884e58757e6bd58d2e1b707f4122d192e3a",
+  "generated": [],
+  "inputs": [
+    "source/packages/extension-list/vite.config.ts",
+    "source/packages/extensions/vite.config.ts",
+    "source/packages/starter-kit/vite.config.ts"
+  ],
+  "inputHash": "e4d699b79f6f72f3370d26f360f2bb2b8f5796cd08c75a7aabbd6e6058666215",
+  "base": "eb17334e64d2675f57a25a9afd09926f31aaecfa",
+  "files": [
+    "patches/0001-ohos-windows-pack-bundle.patch"
+  ],
+  "patches": [
+    {
+      "file": "patches/0001-ohos-windows-pack-bundle.patch",
+      "name": "windows-pack-bundle",
+      "purpose": "修复 vp pack 在 Windows 构建宿主把相对源码导入（解析为盘符绝对路径）误判为 external，导致 dist 残留 ./starter-kit.ts 等源码导入；保留原 deps.neverBundle [/^[^./]/] 作为其余平台默认，仅在 process.platform === 'win32' 新增分支排除盘符绝对路径，裸包仍按默认 externalize",
+      "sha256": "f367c96dbee504f480a53a1ce710292e27f0ce0f9f13940cf681c6a9515700be"
+    }
+  ]
+}
