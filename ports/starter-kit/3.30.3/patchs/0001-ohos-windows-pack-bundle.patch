@@ -1,0 +1,76 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH 1/1] ohos-windows-pack-bundle
+
+修复 vp pack 在 Windows 构建宿主把相对源码导入（解析为盘符绝对路径）误判为 external，导致 dist 残留 ./starter-kit.ts 等源码导入；保留原 deps.neverBundle [/^[^./]/] 作为其余平台默认，仅在 process.platform === 'win32' 新增分支排除盘符绝对路径，裸包仍按默认 externalize
+
+diff --git a/packages/extension-list/vite.config.ts b/packages/extension-list/vite.config.ts
+index 73c0aa1aaddd30958fd7fcefdfa63d1114b69ec6..eb40f3a279c02d6c16d2dea79cdf6f101b41dcd9 100644
+--- a/packages/extension-list/vite.config.ts
++++ b/packages/extension-list/vite.config.ts
+@@ -12,6 +12,11 @@ const entries = [
+   'src/index.ts',
+ ]
+ 
++// On a Windows build host, vp pack resolves relative source imports to absolute
++// drive-letter paths, which the default neverBundle pattern treats as external.
++// Keep the original pattern on POSIX and only exclude drive-letter paths on win32.
++const neverBundle = process.platform === 'win32' ? [/^(?![a-zA-Z]:[\\/])[^./]/] : [/^[^./]/]
++
+ export default defineConfig({
+   pack: entries.map(entry => ({
+     entry: [entry],
+@@ -21,7 +26,7 @@ export default defineConfig({
+     sourcemap: true,
+     target: 'es2022',
+     format: ['esm', 'cjs'],
+-    deps: { neverBundle: [/^[^./]/] },
++    deps: { neverBundle },
+     outExtensions: tsupCompatibleExtensions,
+   })),
+ })
+diff --git a/packages/extensions/vite.config.ts b/packages/extensions/vite.config.ts
+index b5499195c765513bde3ae53ae541314446003157..43035c7cbdd4d009f454e8cabf03aa6670ea13dd 100644
+--- a/packages/extensions/vite.config.ts
++++ b/packages/extensions/vite.config.ts
+@@ -13,6 +13,11 @@ const entries = [
+   'src/index.ts',
+ ]
+ 
++// On a Windows build host, vp pack resolves relative source imports to absolute
++// drive-letter paths, which the default neverBundle pattern treats as external.
++// Keep the original pattern on POSIX and only exclude drive-letter paths on win32.
++const neverBundle = process.platform === 'win32' ? [/^(?![a-zA-Z]:[\\/])[^./]/] : [/^[^./]/]
++
+ export default defineConfig({
+   pack: entries.map(entry => ({
+     entry: [entry],
+@@ -22,7 +27,7 @@ export default defineConfig({
+     sourcemap: true,
+     target: 'es2022',
+     format: ['esm', 'cjs'],
+-    deps: { neverBundle: [/^[^./]/] },
++    deps: { neverBundle },
+     outExtensions: tsupCompatibleExtensions,
+   })),
+ })
+diff --git a/packages/starter-kit/vite.config.ts b/packages/starter-kit/vite.config.ts
+index 3fa94c6b8a239114a2c6334a5d11c1dc2f1649b9..7cd58fc7cd85d2e21cd897c60a57cc09367e9706 100644
+--- a/packages/starter-kit/vite.config.ts
++++ b/packages/starter-kit/vite.config.ts
+@@ -1,10 +1,15 @@
+ import { defineConfig } from 'vite-plus'
+ import { basePackConfig } from '../../pack.config.mjs'
+ 
++// On a Windows build host, vp pack resolves relative source imports to absolute
++// drive-letter paths, which the default neverBundle pattern treats as external.
++// Keep the original pattern on POSIX and only exclude drive-letter paths on win32.
++const neverBundle = process.platform === 'win32' ? [/^(?![a-zA-Z]:[\\/])[^./]/] : [/^[^./]/]
++
+ export default defineConfig({
+   pack: {
+     entry: ['src/index.ts'],
+     ...basePackConfig(),
+-    deps: { neverBundle: [/^[^./]/] },
++    deps: { neverBundle },
+   },
+ })
