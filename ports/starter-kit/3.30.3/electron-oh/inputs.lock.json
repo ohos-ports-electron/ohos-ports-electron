@@ -11,7 +11,8 @@
     "name": "@ohos-ports-electron/starter-kit",
     "version": "3.30.3-electron-oh.0",
     "sha256": "7fd65ae0755644a6d55abfc8e8fd47e778ae1b14921a1acf0bab1a5bc5c015a0",
-    "integrity": "sha512-kFHdXITymwGIeXVYRSAL2z9L0aH5XJH2PtnnAQTxxqMT2Cgj6n4WfePZebyjgn5c2PoOPnhrg547wb3JqvulWw=="
+    "integrity": "sha512-kFHdXITymwGIeXVYRSAL2z9L0aH5XJH2PtnnAQTxxqMT2Cgj6n4WfePZebyjgn5c2PoOPnhrg547wb3JqvulWw==",
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/starter-kit-evidence-3.30.3-electron-oh.0/candidate.tgz"
   },
   "patches": [
     "patchs/0001-ohos-windows-pack-bundle.patch"
