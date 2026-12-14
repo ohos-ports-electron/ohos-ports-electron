@@ -1,0 +1,45 @@
+{
+  "status": "ready",
+  "candidateSha256": "6af10fbeb3e305b99b5d792a1b5312ccd093a44d391e8d46b02e6bc58cbba67a",
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "a0667ecc780a8e7a12c732bdae4c8da64377c4c2e965c14b7ccad76940dcd4b8"
+      },
+      "candidate": {
+        "reportSha256": "37482fe237c703438a4183a7171ee8341dc47a73c5c2c98d05c79bc5fcf3c4ab"
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "e3c6913b4615ced32f6217643cb036b57677992d127b5f131dfe025af080a583"
+      },
+      "candidate": {
+        "reportSha256": "dbcef3a36521f539a2945de719f8aa5eb8cf6eb511fff5730173d35f2f67bbf3"
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "8fd7f77e0048091539ec606d33ff02cc0da8d1d97d0538d6e293d69fd85b110b"
+      },
+      "candidate": {
+        "reportSha256": "8c37f11629feaa88f95bd86c6f560dc201f949f203482a9c7168986728157487"
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "01becdf4581f8452df685f33a22993e445c6db209c0387f538f79e0db74079e9"
+      },
+      "candidate": {
+        "reportSha256": "0c980c86d6f05ade35516aa3b88b07b7497b24018f328741452fe2d9dba6d496"
+      }
+    }
+  },
+  "archive": {
+    "path": ".local/react-device-evidence.tar.gz",
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/tiptap-react-evidence-3.30.3-electron-oh.0-r2/react-device-evidence.tar.gz",
+    "sha256": "9955556977e8138fc5ccfbce6eac81856e605b557a53a5224378b523ae44a6e9"
+  },
+  "note": "16 device cold starts (4 targets x 2 phases x 2 runs), 20/20 each, on HAD-W32.",
+  "generatedAt": "2026-12-14T00:00:00Z"
+}
