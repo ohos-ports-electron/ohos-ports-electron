@@ -158,7 +158,11 @@ def publish(bundle):
  for tag in ['latest','beta']:
   value=package['dist-tags'].get(tag)
   require(value in [None,VERSION],'tag points to another release; refusing automatic rollback')
- oidc_tags(['latest','beta'])
+ # Idempotent tag maintenance: only write tags that differ. Bootstrap publish already
+ # sets latest+beta on a fresh package, so a rerun does not need the OIDC dist-tag scope.
+ _missing=[t for t in ['latest','beta'] if package['dist-tags'].get(t)!=VERSION]
+ if _missing:oidc_tags(_missing)
+ else:print('dist-tags latest/beta already point to the target version; tag write skipped')
  if package['dist-tags'].get('electron-oh') is not None:oidc_tag('electron-oh',method='DELETE')
  observed=wait_for_tags()
  print(json.dumps({'uploaded':uploaded,'registrySha256':hashlib.sha256(raw).hexdigest(),'distTags':observed},indent=2))
