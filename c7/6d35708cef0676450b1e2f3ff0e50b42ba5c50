@@ -1,0 +1,24 @@
+ports/livekit-client/2.26.3/build.sh
+  s_b64adcffb701d1::t_b845dd29e64744 1-4
+ports/livekit-client/2.26.3/publish.sh
+  s_b64adcffb701d1::t_5e35932785b0ba 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.1",
+  "base_commit_sha": "c76d35708cef0676450b1e2f3ff0e50b42ba5c50",
+  "prompts": {},
+  "sessions": {
+    "s_b64adcffb701d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8da79c6bffeAzpnRxPxZlr0qK",
+        "model": "qwen4-max"
+      },
+      "human_author": "mzsylr <mazheng20@huawei.com>",
+      "total_additions": 0,
+      "total_deletions": 0,
+      "overridden_lines": 0
+    }
+  }
+}
