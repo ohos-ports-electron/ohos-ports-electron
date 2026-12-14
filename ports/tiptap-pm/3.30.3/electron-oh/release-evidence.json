@@ -1,0 +1,45 @@
+{
+  "status": "ready",
+  "candidateSha256": "24b60d58a7cf42cb3db0c54043ce175f8a46823b863b1885b100699b471199d1",
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "c3fc2c46e3a602f6b8c85e830ce8e6e27fabd03e1452d62b20d146438d7bcdca"
+      },
+      "candidate": {
+        "reportSha256": "cde96ff55c1e6b2855125062524b64ec42bfb08a3b353b5433ddd0511f60770e"
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "72d6711cd7ca2bb3830c41b72f7776e8be825649136b6a0e165e4728cb98e097"
+      },
+      "candidate": {
+        "reportSha256": "fb1aaf4bb175d5cb90b659b9370011d4535ab1ac2e4c7fe0d5ce274f3b23e0af"
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "0a1719c6e27362c039f5ccefe403d76f8185209cb21833fe2a0f42314b15ef00"
+      },
+      "candidate": {
+        "reportSha256": "adab86ec619ab5897b6b2bc2da4e41903ad81fbd315b153abc60d472f518dbd1"
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "14e4887eac00871b4544ee6a3459aa811c789028f9bdb1c4f306e4250b897b69"
+      },
+      "candidate": {
+        "reportSha256": "00167d2fcf5a53980e08fbcb1010556ae385434eec8fcb927a96621691647fc7"
+      }
+    }
+  },
+  "archive": {
+    "path": ".local/pm-device-evidence.tar.gz",
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/tiptap-pm-evidence-3.30.3-electron-oh.0/pm-device-evidence.tar.gz",
+    "sha256": "0dd38f0b4d60e9864ed5f6f661b8c8ff8ec293068e1ffc789c60fb5362285180"
+  },
+  "note": "16 device cold starts (4 targets x 2 phases x 2 runs), 20/20 each, on HAD-W32.",
+  "generatedAt": "2026-12-14T00:00:00Z"
+}
