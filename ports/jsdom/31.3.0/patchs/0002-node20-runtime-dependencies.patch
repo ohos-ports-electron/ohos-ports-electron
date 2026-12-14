@@ -1,0 +1,66 @@
+--- a/node_modules/fzstd/lib/index.js
++++ b/node_modules/fzstd/lib/index.js
+@@ -49,7 +49,7 @@
+ // error codes
+ var ec = [
+     'invalid zstd data',
+-    'window size too large (>2046MB)',
++    'window size too large (>8MB)',
+     'invalid block type',
+     'FSE accuracy too high',
+     'match distance too far back',
+@@ -99,7 +99,7 @@
+             var wb = 1 << (10 + (dat[5] >> 3));
+             ws = wb + (wb >> 3) * (dat[5] & 7);
+         }
+-        if (ws > 2145386496)
++        if (ws > 8388608)
+             err(1);
+         var buf = new u8((w == 1 ? (fss || ws) : w ? 0 : ws) + 12);
+         buf[0] = 1, buf[4] = 4, buf[8] = 8;
+--- a/node_modules/undici/lib/interceptor/decompress.js
++++ b/node_modules/undici/lib/interceptor/decompress.js
+@@ -75,7 +75,9 @@
+   br: createBrotliDecompress,
+   deflate: createInflate,
+   // https://www.rfc-editor.org/rfc/rfc9659.html#section-3
+-  zstd: createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })
++  zstd: typeof createZstdDecompress === 'function'
++    ? createZstdDecompress.bind(null, { params: { [constants.ZSTD_d_windowLogMax]: 23 } })
++    : require('./ohos-zstd')
+ }
+ 
+ const defaultSkipStatusCodes = /** @type {const} */ ([204, 304])
+--- /dev/null
++++ b/node_modules/undici/lib/interceptor/ohos-zstd.js
+@@ -0,0 +1,17 @@
++// MIT: Electron-OH compatibility transport. Keep native zstd where available.
++'use strict'
++const { Transform } = require('node:stream')
++const { Decompress } = require('fzstd')
++module.exports = function createZstdFallback () {
++  let decoder
++  const stream = new Transform({
++    transform (chunk, encoding, callback) {
++      try { decoder.push(chunk); callback() } catch (error) { callback(error) }
++    },
++    flush (callback) {
++      try { decoder.push(new Uint8Array(0), true); callback() } catch (error) { callback(error) }
++    }
++  })
++  decoder = new Decompress(chunk => { if (chunk.length) stream.push(Buffer.from(chunk)) })
++  return stream
++}
+--- a/node_modules/undici/lib/web/webidl/index.js
++++ b/node_modules/undici/lib/web/webidl/index.js
+@@ -146,7 +146,9 @@
+   }
+ }
+ 
+-webidl.util.markAsUncloneable = markAsUncloneable
++// Compatibility with Node 20: retain the upstream Undici 7 fallback.
++// This affects private Undici objects only; no global cloning APIs are modified.
++webidl.util.markAsUncloneable = markAsUncloneable || (() => {})
+ 
+ // https://webidl.spec.whatwg.org/#abstract-opdef-converttoint
+ webidl.util.ConvertToInt = function (V, bitLength, signedness, flags) {
