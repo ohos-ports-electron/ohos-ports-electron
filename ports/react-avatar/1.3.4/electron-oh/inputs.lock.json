@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@radix-ui/react-avatar",
+    "version": "1.3.4",
+    "url": "https://registry.npmjs.org/@radix-ui/react-avatar/-/react-avatar-1.3.4.tgz",
+    "sha256": "5193af5838469b400931a745f9dc72a9ec26a25857337241062eaa7ee93e915d",
+    "integrity": "sha512-wgA98nHL1U5faQueQpi1J0lDUEgkoQDNUK3TrOhS6fhxEKAhTCNuZYfUG9DdJmh1jlS6ZakWU5pFKxfApby/tg=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/react-avatar",
+    "version": "1.3.4-electron-oh.0",
+    "path": "artifacts/candidate.tgz",
+    "sha256": "989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92",
+    "integrity": "sha512-KVU4c5unF9NLjDUeKI5JGglrRhcz8TD9H7YrFOrhj5x5HIMF/z1oRsWSTH0CCoCnc5pVdF/mVVZDjY7du29rtQ==",
+    "fileCount": 17
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/react-avatar/1.3.4"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "packagePatches": [
+    {
+      "path": "patchs/0001-ohos-react-avatar-metadata.patch",
+      "sha256": "e0e537c00863342b5d0afa2630e5104a949f2e6fa367e15363be12361419202d"
+    }
+  ],
+  "packageFiles": {
+    "LICENSE": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+    "README.md": "f6715ed8e1ea7df6115cc14bbb86740212aa41a9f5614af2812865eae009eb2f",
+    "dist/avatar.d.mts": "b2e8e24c3cd392093fd0050e79fb1e6aa75697adfc6a0ddff818d15c75f20202",
+    "dist/avatar.d.mts.map": "a38dd2498e39485a2e2687ddc0081c95fc09c1395bed66c1c2452a24f8c0bb8b",
+    "dist/avatar.d.ts": "26e1d3577288e8535bf552cdaa4e3c905db3f1ba3b459209e3dc6a05034be273",
+    "dist/avatar.d.ts.map": "995081f3c927b8e3409ac9448bdf354c29516ae3cfa31c7d8f41e1eb4a8787b3",
+    "dist/index.d.mts": "1bfbec7abcaea0679c0c73322e985d0492a9fda0039bcb2d2e9a1392520c7dc2",
+    "dist/index.d.mts.map": "2dde76a3bf3a6a66bdebe73c413e2f9d6d751744087f83b5eb06c9615c742093",
+    "dist/index.d.ts": "162ca9b2eb15ce8418c7cc0e8a3a24dbf6bf65daea2edce3ee852c31032546be",
+    "dist/index.d.ts.map": "3d50fd601729f6ec7be46469d327e22d5a39abcb91bb209260c9c5d499b41b59",
+    "dist/index.js": "dccba238ff47e2a90520aa33ec03ef0caf35ed3f761046f1507fcaaef560fccf",
+    "dist/index.js.map": "e55292b6a69c4ffba65451d1dcf1131426da40aaeed527a3bb19788bf837961c",
+    "dist/index.mjs": "98b237f1aa4fffd70d1a0d878bf280a729b1dd79b8f6f66375c24202b07baa05",
+    "dist/index.mjs.map": "a0ed4285d853fcbf17ee8c9eeba1b60431c80a6bea657a96921052cb75de4a2d",
+    "package.json": "0ed9278030b3858dcfed8272d61657f361d9a1aa9b2d533f562042bc1e78b9d1",
+    "src/avatar.tsx": "d7075b412ac03499de91852df1dcecacb45b7a9346a2ed818d9cdaa2ad12b935",
+    "src/index.ts": "95ccb66dada7f00056cb3f541f8fcfdfff824c8ad9a82535b908ffc8892713da"
+  },
+  "sourceReference": {
+    "url": "https://github.com/radix-ui/primitives/tree/main/packages/react/avatar",
+    "localReferenceVersion": "1.3.4",
+    "upstreamCommit": "d4a789aea52ae4cc1b96b5c4441fe46c77099d20",
+    "note": "radix-ui/primitives monorepo harmony adaptation (no_adaptation npm-reuse route); local packages/react/avatar version matches published 1.3.4"
+  },
+  "validationDependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@ohos-ports-electron/jsdom": "31.3.0-electron-oh.0",
+    "note": "test-only install tree; library runtime dependencies resolve from the public registry and are not bundled"
+  }
+}

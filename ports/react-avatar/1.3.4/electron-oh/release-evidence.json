@@ -1,0 +1,53 @@
+{
+  "status": "blocked",
+  "candidateSha256": "989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92",
+  "archive": {
+    "url": "",
+    "sha256": ""
+  },
+  "targets": {},
+  "requiredTargets": [
+    "node",
+    "electron34",
+    "electron37",
+    "electron40"
+  ],
+  "missingTargets": [
+    "node",
+    "electron34",
+    "electron37",
+    "electron40"
+  ],
+  "availableEvidence": {
+    "kind": "arkweb-hap",
+    "source": "single-library project avatar-1.3.4/.ohos-adaptation-pc (supplemental evidence; not included in this port)",
+    "device": {
+      "os_version": "OpenHarmony-7.0.0.105",
+      "device_class": "HAD-W32",
+      "arch": "aarch64"
+    },
+    "bundleName": "com.ohpt.avatar.harmony_demo",
+    "signedHapSha256": "194c1e05e21ff09b0cc711462fd5175573516ef8eba84a63072360f52fcc58eb",
+    "cases": 6,
+    "pass": 6,
+    "fail": 0,
+    "reports": [
+      ".ohos-adaptation-pc/verify-verdict.json",
+      ".ohos-adaptation-pc/source-verify.json",
+      ".ohos-adaptation-pc/04-summary.json",
+      "build/device-raw.log",
+      "build/verify-loop1/device-raw.log"
+    ],
+    "limitations": [
+      "ArkWeb HAP is not Electron-OH 34/37/40 and is not standalone OpenHarmony Node.",
+      "No two-cold-start candidate/baseline reports exist for the four required targets.",
+      "A device evidence archive bound to this candidate SHA256 has not been created or uploaded."
+    ]
+  },
+  "blockers": [
+    "Missing real device validation for node, electron34, electron37 and electron40 bound to candidate 989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92.",
+    "The existing adaptation evidence is a single-carrier ArkWeb HAP (6/6); it cannot be relabeled as Electron/Node evidence.",
+    "No GitHub release asset evidence archive URL/SHA256 is available for CI to audit.",
+    "npm @ohos-ports-electron/react-avatar does not exist yet; first publication needs the maintainer's npm Trusted Publisher/bootstrap step for this exact workflow and environment."
+  ]
+}
