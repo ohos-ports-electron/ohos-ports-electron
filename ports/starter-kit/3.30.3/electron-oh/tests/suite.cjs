@@ -215,6 +215,7 @@ async function run(config, resultsPath) {
   const out = { status: allPassed ? 'passed' : 'failed', phase: 'candidate', targetId: 'host-' + process.version, results };
   if (resultsPath) {
     const target = /\.json$/.test(resultsPath) ? resultsPath : nodePath.join(resultsPath, 'results.json');
+    fs.mkdirSync(nodePath.dirname(target), { recursive: true });
     fs.writeFileSync(target, JSON.stringify(out, null, 2) + '\n');
   }
   return out;
