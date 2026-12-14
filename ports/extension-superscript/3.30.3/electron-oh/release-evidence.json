@@ -1,0 +1,37 @@
+{
+  "status": "ready",
+  "candidateSha256": "63101b9b31cd1abfe72ffe8d60edfd85a7d41945983b65bbfca74e38bc4aedfe",
+  "targets": {
+    "electron34": {
+      "baseline": {
+        "reportSha256": "420223f7605fdec8c3ff4971bdf0e8f4321b789885e348ba1472c640f0ede9cb"
+      },
+      "candidate": {
+        "reportSha256": "ab3001832e5b5405c07e181d13b99698d6ae223817ed8449ff38542c77519e24"
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "473bf78840dec864685646d2c1d2bcb53badf869cb533f6a94b41f546c1c1a32"
+      },
+      "candidate": {
+        "reportSha256": "ed09777fff06cf450eeae50c8b69867ce40da8ed273f3869b31c6bb9497e172a"
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "05600c42619edb6fbf440827c3351ae0e99c3d20127ac1fd7ab766ae933204a2"
+      },
+      "candidate": {
+        "reportSha256": "c18497c48d77eb2b4dabe347d063f3d873accc07301f1076f933258ec08a0588"
+      }
+    }
+  },
+  "archive": {
+    "path": "electron-oh/release-evidence.tar.gz",
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/extension-superscript-evidence-3.30.3-electron-oh.0/extension-superscript-device-evidence.tar.gz",
+    "sha256": "fcadb50933ae5ca6bcd0a4c3e09663379314affb85364001c3c38fab5c4db64f"
+  },
+  "note": "12 device cold starts (3 targets x 2 phases x 2 runs) on HAD-W32.",
+  "generatedAt": "2026-12-14T00:00:00Z"
+}
