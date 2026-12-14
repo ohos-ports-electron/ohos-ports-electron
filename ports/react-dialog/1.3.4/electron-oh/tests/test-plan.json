@@ -1,0 +1,93 @@
+{
+  "library": "@radix-ui/react-dialog",
+  "candidate": "@ohos-ports-electron/react-dialog",
+  "description": "Dialog public-API device suite. jsdom fixture cases run in Electron main process / standalone OHOS Node; renderer smoke runs in real Chromium on Electron targets only.",
+  "fixture": "@ohos-ports-electron/jsdom@31.3.0-electron-oh.0 (verified port) as DOM fixture for main-process/Node cases; polyfills documented in env.cjs",
+  "cases": [
+    {
+      "name": "package loads",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "public exports Root/Trigger/Portal/Overlay/Content/Title/Description/Close and aliases"
+    },
+    {
+      "name": "uncontrolled open via trigger",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "trigger click opens portal content with role/aria-modal/data-state"
+    },
+    {
+      "name": "aria title and description wiring",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "aria-labelledby/describedby/aria-controls and title/description text"
+    },
+    {
+      "name": "initial focus and focus guards",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "initial focus inside content; two radix focus guards"
+    },
+    {
+      "name": "close button and focus return",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "Close unmounts, onOpenChange sequence, focus returns to trigger"
+    },
+    {
+      "name": "escape dismiss",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "Escape keydown dismisses via DismissableLayer; focus return"
+    },
+    {
+      "name": "outside pointer dismiss",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "outside pointer closes; inside click keeps open"
+    },
+    {
+      "name": "controlled open state",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "open prop authoritative; onOpenChange requests; rerender mounts/unmounts"
+    },
+    {
+      "name": "modal suppresses outside content",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "modal hides outside subtree; modal=false leaves it visible"
+    },
+    {
+      "name": "scroll lock while open",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "react-remove-scroll locks body overflow while open and restores"
+    },
+    {
+      "name": "ssr render",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "react-dom/server renderToString closed/open markup"
+    },
+    {
+      "name": "unmount cleanup",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "3 mount/open/unmount cycles leave no portal/guard/overflow residue"
+    },
+    {
+      "name": "renderer dialog smoke",
+      "required": false,
+      "scope": "electron",
+      "assertionSource": "real Chromium hidden BrowserWindow: click open, ARIA, focus, Escape, cleanup; not applicable to standalone Node (no Chromium)"
+    }
+  ],
+  "sourceFiles": {
+    "demos/shared/dialog-cases.cjs": "00f432a9a7aede1c694a34f4552d7e43a364b2d6d2c3876e27c5a949b179c8e0",
+    "demos/shared/env.cjs": "d368c5f6eb66117d706e6f55627b28f65e9af7ea646039d2c70b9e7c9d9c1eb1",
+    "demos/shared/harness.cjs": "144d82a2e79068f6ac2c5438f4571a5fef2d8a8fa3c3332c0a6bfc7f13356a30",
+    "demos/shared/renderer-smoke-entry.cjs": "178447dd01a8d1eb3b86ce85c915727fafc1914b59f95a2926eb8ff9d2cb7e3b",
+    "demos/shared/suite.cjs": "97b7c81fd256ffd737750504a6632c0e4fe1fbebf04d59950b24b8f84dcb034a"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@radix-ui/react-dialog",
+    "version": "1.3.4",
+    "url": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.3.4.tgz",
+    "sha256": "acc4b45c50ff87fd5181d757b6e929d805f24e6b4586bfdc3b3fdffda92fe9d6",
+    "integrity": "sha512-Fr9dJRSQRE/gz1v3z54V0IaUMumfkAPfK/fMuhMyp7/xIuhZHWuTKZg+8km2wb69OtsjRnkCoPRai59fe9gaSQ=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/react-dialog",
+    "version": "1.3.4-electron-oh.0",
+    "path": "artifacts/candidate.tgz",
+    "sha256": "34d3eebdea8faf4b1706464260e3b2bf5d0b8c2d190b6c82b7c9bd49741276af",
+    "integrity": "sha512-88cmrjp0dSSiTEsD0Mw8kxssUSOAjByr6LpwV4GaSp+cV008fgeXgRIpHttWxL+QXCFX59WJKOhINjBj47E1JQ==",
+    "fileCount": 17
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/react-dialog/1.3.4"
+  },
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "packagePatches": [
+    {
+      "path": "patchs/0001-ohos-react-dialog-metadata.patch",
+      "sha256": "da8d9bac5d4d9c951861143777e8300f5916f745b9573e53a419ae0a0ad550ec"
+    }
+  ],
+  "packageFiles": {
+    "LICENSE": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138",
+    "README.md": "a70b14d860786e8d3fd4044685a8d2ae9b6cbede6a0de3061a0f6360345c5112",
+    "dist/dialog.d.mts": "c83c046fa472be949f436d5b77d1248703e274d339f0b6705be4e1ab9b952662",
+    "dist/dialog.d.mts.map": "c6ca37e02230d2f255a7bc2b16b74b2cd29b4cba6fd2552c5b60c750b1edf214",
+    "dist/dialog.d.ts": "810a896169c60cc78a7498e81c6ab5fd79f74795ef978b3b3f70986afb48d577",
+    "dist/dialog.d.ts.map": "13596f496f8ed28bc6755d98c865243f0ebdfc52cce0f0e431bbc0aea1452085",
+    "dist/index.d.mts": "41a2595ee52d8f24061038e901b72044a05eb6df51e2a9515f30d7fc88ee86f1",
+    "dist/index.d.mts.map": "59c6c2d12cd0f8aeecb5e25a5c10393e2ad83ee3643c2042dcbcf53a8b487821",
+    "dist/index.d.ts": "8a87357a9a726fd801a47986e3917cc15504f523a7ef58b2ce968941c7187416",
+    "dist/index.d.ts.map": "c378ff660bff4b1f11e3a52b95ca07c6b2601c2a777d0aee40eaf72dcf381c73",
+    "dist/index.js": "726ee783dd270307d16f2d997e34d96274e9ac1f4d00998b73dad3b67070e601",
+    "dist/index.js.map": "15dcfaf9a6719dbb72fb4a1486eeeeab07046cf571ed7dfef8f455306d762d12",
+    "dist/index.mjs": "c14724bd713ee1ea366411a3ba7273fbfe2d6ff776b14daeda8cc99f2a886014",
+    "dist/index.mjs.map": "da1587f9118dc639f1089421a9ace4e9daff4d628f47c057dd099b876dac849b",
+    "package.json": "2ca4bfd41efb026b6369c83e1d71c2e668d0924e92cbee85deab8991c5e3edc8",
+    "src/dialog.tsx": "bcd5bf6756970b21b7d064732d711d8269ee059e37884a246c459935193064ca",
+    "src/index.ts": "a733bafb09f3fbea3ba30b0d836957ed5f1b5593b1d582c4a4926ef7a06e84cd"
+  },
+  "sourceReference": {
+    "url": "https://github.com/radix-ui/primitives/tree/main/packages/react/dialog",
+    "localReferenceVersion": "1.3.4",
+    "note": "radix-ui/primitives monorepo harmony adaptation (no_adaptation npm-reuse route); local packages/react/dialog version matches published 1.3.4"
+  },
+  "validationDependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "@ohos-ports-electron/jsdom": "31.3.0-electron-oh.0",
+    "note": "test-only install tree; library runtime dependencies resolve from the public registry and are not bundled"
+  },
+  "dependencies": [
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom",
+      "version": "31.3.0-electron-oh.0",
+      "url": "https://registry.npmjs.org/@ohos-ports-electron/jsdom/-/jsdom-31.3.0-electron-oh.0.tgz",
+      "integrity": "sha512-+k45R4+jhyZfMt4+7bRmVnCySj19TDXQTfD/Dq9vWmrpNCqg9JotUlzxnSZzgtxrimNnpy+Dt0yTq/cTJ1KHjA=="
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/@exodus/bytes",
+      "version": "1.16.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/bcp-47",
+      "version": "3.0.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/bcp-47-match",
+      "version": "3.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/character-entities",
+      "version": "2.0.2",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/data-urls",
+      "version": "8.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/decimal.js",
+      "version": "10.6.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/entities",
+      "version": "9.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/fzstd",
+      "version": "0.1.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/html-encoding-sniffer",
+      "version": "7.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/is-alphabetical",
+      "version": "2.0.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/is-alphanumerical",
+      "version": "2.0.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/is-decimal",
+      "version": "2.0.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/is-potential-custom-element-name",
+      "version": "1.0.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/lru-cache",
+      "version": "11.6.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/parse5",
+      "version": "8.1.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/parse5-parser-stream",
+      "version": "8.1.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/punycode",
+      "version": "2.3.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/saxes",
+      "version": "6.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/tldts",
+      "version": "7.6.8",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/tldts-core",
+      "version": "7.6.8",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/tough-cookie",
+      "version": "6.1.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/tr46",
+      "version": "7.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/undici",
+      "version": "8.14.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/w3c-xmlserializer",
+      "version": "6.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/webidl-conversions",
+      "version": "8.0.1",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/whatwg-mimetype",
+      "version": "5.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/whatwg-url",
+      "version": "17.3.2",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/xml-name-validator",
+      "version": "5.0.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@ohos-ports-electron/jsdom/node_modules/xmlchars",
+      "version": "2.2.0",
+      "url": "",
+      "integrity": ""
+    },
+    {
+      "path": "node_modules/@radix-ui/react-compose-refs",
+      "version": "1.1.7",
+      "url": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.7.tgz",
+      "integrity": "sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-context",
+      "version": "1.3.2",
+      "url": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.3.2.tgz",
+      "integrity": "sha512-phE60tbercHmwN6uy8iREpTCVcIRJc3eihj3NlwbVPOL4cdO0zWlgAu5Cl9trFz2lmRhXGW2ar1IPyvkNc832w=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-dismissable-layer",
+      "version": "1.2.4",
+      "url": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.2.4.tgz",
+      "integrity": "sha512-DphCV/FMD1DPI9+iG/dH3o7XPgTXB6hEl1UETcDrGP2Jt5DXEPArKMC9hsST2TQp2QD4U+cNdQBWU0uZ5vx5RA=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-focus-guards",
+      "version": "1.2.2",
+      "url": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.2.2.tgz",
+      "integrity": "sha512-/OofybH0EeMGXMFMOF1dElj0SRIbCJjq54MsGXSAIjDjvUWoLbdlK6bCu4CtXeNlDvOgEoyfY13FskmyQBS3mQ=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-focus-scope",
+      "version": "1.3.4",
+      "url": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.3.4.tgz",
+      "integrity": "sha512-dIPLYWS/3xXyI4ps4gDjKDVvJyrohS0jLNqV+QCZTl7ZwSWvKYI+fq11WTCJvwFCvu7zgI3Zi5k5s36Ay2l1+A=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-id",
+      "version": "1.1.6",
+      "url": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.6.tgz",
+      "integrity": "sha512-JUdaGKOeSt6TbL9rVYQbG4Dvfm84fmbUUS6caYo9D98TNXCNqc2bcpYjfp7NvVAE44cZVM4r/PiTV8cOqUOOOw=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-portal",
+      "version": "1.2.3",
+      "url": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.2.3.tgz",
+      "integrity": "sha512-PB+XSGO/f6/Mcp4rNBLUVGwciOr7GsCyC3oM37Kdgd6dv1LmQLm4nk+HqkzaRCxF7oKMU0goyvVLF14TshnNcw=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-presence",
+      "version": "1.1.13",
+      "url": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.13.tgz",
+      "integrity": "sha512-+a0yHItzfR+mFM/N1G1LYyEXajSVL2g7tRXkhsITErBOQlvy+ggor3bT7NEBywnXtPTI23ifPmrpvzavV2BAxg=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-primitive",
+      "version": "2.2.3",
+      "url": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.2.3.tgz",
+      "integrity": "sha512-ZjzQ6DzzYzcdRDYq9IuA5sjee7PN+a0/WvFzfTuhrWk8KVSZzheX+9FKi5gytinF0WDf72LLP5xlyDg6dlduIg=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-slot",
+      "version": "1.5.3",
+      "url": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.5.3.tgz",
+      "integrity": "sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-use-callback-ref",
+      "version": "1.1.7",
+      "url": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.7.tgz",
+      "integrity": "sha512-wu6l4yZ2EFm4UVmBs0yD2yYsvT1n/cOV2t3RBO72qO76DsQOJFobsAGA1yocMN4dYPTvm6Qr6FR2aiu+uxl4Tg=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-use-controllable-state",
+      "version": "1.3.3",
+      "url": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.3.3.tgz",
+      "integrity": "sha512-7fhMFU/cH0C/37Uxa5uXQ7OBy/Je7qDEcDI/gjldG9fasI/hDZp/tpXdY9LVLrUh41WFpT6UvbcjnAdoClDTAA=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-use-effect-event",
+      "version": "0.0.7",
+      "url": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.7.tgz",
+      "integrity": "sha512-ucPbzze8BOWZrh+N1HvqRcBpW5YfL3msKyiySJErjAhPV1AwjyxTDlK27TymXoiSDlQ/AoHGUmDwMTjo6gGQdw=="
+    },
+    {
+      "path": "node_modules/@radix-ui/react-use-layout-effect",
+      "version": "1.1.6",
+      "url": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.6.tgz",
+      "integrity": "sha512-mnR6QNdzRgmbQdGUqsX87EfKC+4xYwrOJcRNAJB8P4GrNOPBovLC+0RNqYCsKY9wVy2UklIL+dnqR9g3WBEMDQ=="
+    },
+    {
+      "path": "node_modules/@radix-ui/utils",
+      "version": "0.0.5",
+      "url": "https://registry.npmjs.org/@radix-ui/utils/-/utils-0.0.5.tgz",
+      "integrity": "sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA=="
+    },
+    {
+      "path": "node_modules/detect-node-es",
+      "version": "1.1.0",
+      "url": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+      "integrity": "sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ=="
+    },
+    {
+      "path": "node_modules/get-nonce",
+      "version": "1.0.1",
+      "url": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+      "integrity": "sha512-FJhYRoDaiatfEkUK8HKlicmu/3SGFD51q3itKDGoSTysQJBnfOcxU5GxnhE1E6soB76MbT0MBtnKJuXyAx+96Q=="
+    },
+    {
+      "path": "node_modules/react",
+      "version": "19.3.0",
+      "url": "https://registry.npmjs.org/react/-/react-19.3.0.tgz",
+      "integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog=="
+    },
+    {
+      "path": "node_modules/react-dom",
+      "version": "19.3.0",
+      "url": "https://registry.npmjs.org/react-dom/-/react-dom-19.3.0.tgz",
+      "integrity": "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q=="
+    },
+    {
+      "path": "node_modules/react-remove-scroll",
+      "version": "2.7.2",
+      "url": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+      "integrity": "sha512-Iqb9NjCCTt6Hf+vOdNIZGdTiH1QSqr27H/Ek9sv/a97gfueI/5h1s3yRi1nngzMUaOOToin5dI1dXKdXiF+u0Q=="
+    },
+    {
+      "path": "node_modules/react-remove-scroll-bar",
+      "version": "2.3.9",
+      "url": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz",
+      "integrity": "sha512-U6bw41y+wEfQ0cIkoAsQOjJh1X73O4QA9HukDUY3wFeFyFWfKMHt4P7l44hfM6WesWeOH3gR3zHyInHNvKKcXg=="
+    },
+    {
+      "path": "node_modules/react-style-singleton",
+      "version": "2.2.3",
+      "url": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+      "integrity": "sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ=="
+    },
+    {
+      "path": "node_modules/scheduler",
+      "version": "0.28.0",
+      "url": "https://registry.npmjs.org/scheduler/-/scheduler-0.28.0.tgz",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw=="
+    },
+    {
+      "path": "node_modules/tslib",
+      "version": "2.9.1",
+      "url": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+      "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="
+    },
+    {
+      "path": "node_modules/use-callback-ref",
+      "version": "1.3.3",
+      "url": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+      "integrity": "sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg=="
+    },
+    {
+      "path": "node_modules/use-sidecar",
+      "version": "1.1.3",
+      "url": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+      "integrity": "sha512-Fedw0aZvkhynoPYlA5WXrMCAMm+nSWdZt6lzJQ7Ok8S6Q+VsHmHpRWndVRJ8Be0ZbkfPc5LRYH+5XrzXcEeLRQ=="
+    }
+  ]
+}

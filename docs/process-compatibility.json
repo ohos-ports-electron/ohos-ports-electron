@@ -824,5 +824,24 @@
       "ports/jsdom/31.3.0/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-14"
+  },
+  "@ohos-ports-electron/react-dialog": {
+    "version": "1.3.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已测 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release，各两次冷启动；按准确引擎指纹限定支持。",
+    "main": true,
+    "main_note": "Dialog 触发/Portal/ARIA 关联、焦点管理、Escape 与外部点击关闭、受控状态、模态抑制、滚动锁定、SSR 与清理用例在主进程（jsdom 夹具）通过；独立鸿蒙 Node 24.13.0 也已验证。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "隐藏 BrowserWindow 真实 Chromium 渲染层冒烟：点击打开、ARIA、焦点、Escape 关闭与清理；展示页经隔离 IPC 显示真实断言。",
+    "evidence": [
+      "ports/react-dialog/1.3.4/electron-oh/release-evidence.json",
+      "ports/react-dialog/1.3.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-14"
   }
 }
