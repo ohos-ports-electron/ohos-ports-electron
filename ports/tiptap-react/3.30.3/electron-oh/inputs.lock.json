@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@tiptap/react",
+    "version": "3.30.3",
+    "url": "https://registry.npmjs.org/@tiptap/react/-/react-3.30.3.tgz",
+    "sha256": "fb670062ce43cbc4561e866ee742ccee97d23e3f7fc3ecdc0e25b8f2b7c25f6c",
+    "integrity": "sha512-gyK8UXFQlm2XgXEynNz5SzsxnTKtdBUp/PKeTeqFrk/m7L8p1eV+gcdAK+arTX+slubXRwLUm1lXrAQXRuiaTw=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/tiptap-react",
+    "version": "3.30.3-electron-oh.0",
+    "sha256": "6af10fbeb3e305b99b5d792a1b5312ccd093a44d391e8d46b02e6bc58cbba67a",
+    "integrity": "sha512-jBl71vFa4P2z7SS3UFx+O9M9xtSSVZS72LdMwuedDhxbMOFZHSjDYXeFWob/q3yBetumanowrZsiR7zoJAJ/Yg=="
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/tiptap-react/3.30.3"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
