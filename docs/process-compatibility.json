@@ -805,5 +805,24 @@
       "ports/ffmpeg/1.1.0/electron-oh/README.md"
     ],
     "reviewed_at": "2026-12-12"
+  },
+  "@ohos-ports-electron/jsdom": {
+    "version": "31.3.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已测 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release，各两次冷启动；按准确引擎指纹限定支持。",
+    "main": true,
+    "main_note": "DOM、资源加载、脚本、XHR、WebSocket、Cookie、VM 与 gzip/Zstd 场景在主进程通过；独立鸿蒙 Node 24.13.0 也已验证。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "演示页面通过隔离 IPC 展示结果；未验证在渲染进程直接加载 jsdom。",
+    "evidence": [
+      "ports/jsdom/31.3.0/electron-oh/release-evidence.json",
+      "ports/jsdom/31.3.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-14"
   }
 }

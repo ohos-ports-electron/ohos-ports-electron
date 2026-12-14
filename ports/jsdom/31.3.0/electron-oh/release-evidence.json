@@ -1,0 +1,329 @@
+{
+  "status": "ready",
+  "candidateSha256": "73e92ae4556072456ac4ae4e566742fea859d647e77d72ef38f4d94f14d7c9d5",
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/jsdom-31.3.0-electron-oh.0-evidence/jsdom-31.3.0-electron-oh.0-device-evidence.tar.gz",
+    "sha256": "2790ecba88041dbe3d1120f68f6ecc73a8cc60b3ded9725890995ee8a3680883"
+  },
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "027ae569d9c4f23c22adfd80c5314e8c9cbc4ba8f145e9ac30b9d51876df8f0d",
+        "status": "failed",
+        "engineSha256": "f91f1fa076d3061db8799f70a50f85e71191764c6a4b2df6fb4936b02885898c",
+        "reportedVersions": {
+          "node": "24.13.0",
+          "acorn": "8.15.0",
+          "ada": "3.3.0",
+          "amaro": "1.1.5",
+          "ares": "1.34.6",
+          "brotli": "1.1.0",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "47.0",
+          "icu": "77.1",
+          "llhttp": "9.3.0",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.67.1",
+          "openssl": "3.5.4",
+          "simdjson": "4.1.0",
+          "simdutf": "6.4.0",
+          "sqlite": "3.50.4",
+          "tz": "2025b",
+          "undici": "7.18.2",
+          "unicode": "16.0",
+          "uv": "1.51.0",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.37",
+          "zlib": "1.3.1-470d3a2",
+          "zstd": "1.5.7"
+        },
+        "pids": [
+          27234,
+          27383
+        ]
+      },
+      "candidate": {
+        "reportSha256": "dbd94732ff8cc1059cb6f3243d22c855b887d1af92dcb35cc1ca37745cf6447a",
+        "status": "passed",
+        "engineSha256": "f91f1fa076d3061db8799f70a50f85e71191764c6a4b2df6fb4936b02885898c",
+        "reportedVersions": {
+          "node": "24.13.0",
+          "acorn": "8.15.0",
+          "ada": "3.3.0",
+          "amaro": "1.1.5",
+          "ares": "1.34.6",
+          "brotli": "1.1.0",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "47.0",
+          "icu": "77.1",
+          "llhttp": "9.3.0",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.67.1",
+          "openssl": "3.5.4",
+          "simdjson": "4.1.0",
+          "simdutf": "6.4.0",
+          "sqlite": "3.50.4",
+          "tz": "2025b",
+          "undici": "7.18.2",
+          "unicode": "16.0",
+          "uv": "1.51.0",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.37",
+          "zlib": "1.3.1-470d3a2",
+          "zstd": "1.5.7"
+        },
+        "pids": [
+          33444,
+          33564
+        ]
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "c9acd2e76c1d52bd02a60cf5266ae7793fa0ad12784c7d7069cfdae21c6efccc",
+        "status": "failed",
+        "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "acorn": "8.12.1",
+          "ada": "2.9.0",
+          "ares": "1.33.1",
+          "base64": "0.5.2",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "1.4.1",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "8.1.2",
+          "modules": "132",
+          "napi": "9",
+          "nghttp2": "1.61.0",
+          "openssl": "0.0.0",
+          "simdutf": "5.5.0",
+          "tz": "2024b",
+          "undici": "6.20.0",
+          "unicode": "15.1",
+          "uv": "1.46.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.2.152.36-electron.0",
+          "zlib": "1.3.0.1-motley",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          23436,
+          24196
+        ]
+      },
+      "candidate": {
+        "reportSha256": "52d75568765083d945e62267d736bcae1838ad9fc388c30490be8e1ca5ba3686",
+        "status": "passed",
+        "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "acorn": "8.12.1",
+          "ada": "2.9.0",
+          "ares": "1.33.1",
+          "base64": "0.5.2",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "1.4.1",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "8.1.2",
+          "modules": "132",
+          "napi": "9",
+          "nghttp2": "1.61.0",
+          "openssl": "0.0.0",
+          "simdutf": "5.5.0",
+          "tz": "2024b",
+          "undici": "6.20.0",
+          "unicode": "15.1",
+          "uv": "1.46.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.2.152.36-electron.0",
+          "zlib": "1.3.0.1-motley",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          31748,
+          31820
+        ]
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "ef8ae066ef053edc4ab3872246ea2e8276d11f872137a7caba2c17441c075f06",
+        "status": "passed",
+        "engineSha256": "ac04981e723cc8e5ad9d0821948be22e689e3f3be87879c7002e58f4f71aa350",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "acorn": "8.14.1",
+          "ada": "2.9.2",
+          "amaro": "0.4.1",
+          "ares": "1.34.5",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "9.3.0",
+          "modules": "136",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.64.0",
+          "openssl": "0.0.0",
+          "simdjson": "3.12.3",
+          "simdutf": "7.0.0",
+          "tz": "2025b",
+          "undici": "6.21.2",
+          "unicode": "15.1",
+          "uv": "1.52.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.8.258.19-electron.0",
+          "zlib": "1.3.1",
+          "zstd": "1.5.8",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          22615,
+          22643
+        ]
+      },
+      "candidate": {
+        "reportSha256": "04d3eccf383264373fa0207d6844287837b7dc8d0ea7b73f7f600cc965d5e119",
+        "status": "passed",
+        "engineSha256": "ac04981e723cc8e5ad9d0821948be22e689e3f3be87879c7002e58f4f71aa350",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "acorn": "8.14.1",
+          "ada": "2.9.2",
+          "amaro": "0.4.1",
+          "ares": "1.34.5",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "9.3.0",
+          "modules": "136",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.64.0",
+          "openssl": "0.0.0",
+          "simdjson": "3.12.3",
+          "simdutf": "7.0.0",
+          "tz": "2025b",
+          "undici": "6.21.2",
+          "unicode": "15.1",
+          "uv": "1.52.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.8.258.19-electron.0",
+          "zlib": "1.3.1",
+          "zstd": "1.5.8",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          30690,
+          31341
+        ]
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "8c96eccc89a41dc23df29d724af6c9744d5c472833c2c4c7f4857d19d109e214",
+        "status": "passed",
+        "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+        "reportedVersions": {
+          "node": "24.11.1",
+          "acorn": "8.15.0",
+          "ada": "3.3.0",
+          "amaro": "1.1.4",
+          "ares": "1.34.5",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "47.0",
+          "icu": "77.1",
+          "llhttp": "9.3.0",
+          "modules": "143",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.66.0",
+          "openssl": "0.0.0",
+          "simdjson": "4.0.7",
+          "simdutf": "7.7.0",
+          "sqlite": "3.50.4",
+          "tz": "2025b",
+          "undici": "7.16.0",
+          "unicode": "16.0",
+          "uv": "1.52.0",
+          "uvwasi": "0.0.23",
+          "v8": "14.4.258.16-electron.0",
+          "zlib": "1.3.1",
+          "zstd": "1.5.8",
+          "electron": "v40.0.1-release",
+          "chrome": "144.0.7559.76"
+        },
+        "pids": [
+          24679,
+          25078
+        ]
+      },
+      "candidate": {
+        "reportSha256": "a2afff73264ac0a5f2886664035e73516120d56141bacd859485b3c8852e8341",
+        "status": "passed",
+        "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+        "reportedVersions": {
+          "node": "24.11.1",
+          "acorn": "8.15.0",
+          "ada": "3.3.0",
+          "amaro": "1.1.4",
+          "ares": "1.34.5",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "47.0",
+          "icu": "77.1",
+          "llhttp": "9.3.0",
+          "modules": "143",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.66.0",
+          "openssl": "0.0.0",
+          "simdjson": "4.0.7",
+          "simdutf": "7.7.0",
+          "sqlite": "3.50.4",
+          "tz": "2025b",
+          "undici": "7.16.0",
+          "unicode": "16.0",
+          "uv": "1.52.0",
+          "uvwasi": "0.0.23",
+          "v8": "14.4.258.16-electron.0",
+          "zlib": "1.3.1",
+          "zstd": "1.5.8",
+          "electron": "v40.0.1-release",
+          "chrome": "144.0.7559.76"
+        },
+        "pids": [
+          32482,
+          32562
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Exact runtime builds only; generic host Node tests are separate",
+    "Optional Canvas and full upstream WPT suite not covered",
+    "No device-side npm CLI installation",
+    "Node 20 private Undici clone-mark fallback does not add Node API support",
+    "CI audits archived physical-device evidence; it does not rerun a device"
+  ]
+}

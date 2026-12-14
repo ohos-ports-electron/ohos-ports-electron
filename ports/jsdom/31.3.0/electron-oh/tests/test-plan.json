@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "name": "package loads",
+      "required": true
+    },
+    {
+      "name": "CASE-01",
+      "required": true,
+      "scope": "DOM/HTML/CSS/encoding/invalid arguments"
+    },
+    {
+      "name": "CASE-02",
+      "required": true,
+      "scope": "fromFile/XML/source locations/fromURL/404"
+    },
+    {
+      "name": "CASE-03",
+      "required": true,
+      "scope": "scripts/subresources/XHR sync and async/WebSocket/console"
+    },
+    {
+      "name": "CASE-04",
+      "required": true,
+      "scope": "events/custom elements/MutationObserver/Range/forms/SVG"
+    },
+    {
+      "name": "CASE-05",
+      "required": true,
+      "scope": "cookies/storage/origin isolation/quota errors"
+    },
+    {
+      "name": "CASE-06",
+      "required": true,
+      "scope": "vm/beforeParse/reconfigure/visual mode/window.close"
+    },
+    {
+      "name": "CASE-07",
+      "required": true,
+      "scope": "HTTP gzip and Zstandard decompression; exercises JavaScript zstd fallback on Electron-OH 34"
+    }
+  ],
+  "sourceFiles": {
+    "demos/shared/core-suite.cjs": "89e6cc3252d6c48a5efd4ef8f16815dd32991d7cb6d7499799fb0a028aaed1c6",
+    "demos/shared/suite.cjs": "a6a9808bf5dc8c4d145f666a432200e9a4bc3dd4723d583d858668ae806626ef",
+    "demos/shared/http-fixture-server.cjs": "96104103c3726b19ce15d529b6e0bfc3e03c172f028f5f130322ddcb4678bd0a"
+  },
+  "fixtureFiles": {
+    "demos/shared/fixtures/page.gz": "3d2ad0d03401a1bac9d34e737f767de525cfbc685176a052c54b8cb9e7dc1f7c",
+    "demos/shared/fixtures/page.zst": "24b014d2fa2407cb5939e8e6f6a19b7de6111c6443d8c2e57cb0210c0bdd68bd",
+    "demos/shared/fixtures/local-page.html": "64373bfd009a269b51a4c8eca7805817ad55665cb62bbb46b8ca76d5ebf9bf04",
+    "demos/shared/fixtures/sample.xhtml": "79b44021210725dc79bc717af0e632a138796c8f2f48496d0db94e987fca8613"
+  },
+  "notCovered": [
+    "Optional @napi-rs/canvas peer integration",
+    "Entire upstream web-platform test suite"
+  ],
+  "sourceReference": "Local 31.1.0 public API scenarios, run anew against registry 31.3.0; no prior pass result reused"
+}
