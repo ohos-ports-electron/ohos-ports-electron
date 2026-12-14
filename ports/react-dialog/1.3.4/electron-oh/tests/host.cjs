@@ -3,8 +3,9 @@ const path = require('path');
 const assert = require('assert/strict');
 const config = require('./config.json');
 (async () => {
-  const entry = path.dirname(require.resolve(config.packageName + '/package.json'));
-  assert.equal(require(config.packageName + '/package.json').version, config.packageVersion);
+  // Path-based resolution: upstream "exports" does not expose ./package.json.
+  const entry = path.join(__dirname, 'node_modules', config.packageName);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(entry, 'package.json'), 'utf8')).version, config.packageVersion);
   let result;
   try {
     result = await require('./shared/suite.cjs').run({
