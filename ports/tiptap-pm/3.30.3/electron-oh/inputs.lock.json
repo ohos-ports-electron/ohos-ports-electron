@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@tiptap/pm",
+    "version": "3.30.3",
+    "url": "https://registry.npmjs.org/@tiptap/pm/-/pm-3.30.3.tgz",
+    "sha256": "ebab19c531f47079bf811c40cfe444c8bc1e26a685d13fdf80f3b00abe4b849e",
+    "integrity": "sha512-VheaqLAFUe+PCYEgHubM96Z1OAiluFhijQ2Cy1Ghiozoxm5OzevSaKhqm8SQ1VGfzZZko59oUjRzOmu8tB8yfA=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/tiptap-pm",
+    "version": "3.30.3-electron-oh.0",
+    "sha256": "24b60d58a7cf42cb3db0c54043ce175f8a46823b863b1885b100699b471199d1",
+    "integrity": "sha512-VIGqhIwKrIOgNIApE9vTbjbWI33za4DewZ1BPZKKvSTvLNt3WjooEfZ1AG1gScuWFMdOmMQmOgMZXI2vioj8Ew=="
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/tiptap-pm/3.30.3"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
