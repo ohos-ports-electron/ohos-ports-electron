@@ -49,6 +49,6 @@
   ],
   "sourceFiles": {
     "port/electron-oh/tests/host.cjs": "c6d266f9fe5dbb50b1708c57d83e63d3fb85eb445ee6fe71186d1cf6b4ac3419",
-    "port/electron-oh/tests/package-lock.json": "c0e84938cf7114a55fce4cf8b87e06a2e57cf241dd3589a488da8eed7ec1ec54"
+    "port/electron-oh/tests/package-lock.json": "dc553a05179629906727d62fb026643ae888a8e7af3b81ee0539fe59bc1d55f4"
   }
 }
