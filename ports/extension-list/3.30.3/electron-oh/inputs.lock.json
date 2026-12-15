@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@tiptap/extension-list",
+    "version": "3.30.3",
+    "url": "https://registry.npmjs.org/@tiptap/extension-list/-/extension-list-3.30.3.tgz",
+    "sha256": "ca93eb437cfbef10b5aacc8e277f04a1212e2bd5c8c8c3b4c5668efaf68e68a5",
+    "integrity": "sha512-cCX99WoVb4UyXkamSh0vlXiRFhlZnwk3WXWdnXpR1E9+auxsQewk2Q9NDW1Ra0vwgzer1gkFhlOl9TCVzH2VVg=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/extension-list",
+    "version": "3.30.3-electron-oh.0",
+    "sha256": "0f5bbaf57764d55738919d83649f8e8a756fb805807fe253b7793e9b167ab271",
+    "integrity": "sha512-SEqcXmOFFKLi33SiGXUDWdMK6JYkGQM2HTzwMbpI64gYGMTOsXb/RGtvWQ44qW/tBTYCB+BFfcBOY+J5kXyuwQ=="
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/extension-list/3.30.3"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
