@@ -1,0 +1,30 @@
+ports/react-avatar/1.3.4/README.md
+  s_34cb65f34641ba::t_5a9c19de546302 49
+ports/react-avatar/1.3.4/electron-oh/tests/test-plan.json
+  s_34cb65f34641ba::t_6996bf4c696fc1 8
+ports/react-avatar/1.3.4/electron-oh/release-evidence.json
+  s_34cb65f34641ba::t_6996bf4c696fc1 5-6
+  s_34cb65f34641ba::t_7a4de6512b6853 11,23,37,51,67,81,97,111
+  s_34cb65f34641ba::t_4b296023b97657 2,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.15",
+  "base_commit_sha": "2e1143dd573ea8327a85da08a46f4d90811cd182",
+  "prompts": {},
+  "sessions": {
+    "s_34cb65f34641ba": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8b493dfdffeh7mpnZq2ZtRDoM",
+        "model": "deepseek-v4.1-flash"
+      },
+      "human_author": "liumeng <liumeng12@huawei.com>",
+      "custom_attributes": {
+        "stats_models": {"deepseek-v4.1-flash":{"additions":16,"deletions":20}},
+        "stats_total_additions": 16,
+        "stats_total_deletions": 20
+      }
+    }
+  }
+}
