@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 port_dir="$(cd "$(dirname "$0")" && pwd)"
 if [ "$#" -eq 0 ]; then
   set -- --output "$port_dir/build/legacy"
