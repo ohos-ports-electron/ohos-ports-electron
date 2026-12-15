@@ -5,7 +5,7 @@
   "fixture": "@ohos-ports-electron/jsdom@31.3.0-electron-oh.0 (verified port) as DOM fixture",
   "cases": [
     {
-      "name": "package loads",
+      "name": "package loads public API",
       "required": true,
       "scope": "all",
       "assertionSource": "public exports Root/Image/Fallback and aliases Avatar/AvatarImage/AvatarFallback"

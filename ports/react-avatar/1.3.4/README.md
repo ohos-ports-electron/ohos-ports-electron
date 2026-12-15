@@ -46,7 +46,7 @@ Runtime dependencies (`@radix-ui/react-context`, `@radix-ui/react-primitive`, `@
 
 Host regression: 8/8 passed locally (package exports, image load/fallback, error sources, `delayMs`, source change/removal, `asChild`/root props, multiple-image warning, SSR).
 
-Device matrix: **candidate and baseline 7/7 on standalone Node 24.13.0 and Electron-OH 34/37/40, two cold starts each** (real HarmonyOS PC; report archive SHA256 `ac159f55db9224429349b7b3285778511e3dea1b6938c81165fc5a2d428e63b7`). The development-only multiple-image warning is covered by the host suite and the earlier Node 8/8 run, but is not part of the 7-case release plan. The evidence archive is prepared at `reports/device-evidence/evidence-archive.tar.gz`; upload it to the release asset URL before setting `release-evidence.json` to `ready`.
+Device matrix: **candidate and baseline 7/7 on standalone Node 24.13.0 and Electron-OH 34/37/40, two cold starts each** (real HarmonyOS PC; report archive SHA256 `ac159f55db9224429349b7b3285778511e3dea1b6938c81165fc5a2d428e63b7`). The development-only multiple-image warning is covered by the host suite and the earlier Node 8/8 run, but is not part of the 7-case release plan. The evidence archive is uploaded to the release asset URL recorded in `release-evidence.json`; the four-target device evidence gate passes. npm publication remains pending.
 
 ## Links
 

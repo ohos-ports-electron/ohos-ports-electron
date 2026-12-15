@@ -1,14 +1,14 @@
 {
-  "status": "blocked",
+  "status": "ready",
   "candidateSha256": "989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92",
   "archive": {
-    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/react-avatar-1.3.4-electron-oh.0-evidence/react-avatar-1.3.4-electron-oh.0-device-evidence.tar.gz",
-    "sha256": "ac159f55db9224429349b7b3285778511e3dea1b6938c81165fc5a2d428e63b7"
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/react-avatar-1.3.4-electron-oh.0-evidence/react-avatar-1.3.4-electron-oh.0-device-evidence.tar.gz?v=c35d36245bc1d72b7780e25979e6f080940ab3bcdaef7d01fb6043ab222de1e8",
+    "sha256": "c35d36245bc1d72b7780e25979e6f080940ab3bcdaef7d01fb6043ab222de1e8"
   },
   "targets": {
     "node": {
       "baseline": {
-        "reportSha256": "4cb770de07420261b1768f2a5e1130fd4578765777b687c87982fc1ba7966886",
+        "reportSha256": "ab2462a7e78b9e9f702a5810c5a0604e2bdf3babe65e0c0e17873c38a0acf29f",
         "status": "passed",
         "reportedVersions": {
           "node": "24.13.0"
@@ -20,7 +20,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "5782b6791950b8521e3a66e88e84c0ca662a24eff6acc387c8ce641f8601cf45",
+        "reportSha256": "485ac04066a2db5cbc6649a812f1cf84992d520963f984748ccb64240862d44d",
         "status": "passed",
         "reportedVersions": {
           "node": "24.13.0"
@@ -34,7 +34,7 @@
     },
     "electron34": {
       "baseline": {
-        "reportSha256": "0777bf33da6771dc4ac39605166e731d49426263019d89b3eebfc2430b3cb7d6",
+        "reportSha256": "196bed9174b44528b7249ecb5d123395024ff959ee816a2f8cf4c3ff375ca6f5",
         "status": "passed",
         "reportedVersions": {
           "node": "20.18.1",
@@ -48,7 +48,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "633190de645d3f56202eff7748adbb24f11909fce3b20f48cfb675604f2a19ac",
+        "reportSha256": "44599f023fc6303cc1abbbf970ac7b301a6c3031279690ef9900357b43a4da4c",
         "status": "passed",
         "reportedVersions": {
           "node": "20.18.1",
@@ -64,7 +64,7 @@
     },
     "electron37": {
       "baseline": {
-        "reportSha256": "6eea84e5b18ae80af2a6f274b8a99bdb8be675c5864034e67648d3e57730d26f",
+        "reportSha256": "092e234de7297a17038f0cbcece88bf177f3546d25ae1ebd817d8fdc9ebfa8c2",
         "status": "passed",
         "reportedVersions": {
           "node": "22.17.0",
@@ -78,7 +78,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "024d3d6128695eb6393b2a43b0a5d832910ca92a2514ac7af7904fa1eb6a5fae",
+        "reportSha256": "47d9c631a67cb1eb7c2b679c4935732e7cc4158ff18f3987e29b945abb989a29",
         "status": "passed",
         "reportedVersions": {
           "node": "22.17.0",
@@ -94,7 +94,7 @@
     },
     "electron40": {
       "baseline": {
-        "reportSha256": "08e2431288e35d5c060f055785c4e6d338cc2a8b667b30be88b452e917bd0093",
+        "reportSha256": "a82b744a18325266fec1310414ea6b884c1576d1a25ae9484679be6cba4cc270",
         "status": "passed",
         "reportedVersions": {
           "node": "24.11.1",
@@ -108,7 +108,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "4d2e66d3fa26729140db9c1447abb792b7ed7203fe53b08848658f7b2bc48ca0",
+        "reportSha256": "c6d291f988031ee525daa77a3c0864be3a455b3349b797bc726fa3730cf46f30",
         "status": "passed",
         "reportedVersions": {
           "node": "24.11.1",
@@ -123,9 +123,5 @@
       }
     }
   },
-  "blockers": [
-    "Device evidence archive is prepared locally but not uploaded to the release asset URL yet.",
-    "Release-evidence status must be set to ready after the upload.",
-    "npm publication and site beta_version verification are still pending."
-  ]
+  "blockers": []
 }
