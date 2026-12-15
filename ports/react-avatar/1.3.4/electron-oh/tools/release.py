@@ -101,7 +101,7 @@ def host(bundle):
   package={'name':'react-avatar-candidate-validation','version':'1.0.0','private':True,'dependencies':lock['packages']['']['dependencies']}
   (root/'package.json').write_text(json.dumps(package))
   shutil.copyfile(PORT/'electron-oh/tests/host.cjs',root/'host.cjs')
-  shutil.copytree(PORT/'electron-oh/tests/shared',root/'shared')
+  if (PORT/'electron-oh/tests/shared').is_dir(): shutil.copytree(PORT/'electron-oh/tests/shared',root/'shared')
   (root/'config.json').write_text(json.dumps({'packageName':NAME,'packageVersion':VERSION,'files':manifest['files'],'sha256':manifest['sha256']}))
   subprocess.run(['npm','ci','--no-audit','--no-fund','--registry='+REGISTRY],cwd=root,check=True)
   subprocess.run(['node','--conditions=development','host.cjs'],cwd=root,check=True)
