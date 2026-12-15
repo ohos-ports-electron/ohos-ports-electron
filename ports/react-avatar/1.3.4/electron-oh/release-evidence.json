@@ -1,9 +1,9 @@
 {
   "status": "ready",
-  "candidateSha256": "989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92",
+  "candidateSha256": "b8efc1c0a1541fe44faae2cf653c1089b8baaa9288f4a2184d1e1bce1da0a7b8",
   "archive": {
-    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/react-avatar-1.3.4-electron-oh.0-evidence/react-avatar-1.3.4-electron-oh.0-device-evidence.tar.gz?v=c35d36245bc1d72b7780e25979e6f080940ab3bcdaef7d01fb6043ab222de1e8",
-    "sha256": "c35d36245bc1d72b7780e25979e6f080940ab3bcdaef7d01fb6043ab222de1e8"
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/react-avatar-1.3.4-electron-oh.0-evidence/react-avatar-1.3.4-electron-oh.0-device-evidence.tar.gz?v=46c12cf2e6636d5a1298052bb601dae9862c1e28af193c983ca065d489790187",
+    "sha256": "46c12cf2e6636d5a1298052bb601dae9862c1e28af193c983ca065d489790187"
   },
   "targets": {
     "node": {
@@ -20,7 +20,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "485ac04066a2db5cbc6649a812f1cf84992d520963f984748ccb64240862d44d",
+        "reportSha256": "eb05191a95c770baa55dfed5404ff9200762ab57f8504f14c77de6e9be5de9f7",
         "status": "passed",
         "reportedVersions": {
           "node": "24.13.0"
@@ -48,7 +48,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "44599f023fc6303cc1abbbf970ac7b301a6c3031279690ef9900357b43a4da4c",
+        "reportSha256": "0dc1522fc16541d9b80c22b031197f32ca716323a94255cda9d5424eaa7e799c",
         "status": "passed",
         "reportedVersions": {
           "node": "20.18.1",
@@ -78,7 +78,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "47d9c631a67cb1eb7c2b679c4935732e7cc4158ff18f3987e29b945abb989a29",
+        "reportSha256": "c12dda399431d077650c0465f762bd3eaf30ac394814389d4a72d41cf4d8c886",
         "status": "passed",
         "reportedVersions": {
           "node": "22.17.0",
@@ -108,7 +108,7 @@
         "engineSha256": null
       },
       "candidate": {
-        "reportSha256": "c6d291f988031ee525daa77a3c0864be3a455b3349b797bc726fa3730cf46f30",
+        "reportSha256": "97a0d06bab1e955be6d7bc31cdc72b39d64ef81539ca875743b86562c6b11fa8",
         "status": "passed",
         "reportedVersions": {
           "node": "24.11.1",

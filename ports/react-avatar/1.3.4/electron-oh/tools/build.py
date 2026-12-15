@@ -33,7 +33,7 @@ def archive(root):
             b = (root / rel).read_bytes(); assert sha(b) == expected, 'generated file mismatch: ' + rel
             item = tarfile.TarInfo('package/' + rel); item.size = len(b); item.mode = 0o644; item.mtime = 0; t.addfile(item, io.BytesIO(b))
     out = io.BytesIO()
-    with gzip.GzipFile(filename='', mode='wb', fileobj=out, mtime=0, compresslevel=9) as z: z.write(buf.getvalue())
+    with gzip.GzipFile(filename='', mode='wb', fileobj=out, mtime=0, compresslevel=0) as z: z.write(buf.getvalue())
     return out.getvalue()
 def main():
     a = argparse.ArgumentParser(); a.add_argument('--output', type=Path, required=True); args = a.parse_args()

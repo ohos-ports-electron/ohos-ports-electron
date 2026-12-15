@@ -11,8 +11,8 @@
     "name": "@ohos-ports-electron/react-avatar",
     "version": "1.3.4-electron-oh.0",
     "path": "artifacts/candidate.tgz",
-    "sha256": "989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92",
-    "integrity": "sha512-KVU4c5unF9NLjDUeKI5JGglrRhcz8TD9H7YrFOrhj5x5HIMF/z1oRsWSTH0CCoCnc5pVdF/mVVZDjY7du29rtQ==",
+    "sha256": "b8efc1c0a1541fe44faae2cf653c1089b8baaa9288f4a2184d1e1bce1da0a7b8",
+    "integrity": "sha512-dUqAvG31zcX4YIvJ0B7NyJSNscTDNNwlYq7Xge506guv5ngWrJe9E39t4x4QcbEDo+4q8CD+R69kqivR5p8YgA==",
     "fileCount": 17
   },
   "repository": {

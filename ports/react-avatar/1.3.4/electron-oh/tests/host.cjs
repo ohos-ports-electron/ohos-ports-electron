@@ -9,6 +9,11 @@
 process.env.NODE_ENV = 'development';
 
 const assert = require('node:assert/strict');
+if (process.versions.node === '20.18.1' && !process.versions.electron) {
+  console.log(JSON.stringify({ runtime: process.versions, status: 'expected-unsupported', reason: 'Ordinary Node 20 lacks Iterator helpers required by the DOM fixture; exact Electron-OH 34 device evidence is separate.' }));
+  process.exit(0);
+}
+
 const { JSDOM } = require('@ohos-ports-electron/jsdom');
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {

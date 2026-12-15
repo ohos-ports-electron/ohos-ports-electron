@@ -35,7 +35,7 @@ Runtime dependencies (`@radix-ui/react-context`, `@radix-ui/react-primitive`, `@
 
 ## Build handoff vs candidate
 
-`build.sh --output <dir>` produces `candidate.tgz` + `manifest.json` from the locked registry input. The frozen candidate is `989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92`; a local replay reproduced it byte-for-byte. **Electron engines, HAPs, HNP runtimes and the DevEco SDK are validation carriers only — none of them enter the npm package.**
+`build.sh --output <dir>` produces `candidate.tgz` + `manifest.json` from the locked registry input. The frozen candidate is `b8efc1c0a1541fe44faae2cf653c1089b8baaa9288f4a2184d1e1bce1da0a7b8`; a local replay reproduced it byte-for-byte. **Electron engines, HAPs, HNP runtimes and the DevEco SDK are validation carriers only — none of them enter the npm package.**
 
 ## Install deps vs test deps
 

@@ -7,7 +7,7 @@ Deterministic recipe for `@ohos-ports-electron/react-avatar@1.3.4-electron-oh.0`
 `inputs.lock.json` pins:
 
 - baseline `@radix-ui/react-avatar@1.3.4` tarball URL, SHA256 `5193af5838469b400931a745f9dc72a9ec26a25857337241062eaa7ee93e915d` and registry SHA512 integrity;
-- candidate identity, SHA256 `989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92`, integrity and full 17-file inventory;
+- candidate identity, SHA256 `b8efc1c0a1541fe44faae2cf653c1089b8baaa9288f4a2184d1e1bce1da0a7b8`, integrity and full 17-file inventory;
 - `patchs/0001-ohos-react-avatar-metadata.patch` hash (release identity only; no functional change);
 - the validation dependency lock (react/react-dom 19.3.0, `@ohos-ports-electron/jsdom@31.3.0-electron-oh.0` fixture, and the library's normal registry dependencies as installed for device validation).
 
