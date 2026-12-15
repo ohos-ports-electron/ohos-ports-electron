@@ -1,0 +1,45 @@
+{
+  "status": "ready",
+  "candidateSha256": "930f515597f5346b1ed79cbfb97703b59f43d3c1f14a15b1dbcc97116bebb7c5",
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "d566da8ab658c190b0f25894fef237157d9aa96855c0c0dbef36f0b7e669654f"
+      },
+      "candidate": {
+        "reportSha256": "d8c1eb89a02d53b7525504a95b61aa0ca44fc0fa557c0dba8b4e0952e4febf34"
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "6bb3a5f9e2a3f8d6215ae086414073034a2884eda3fec3f9b8530455edbb0210"
+      },
+      "candidate": {
+        "reportSha256": "1cd623528810d8a7c4aabb9bdf2fe696ccdc288a7a1d88ccb53ddcdcd456cbbe"
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "271c611051489f87898c2b70544874b48b1860c2770458d7e06ba89b1e7c1392"
+      },
+      "candidate": {
+        "reportSha256": "9fe331352b88ae934579bb2ae7920a723dc26486fd879ddf537d6deceddaa735"
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "49cf42185477f137e86b0b6d3f909779fb7583a57682d043c1272cb99e6e01a5"
+      },
+      "candidate": {
+        "reportSha256": "7e0fce837fb90cff1753fa462ec0c52307cbe964a7e976e24ee336b55fa1e5dd"
+      }
+    }
+  },
+  "archive": {
+    "path": "electron-oh/release-evidence.tar.gz",
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/extension-link-evidence-3.30.3-electron-oh.0/extension-link-device-evidence.tar.gz",
+    "sha256": "849305290ca3eedb9989f4e2a437801c37253141caf8da17ea6904de8caa1753"
+  },
+  "note": "16 device cold starts (4 targets x 2 phases x 2 runs) on HAD-W32.",
+  "generatedAt": "2026-12-14T00:00:00Z"
+}

@@ -1,0 +1,6 @@
+{
+  "base": "",
+  "generated": [],
+  "files": [],
+  "note": "Reference source-built dist (link 6/6); npm 3.30.3 dist differs and fails CASE-03/CASE-05 on Harmony."
+}
