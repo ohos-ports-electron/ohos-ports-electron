@@ -2,52 +2,130 @@
   "status": "blocked",
   "candidateSha256": "989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92",
   "archive": {
-    "url": "",
-    "sha256": ""
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/react-avatar-1.3.4-electron-oh.0-evidence/react-avatar-1.3.4-electron-oh.0-device-evidence.tar.gz",
+    "sha256": "ac159f55db9224429349b7b3285778511e3dea1b6938c81165fc5a2d428e63b7"
   },
-  "targets": {},
-  "requiredTargets": [
-    "node",
-    "electron34",
-    "electron37",
-    "electron40"
-  ],
-  "missingTargets": [
-    "node",
-    "electron34",
-    "electron37",
-    "electron40"
-  ],
-  "availableEvidence": {
-    "kind": "arkweb-hap",
-    "source": "single-library project avatar-1.3.4/.ohos-adaptation-pc (supplemental evidence; not included in this port)",
-    "device": {
-      "os_version": "OpenHarmony-7.0.0.105",
-      "device_class": "HAD-W32",
-      "arch": "aarch64"
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "4cb770de07420261b1768f2a5e1130fd4578765777b687c87982fc1ba7966886",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.13.0"
+        },
+        "pids": [
+          57436,
+          58381
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "5782b6791950b8521e3a66e88e84c0ca662a24eff6acc387c8ce641f8601cf45",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.13.0"
+        },
+        "pids": [
+          49725,
+          50403
+        ],
+        "engineSha256": null
+      }
     },
-    "bundleName": "com.ohpt.avatar.harmony_demo",
-    "signedHapSha256": "194c1e05e21ff09b0cc711462fd5175573516ef8eba84a63072360f52fcc58eb",
-    "cases": 6,
-    "pass": 6,
-    "fail": 0,
-    "reports": [
-      ".ohos-adaptation-pc/verify-verdict.json",
-      ".ohos-adaptation-pc/source-verify.json",
-      ".ohos-adaptation-pc/04-summary.json",
-      "build/device-raw.log",
-      "build/verify-loop1/device-raw.log"
-    ],
-    "limitations": [
-      "ArkWeb HAP is not Electron-OH 34/37/40 and is not standalone OpenHarmony Node.",
-      "No two-cold-start candidate/baseline reports exist for the four required targets.",
-      "A device evidence archive bound to this candidate SHA256 has not been created or uploaded."
-    ]
+    "electron34": {
+      "baseline": {
+        "reportSha256": "0777bf33da6771dc4ac39605166e731d49426263019d89b3eebfc2430b3cb7d6",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          64866,
+          2076
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "633190de645d3f56202eff7748adbb24f11909fce3b20f48cfb675604f2a19ac",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          34313,
+          39635
+        ],
+        "engineSha256": null
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "6eea84e5b18ae80af2a6f274b8a99bdb8be675c5864034e67648d3e57730d26f",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          7084,
+          10619
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "024d3d6128695eb6393b2a43b0a5d832910ca92a2514ac7af7904fa1eb6a5fae",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          36002,
+          40941
+        ],
+        "engineSha256": null
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "08e2431288e35d5c060f055785c4e6d338cc2a8b667b30be88b452e917bd0093",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.11.1",
+          "electron": "v40.0.1-release",
+          "chrome": "144.0.7559.76"
+        },
+        "pids": [
+          15122,
+          18315
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "4d2e66d3fa26729140db9c1447abb792b7ed7203fe53b08848658f7b2bc48ca0",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.11.1",
+          "electron": "v40.0.1-release",
+          "chrome": "144.0.7559.76"
+        },
+        "pids": [
+          37687,
+          42611
+        ],
+        "engineSha256": null
+      }
+    }
   },
   "blockers": [
-    "Missing real device validation for node, electron34, electron37 and electron40 bound to candidate 989b772b621658b01bc003d384a53b625b5e3f3a4cdb2e5b79ba81386efa8f92.",
-    "The existing adaptation evidence is a single-carrier ArkWeb HAP (6/6); it cannot be relabeled as Electron/Node evidence.",
-    "No GitHub release asset evidence archive URL/SHA256 is available for CI to audit.",
-    "npm @ohos-ports-electron/react-avatar does not exist yet; first publication needs the maintainer's npm Trusted Publisher/bootstrap step for this exact workflow and environment."
+    "Device evidence archive is prepared locally but not uploaded to the release asset URL yet.",
+    "Release-evidence status must be set to ready after the upload.",
+    "npm publication and site beta_version verification are still pending."
   ]
 }

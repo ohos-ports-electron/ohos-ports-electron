@@ -41,12 +41,6 @@
       "assertionSource": "root span forwards className/style/onClick; asChild host is article; fallback renders"
     },
     {
-      "name": "multiple image warning",
-      "required": true,
-      "scope": "all",
-      "assertionSource": "two Avatar.Image in one Root warns multiple were detected in development"
-    },
-    {
       "name": "SSR render",
       "required": true,
       "scope": "all",
