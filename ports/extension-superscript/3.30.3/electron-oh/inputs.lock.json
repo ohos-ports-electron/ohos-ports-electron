@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@tiptap/extension-superscript",
+    "version": "3.30.3",
+    "url": "https://registry.npmjs.org/@tiptap/extension-superscript/-/extension-superscript-3.30.3.tgz",
+    "sha256": "c4daff5401bcc218d76fb9e7b91a9a069d32cb9e5e9fd84ddb92d9c7382a75a3",
+    "integrity": "sha512-2iUddLvL49/hGSIaQfZ4sJBnpxAWuDf/cIzsdbUYsox9YEnP8kq/gw9f2sMl8ypxRFeu/Qok1oG5vmrIz2aqZA=="
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/extension-superscript",
+    "version": "3.30.3-electron-oh.0",
+    "sha256": "63101b9b31cd1abfe72ffe8d60edfd85a7d41945983b65bbfca74e38bc4aedfe",
+    "integrity": "sha512-q/U/FVJWyWioI/hUOkQbPI83PY/9glHf9CzE3WBTB6Ld8i1NpvLpFWHEaPt7T6sksfM2HfAOK20rN6Qg/j3y5g=="
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/extension-superscript/3.30.3"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
