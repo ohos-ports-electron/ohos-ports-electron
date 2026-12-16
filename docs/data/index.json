@@ -1,11 +1,11 @@
 {
   "npm_org": "ohos-ports-electron",
-  "total": 48,
-  "electron_oh_count": 4,
-  "beta_count": 45,
-  "electron_count": 41,
-  "ci_count": 48,
+  "total": 60,
+  "electron_oh_count": 7,
+  "beta_count": 54,
+  "electron_count": 60,
+  "ci_count": 60,
   "local_count": 0,
   "deprecated_count": 1,
-  "last_updated": "2026-12-08T16:39:05+08:00"
+  "last_updated": "2026-12-16T09:31:07+08:00"
 }
