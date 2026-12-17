@@ -63,6 +63,6 @@
     "note": "test-only install tree; library runtime dependencies resolve from the public registry and are not bundled"
   },
   "bootstrap": {
-    "placeholderVersion": "0.0.0-stage"
+    "placeholderVersion": "0.0.0-bootstrap.0"
   }
 }

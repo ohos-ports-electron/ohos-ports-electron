@@ -111,7 +111,8 @@ def guard(env=None):
  for k,v in {'GITHUB_REPOSITORY':REPO,'GITHUB_EVENT_NAME':'push','GITHUB_REF':'refs/heads/main','GITHUB_ENVIRONMENT':'npm-publish','GITHUB_WORKFLOW_REF':REPO+'/'+WORKFLOW+'@refs/heads/main'}.items():require(env.get(k)==v,'untrusted publication context: '+k)
 def check_existing_tag(value,lock):
  allowed=[None,VERSION]
- if lock.get('bootstrap',{}).get('placeholderVersion')=='0.0.0-stage':allowed.append('0.0.0-stage')
+ placeholder=lock.get('bootstrap',{}).get('placeholderVersion')
+ if placeholder:allowed.append(placeholder)
  require(value in allowed,'tag points to another release; refusing automatic rollback')
 def oidc_tags(tags):
  for tag in tags:
