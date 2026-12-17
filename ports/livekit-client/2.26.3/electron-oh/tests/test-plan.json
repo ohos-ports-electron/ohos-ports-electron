@@ -1,0 +1,111 @@
+{
+  "library": "livekit-client",
+  "candidate": "@ohos-ports-electron/livekit-client",
+  "description": "livekit-client device suite. The eight common cases run on every target (standalone OpenHarmony Node and the Electron-OH renderer). The six Electron-scoped cases require real Chromium/WebRTC, camera/microphone and a reachable LiveKit fixture; they are marked required=false only because the standalone jitless runtime has no WebRTC, no fetch and no WebAssembly, not because they are optional for Electron targets.",
+  "fixture": "Pinned LiveKit v1.14.0 server (TCP ICE) + token endpoint on the host, exposed to the device with hdc rport 7880/7881/7899; camera/microphone granted to the debug demo bundle by tools/run-electron.py and recorded in reports/environment/<bundle>-permissions.json.",
+  "cases": [
+    {
+      "name": "package loads and export surface",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "public exports (Room/RoomEvent/Track/TokenSource/logger/capability helpers), Room construction and enum values"
+    },
+    {
+      "name": "package identity matches frozen input",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "installed package.json name/version/main/module and presence of UMD/ESM + two worker artifacts; renderer UMD hash equals the frozen package dist hash"
+    },
+    {
+      "name": "capability detection guards and parity",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "isBrowserSupported/supports* compared with independent WebRTC/DOM probes; Node must report unsupported instead of a false positive"
+    },
+    {
+      "name": "logger level filtering and extension",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "setLogLevel filtering, setLogExtension capture, contextual logger merge, level restore"
+    },
+    {
+      "name": "JWT decoding and literal token source",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "decodeTokenPayload fields, malformed token throws, TokenSource.literal returns configured values"
+    },
+    {
+      "name": "unreachable connect fails with classified error",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "Node: documented unsupported guard; Electron: invalid token against the real server yields ConnectionError with numeric reason and the room stays disconnected"
+    },
+    {
+      "name": "E2EE key provider derivation",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "ExternalE2EEKeyProvider sharedKey option + PBKDF2 setKey; Node explicitly refuses an E2EE room (DeviceUnsupportedError), Electron accepts the option"
+    },
+    {
+      "name": "room connect and participant lifecycle",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "requires WebRTC signalling and media; the standalone runtime is jitless and has no WebRTC",
+      "assertionSource": "two real rooms join the fixture; ParticipantConnected/NameChanged/MetadataChanged/AttributesChanged/Disconnected and participant map"
+    },
+    {
+      "name": "camera publish and remote subscribe with RTC stats",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "requires a real camera and WebRTC; not available in the standalone Node runtime",
+      "assertionSource": "createLocalVideoTrack + publishTrack, TrackSubscribed, remote element decodes frames, ConnectionQualityChanged, outbound/inbound RTC stats"
+    },
+    {
+      "name": "microphone publish mute and remote track events",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "requires a real microphone and WebRTC; not available in the standalone Node runtime",
+      "assertionSource": "createLocalAudioTrack publish, remote TrackMuted after mute, TrackUnpublished after unpublish, inbound audio stats"
+    },
+    {
+      "name": "data messages and DTMF delivery",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "requires a data channel over WebRTC",
+      "assertionSource": "publishData reliable/lossy with topic, DataReceived identity, publishDtmf sequence"
+    },
+    {
+      "name": "unpublish and disconnect release media",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "requires WebRTC media and participant leave",
+      "assertionSource": "unpublish removes publication, media track ends, ParticipantDisconnected on the peer, room state disconnected"
+    },
+    {
+      "name": "token endpoint fetch caches and refreshes",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "the jitless Node runtime cannot run undici fetch (WebAssembly unavailable)",
+      "assertionSource": "TokenSource.endpoint fetch, cache hit (call counter unchanged), forced refresh, request body fields, JWT room/identity"
+    },
+    {
+      "name": "own-window screen share ended by source",
+      "required": false,
+      "scope": "electron",
+      "notApplicableReason": "requires Electron-OH window capture (getMediaSourceId + display media handler)",
+      "assertionSource": "own fixture window captured at window level, remote screen track decodes, closing the source fires TrackEvent.Ended and unpublishes"
+    }
+  ],
+  "sourceFiles": {
+    "demos/shared/cases-common.js": "__HASH_CASES__",
+    "demos/shared/electron-suite.js": "__HASH_SUITE__",
+    "demos/shared/electron-main.cjs": "__HASH_MAIN__",
+    "demos/shared/electron-preload.cjs": "__HASH_PRELOAD__",
+    "demos/shared/electron-index.html": "__HASH_INDEX__",
+    "demos/shared/node-suite.cjs": "__HASH_NODE_SUITE__"
+  },
+  "fixtureFiles": {
+    ".local/livekit/livekit.yaml": "__HASH_YAML__",
+    ".local/livekit/token_server.py": "__HASH_TOKEN__"
+  }
+}

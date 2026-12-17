@@ -1,0 +1,40 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH] Release identity for Electron-OH
+
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+-  "name": "livekit-client",
+-  "version": "2.26.3",
++  "name": "@ohos-ports-electron/livekit-client",
++  "version": "2.26.3-electron-oh.0",
+   "description": "JavaScript/TypeScript client SDK for LiveKit",
+   "main": "./dist/livekit-client.umd.js",
+   "unpkg": "./dist/livekit-client.umd.js",
+@@ -62,7 +62,11 @@
+       ]
+     }
+   },
+-  "repository": "git@github.com:livekit/client-sdk-js.git",
++  "repository": {
++    "type": "git",
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/livekit-client/2.26.3"
++  },
+   "author": "LiveKit <hello@livekit.io>",
+   "license": "Apache-2.0",
+   "dependencies": {
+@@ -159,5 +163,9 @@
+     "check:core": "node scripts/check-core-imports.mjs && node scripts/check-core-types.mjs",
+     "check:published-types": "node scripts/check-published-types.mjs",
+     "check:breaks": "sh scripts/check-breaks.sh"
+-  }
+-}
+\ No newline at end of file
++  },
++  "bugs": {
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
++  },
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/livekit-client/2.26.3"
++}

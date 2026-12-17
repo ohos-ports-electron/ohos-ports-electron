@@ -1,0 +1,12 @@
+{
+  "packageName": "@ohos-ports-electron/livekit-client",
+  "version": "2.26.3-electron-oh.0",
+  "distTag": "electron-oh",
+  "requiredDistTags": [
+    "latest",
+    "electron-oh"
+  ],
+  "catalogVersionField": "electron_oh_version",
+  "userInstruction": "\u5b8c\u6210\u9002\u914d\u3001Electron-OH 34/37/40 \u548c\u72ec\u7acb\u9e3f\u8499 Node \u771f\u673a\u9a8c\u8bc1\uff0c\u518d\u5b8c\u6210\u8d21\u732e\u5408\u5165\u3001npm \u53d1\u5e03\u3001latest \u548c electron-oh \u6807\u7b7e\u53ca\u7f51\u7ad9\u5c55\u793a\u6838\u9a8c\u3002",
+  "userInstructionSource": "2026-12-14 \u672c\u4f1a\u8bdd\u7528\u6237\u521d\u59cb\u8bf7\u6c42\uff0800-ohos-electron-port \u8c03\u7528\uff0cpublished_npm_url=https://www.npmjs.com/package/livekit-client\uff09"
+}
