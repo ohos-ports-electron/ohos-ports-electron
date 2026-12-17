@@ -1146,5 +1146,24 @@
       "ports/xterm-addon-image/0.10.0-beta.310/electron-oh/release-evidence.json",
       "ports/xterm-addon-image/0.10.0-beta.310/electron-oh/PACKAGE_README.md"
     ]
+  },
+  "@ohos-ports-electron/livekit-client": {
+    "version": "2.26.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 各两次冷启动，渲染进程 14/14；独立鸿蒙 Node 24.13.0（jitless）7/7，仅覆盖无 WebRTC 的公共能力。",
+    "main": null,
+    "main_note": "未单独验证 Electron 主进程；独立 Node 通过不代表主进程音视频可用。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "真实 LiveKit 信令、参与者生命周期、摄像头/麦克风发布订阅及 RTC 统计、数据与 DTMF、资源释放、令牌缓存和窗口共享。",
+    "evidence": [
+      "ports/livekit-client/2.26.3/electron-oh/release-evidence.json",
+      "ports/livekit-client/2.26.3/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-17"
   }
 }

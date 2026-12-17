@@ -56,7 +56,7 @@ jobs:
         with:
           name: livekit-client-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/bundle
-      - name: Ordinary npm ci and real host Dialog functional regression
+      - name: Ordinary npm ci and real host LiveKit functional regression
         run: python3 "$PORT/electron-oh/tools/release.py" host --bundle "$RUNNER_TEMP/bundle"
   publish:
     needs: [build, host-compatibility]
