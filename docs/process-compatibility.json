@@ -1165,5 +1165,24 @@
       "ports/livekit-client/2.26.3/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-17"
+  },
+  "@ohos-ports-electron/react-avatar": {
+    "version": "1.3.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已测 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release，各两次冷启动；按准确引擎指纹限定支持。",
+    "main": true,
+    "main_note": "Avatar 公共 API、图片加载/回退、错误源、delayMs、源切换与移除、asChild/根属性及 SSR 用例在主进程（jsdom 夹具）通过（7/7，两次冷启动）；独立鸿蒙 Node 24.13.0 也已验证。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "React DOM 组件，面向浏览器/渲染进程使用；本轮 Electron 真机证据为主进程 jsdom 夹具，未单独做沙箱渲染页真机验收。",
+    "evidence": [
+      "ports/react-avatar/1.3.4/electron-oh/release-evidence.json",
+      "ports/react-avatar/1.3.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-17"
   }
 }
