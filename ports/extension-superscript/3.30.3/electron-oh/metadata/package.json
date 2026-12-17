@@ -1,0 +1,45 @@
+{
+  "name": "@ohos-ports-electron/extension-superscript",
+  "version": "3.30.3-electron-oh.0",
+  "description": "superscript extension for tiptap (HarmonyOS PC / ohos-ports-electron port)",
+  "keywords": [
+    "tiptap",
+    "tiptap extension"
+  ],
+  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron",
+  "bugs": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/extension-superscript/3.30.3"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/ueberdosis"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "type": "module",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": {
+        "import": "./dist/index.d.ts",
+        "require": "./dist/index.d.cts"
+      },
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "peerDependencies": {
+    "@tiptap/core": "3.30.3",
+    "@tiptap/pm": "3.30.3"
+  }
+}

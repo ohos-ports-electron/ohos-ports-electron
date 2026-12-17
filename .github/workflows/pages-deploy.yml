@@ -25,8 +25,9 @@ on:
       - 'node-machine-id build and npm publish'
       - 'ffmpeg build and npm publish'
       - 'jsdom build and npm publish'
-      - 'react-dialog build and npm publish'
       - 'livekit-client build and npm publish'
+      - 'react-dialog build and npm publish'
+      - 'react-avatar build and npm publish'
       - 'vscode-ripgrep build and npm publish'
       - 'conf build and npm publish'
       - 'vscode-oniguruma build and npm publish'
@@ -61,6 +62,14 @@ on:
       - 'electron-builder build and npm publish'
       - 'sheetjs-npm-publisher build and npm publish'
       - 'starter-kit build and npm publish'
+      - 'tiptap-pm build and npm publish'
+      - 'tiptap-react build and npm publish'
+      - 'extension-typography build and npm publish'
+      - 'extension-superscript build and npm publish'
+      - 'extension-placeholder build and npm publish'
+      - 'extension-list build and npm publish'
+      - 'extension-link build and npm publish'
+      - 'extension-image build and npm publish'
     types: [completed]
   schedule:
     # 姣忓ぉ鍖椾含鏃堕棿鍑屾櫒 2:17锛圲TC 18:17锛夛紝瀹為檯杩愯鏃堕棿鐢?GitHub 璋冨害銆?

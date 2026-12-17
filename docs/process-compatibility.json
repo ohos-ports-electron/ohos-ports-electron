@@ -843,5 +843,308 @@
       "ports/react-dialog/1.3.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-14"
+  },
+  "@ohos-ports-electron/extension-image": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "纯 JS 的 Tiptap 图片扩展（发布 dist 由 esbuild 重建以修复 markdown 转义），面向 DOM/渲染进程使用；本轮在 Electron-OH 主进程场景完成真机验收，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/extension-image/3.30.3/electron-oh/release-evidence.json",
+      "ports/extension-image/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/extension-link": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "纯 JS 的 Tiptap 链接扩展（纯运行时，无源码改动），面向 DOM/渲染进程使用；本轮在 Electron-OH 主进程场景完成真机验收，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/extension-link/3.30.3/electron-oh/release-evidence.json",
+      "ports/extension-link/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/extension-list": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "纯 JS 的 Tiptap 列表扩展（纯运行时，无源码改动），面向 DOM/渲染进程使用；本轮在 Electron-OH 主进程场景完成真机验收，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/extension-list/3.30.3/electron-oh/release-evidence.json",
+      "ports/extension-list/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/extension-placeholder": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "纯 JS 的 Tiptap 占位符扩展（纯运行时，无源码改动），面向 DOM/渲染进程使用；本轮在 Electron-OH 主进程场景完成真机验收，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/extension-placeholder/3.30.3/electron-oh/release-evidence.json",
+      "ports/extension-placeholder/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/extension-superscript": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "纯 JS 的 Tiptap 上标扩展（纯运行时；仅有 Electron 目标，无独立 Node 目标），面向 DOM/渲染进程使用；本轮在 Electron-OH 主进程场景完成真机验收，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/extension-superscript/3.30.3/electron-oh/release-evidence.json",
+      "ports/extension-superscript/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/extension-typography": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "纯 JS 的 Tiptap 排版输入规则扩展（纯运行时，无源码改动），面向 DOM/渲染进程使用；本轮在 Electron-OH 主进程场景完成真机验收，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/extension-typography/3.30.3/electron-oh/release-evidence.json",
+      "ports/extension-typography/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/starter-kit": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "electron-oh 目标在真实 Chromium DOM 中运行 HTML 导出、视图 DOM、链接点击、键位映射与 Markdown 输入规则等场景并通过；主进程亦可使用。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/starter-kit/3.30.3/electron-oh/release-evidence.json",
+      "ports/starter-kit/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/tiptap-pm": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "ProseMirror 包装包；electron-oh 目标在真实 Chromium DOM 中运行 HTML 导出、视图 DOM、链接点击、键位映射与 Markdown 输入规则等场景并通过；主进程亦可使用。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/tiptap-pm/3.30.3/electron-oh/release-evidence.json",
+      "ports/tiptap-pm/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/tiptap-react": {
+    "version": "3.30.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "React 组件包；electron-oh 目标在真实 Chromium DOM 中运行 HTML 导出、视图 DOM、链接点击、键位映射与 Markdown 输入规则等场景并通过；主进程亦可使用。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/tiptap-react/3.30.3/electron-oh/release-evidence.json",
+      "ports/tiptap-react/3.30.3/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/typeorm": {
+    "version": "1.1.2-electron-oh.0",
+    "electron": [
+      "37",
+      "40"
+    ],
+    "electron_note": "37.2.0 / 40.0.1 主进程真机通过；34 属 engines 边界（内嵌 Node 20.18.1 < ^20.19.0，ESM-only 运行时依赖，实测 ERR_REQUIRE_ESM），不列入支持。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "Node ORM，依赖原生驱动（better-sqlite3）与文件系统；沙箱渲染页面应通过主进程数据库接口使用，不直接装载。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/typeorm/1.1.2/electron-oh/release-evidence.json",
+      "ports/typeorm/1.1.2/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/urllib": {
+    "version": "4.9.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "基于 undici 的 Node HTTP 客户端（依赖层注入纯 JS JsParser 以适配 Wasm-less 主机）；沙箱渲染页面应通过主进程 IPC 发起请求。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/urllib/4.9.0/electron-oh/release-evidence.json",
+      "ports/urllib/4.9.0/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/vscode-languageserver": {
+    "version": "11.0.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "包内含 lib/browser 入口，但本轮仅验证 Node/main 侧；浏览器/渲染层入口未单独做真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/vscode-languageserver/11.0.0/electron-oh/release-evidence.json",
+      "ports/vscode-languageserver/11.0.0/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/vue": {
+    "version": "3.5.45-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "14 个真实 Chromium/ArkWeb DOM 渲染用例（createApp 挂载、nodeOps 与 patchClass/Style/Events/Props/Attrs、v-model/v-on/v-show、useCssModule/useCssVars、customElement、响应式）在 Electron-OH 渲染层通过；主进程亦可使用。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/vue/3.5.45/electron-oh/release-evidence.json",
+      "ports/vue/3.5.45/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/windows-registry": {
+    "version": "1.3.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "Windows 专用原生模块；非 win32 平台不加载 addon，鸿蒙上按上游非 Windows 契约快速抛错，主进程使用。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/windows-registry/1.3.0/electron-oh/release-evidence.json",
+      "ports/windows-registry/1.3.0/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/xterm-addon-clipboard": {
+    "version": "0.2.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "默认 BrowserClipboardProvider 使用浏览器 Clipboard API，面向渲染进程；本轮真机用例使用注入的内存 IClipboardProvider，未单独做沙箱渲染页真机验收。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/xterm-addon-clipboard/0.2.0/electron-oh/release-evidence.json",
+      "ports/xterm-addon-clipboard/0.2.0/electron-oh/PACKAGE_README.md"
+    ]
+  },
+  "@ohos-ports-electron/xterm-addon-image": {
+    "version": "0.10.0-beta.310-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "仅列已有成功验收记录的 Electron 主版本；具体小版本、宿主条件与功能边界见包的 release-evidence 和接入说明。",
+    "main": true,
+    "main_note": "同一发行候选包已有 Electron 主进程真机验收记录；Electron 版本及宿主接入条件见证据。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "Kitty/IIP-PNG 渲染在 Electron 渲染层通过；Wasm-less 主机回退纯 JS 解码，像素哈希与 wasm 路径一致。",
+    "reviewed_at": "2026-12-16",
+    "evidence": [
+      "ports/xterm-addon-image/0.10.0-beta.310/electron-oh/release-evidence.json",
+      "ports/xterm-addon-image/0.10.0-beta.310/electron-oh/PACKAGE_README.md"
+    ]
   }
 }

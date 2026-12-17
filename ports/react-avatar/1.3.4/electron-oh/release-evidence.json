@@ -1,0 +1,127 @@
+{
+  "status": "ready",
+  "candidateSha256": "b8efc1c0a1541fe44faae2cf653c1089b8baaa9288f4a2184d1e1bce1da0a7b8",
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/react-avatar-1.3.4-electron-oh.0-evidence/react-avatar-1.3.4-electron-oh.0-device-evidence.tar.gz?v=969aa932a0026092a30ebbff8e0fea876764f87e1fea2401d0176eae7e8ea69d",
+    "sha256": "969aa932a0026092a30ebbff8e0fea876764f87e1fea2401d0176eae7e8ea69d"
+  },
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "ab2462a7e78b9e9f702a5810c5a0604e2bdf3babe65e0c0e17873c38a0acf29f",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.13.0"
+        },
+        "pids": [
+          57436,
+          58381
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "eb05191a95c770baa55dfed5404ff9200762ab57f8504f14c77de6e9be5de9f7",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.13.0"
+        },
+        "pids": [
+          49725,
+          50403
+        ],
+        "engineSha256": null
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "196bed9174b44528b7249ecb5d123395024ff959ee816a2f8cf4c3ff375ca6f5",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          64866,
+          2076
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "0dc1522fc16541d9b80c22b031197f32ca716323a94255cda9d5424eaa7e799c",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          34313,
+          39635
+        ],
+        "engineSha256": null
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "092e234de7297a17038f0cbcece88bf177f3546d25ae1ebd817d8fdc9ebfa8c2",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          7084,
+          10619
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "c12dda399431d077650c0465f762bd3eaf30ac394814389d4a72d41cf4d8c886",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          36002,
+          40941
+        ],
+        "engineSha256": null
+      }
+    },
+    "electron40": {
+      "baseline": {
+        "reportSha256": "a82b744a18325266fec1310414ea6b884c1576d1a25ae9484679be6cba4cc270",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.11.1",
+          "electron": "v40.0.1-release",
+          "chrome": "144.0.7559.76"
+        },
+        "pids": [
+          15122,
+          18315
+        ],
+        "engineSha256": null
+      },
+      "candidate": {
+        "reportSha256": "97a0d06bab1e955be6d7bc31cdc72b39d64ef81539ca875743b86562c6b11fa8",
+        "status": "passed",
+        "reportedVersions": {
+          "node": "24.11.1",
+          "electron": "v40.0.1-release",
+          "chrome": "144.0.7559.76"
+        },
+        "pids": [
+          37687,
+          42611
+        ],
+        "engineSha256": null
+      }
+    }
+  },
+  "blockers": []
+}

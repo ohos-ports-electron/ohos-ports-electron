@@ -1,0 +1,21 @@
+{
+  "LICENSE.md": "c96e5ecb55ac593157ad1d21d1f44a611187f494a0f04c235a1ae692c88d6ba9",
+  "README.md": "92e78819fe04959c8334b6171fd5a92603dbc6e1e8df9c78545d9d714c7997ab",
+  "dist/index.cjs": "c1959dfc3b62fd6b15f5fa5921c27adf0cbd4ad9fd21740b192f82168c470f15",
+  "dist/index.cjs.map": "4e00897064efafa8b91d8f23aa9ee023a5c686f229f14e5e092142edfdd3e4b2",
+  "dist/index.d.cts": "0c93e7e1f8f7ca42961759b63b98b5335e13c64ff06f8fae676e7bd6d41a06dc",
+  "dist/index.d.cts.map": "39c10f027763e0f9848ee712b1ea8aa90ebd1413ebdbc52f4250327b4222b69e",
+  "dist/index.d.ts": "1c184349ce416d2d101efb05debe3ddcc4dc4ca35d93dd24954ec2d71259c9ca",
+  "dist/index.d.ts.map": "83f7531554bbc89506ab9e2eba2b0b191b795ecbaf972fd906d5012496238019",
+  "dist/index.js": "d12456986463f4abf4c08204bde2ec9bc322a008dbb5600b50f417fadf33bff4",
+  "dist/index.js.map": "a82a320088d48dd659e44af7ca1cca908f1b0d9c4932e8f73d11fa391fa09a12",
+  "package.json": "938251a261e219e9e3493fd5c673e5a600a3c6ce4f8067a488f8482da05266f8",
+  "src/helpers/autolink.ts": "9f101ce56ca2f5b79fc814fcf26ec119dafa5c1ef2a0556b9ec43e3efb8ebc9a",
+  "src/helpers/clickHandler.ts": "a7522dbb54bf6ab8685e75efb987798880ec12a9c3b4ed668862528386c606f1",
+  "src/helpers/markdownLink.ts": "01ffcb8183b83677297440ad90e3b2577ea1a86f3719aaae3198bf35df5d0cd1",
+  "src/helpers/pasteHandler.ts": "6819234e5349c10022e3982305b162f8b65fb1e2d9e85951208c71a80acc03d5",
+  "src/helpers/unlinkTrailingWhitespace.ts": "e6c1d6323e12bffd435534ca452f9d9224bab75ca3521b210f30c09b322a1bad",
+  "src/helpers/whitespace.ts": "cfa87cb5cf8ee3e8dbc80affbb606588d37a7ec190f65a675a8d50192c41147b",
+  "src/index.ts": "eb216d8fdf835dcb6eee3e3815dcf0dd51a5ff8204f14fa54c010d91bb0add60",
+  "src/link.ts": "ced80ad1962d0c774627b3ab79b15e305494fe3297a90d5971078fd5acb147cf"
+}

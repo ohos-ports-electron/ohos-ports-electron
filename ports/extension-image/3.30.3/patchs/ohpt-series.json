@@ -1,0 +1,6 @@
+{
+  "base": "",
+  "generated": [],
+  "files": [],
+  "note": "Source-built esbuild dist from upstream src (5/5 on device); the published npm 3.30.3 vp-pack dist omits the markdown title escaping in renderMarkdown and fails CASE-03 on Harmony."
+}

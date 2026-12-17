@@ -297,3 +297,10 @@ maintainer's browser-authenticated upload; later runs use OIDC. See
 ## FFmpeg installer
 
 [ffmpeg/1.1.0](../ports/ffmpeg/1.1.0/README.md) is an explicit single-package channel exception: maintain `latest` and `electron-oh`, as recorded in its channel-override.json. The `ffmpeg-electron-oh.yml` workflow replays a hash-locked native archive, validates archived standalone Node and Electron-OH 34/37/40 device evidence, then runs real host FFmpeg regressions under the measured Node versions. Host jobs do not perform fresh device tests. The publish job is restricted to this repository's main push and `npm-publish` environment. Configure npm Trusted Publishing for this workflow with direct publish and independent dist-tag permissions before new OIDC releases. This release also permits the user's existing local npm authentication; that path does not validate OIDC upload authority. Same-byte existing versions are verified and never uploaded again.
+
+
+## react-avatar
+
+`react-avatar-electron-oh.yml` builds `@ohos-ports-electron/react-avatar@1.3.4-electron-oh.0` once from the locked upstream tarball (pure-JS, zero functional patch; only npm identity/repository metadata and README are rewritten), then replays the 17-file inventory and runs the host Avatar suite on the measured Node versions. The archived device evidence must cover standalone OpenHarmony Node 24.13.0 and Electron-OH 34/37/40, two cold starts each, bound to the same candidate. Host CI is not fresh device execution.
+
+Only trusted main pushes enter npm-publish. The package-specific Trusted Publisher must name repository ohos-ports-electron/ohos-ports-electron, workflow react-avatar-electron-oh.yml and environment npm-publish, with independent direct publish and dist-tag permissions. Hosted Node 24.20.0 / npm 12.2.1 uploads the same frozen tgz using beta, authenticates latest/beta writes and verifies public bytes. Until the four-target device evidence exists, `release-evidence.json` stays blocked and the build job fails closed. Existing newer tags are never rolled back. PR/fork/manual builds cannot publish. See [the port](../ports/react-avatar/1.3.4/README.md).
