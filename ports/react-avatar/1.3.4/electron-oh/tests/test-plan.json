@@ -1,0 +1,54 @@
+{
+  "library": "@radix-ui/react-avatar",
+  "candidate": "@ohos-ports-electron/react-avatar",
+  "description": "Avatar public-API suite. Host CI runs the jsdom fixture cases; HarmonyOS device evidence for Electron-OH 34/37/40 and standalone Node is still required before publication.",
+  "fixture": "@ohos-ports-electron/jsdom@31.3.0-electron-oh.0 (verified port) as DOM fixture",
+  "cases": [
+    {
+      "name": "package loads public API",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "public exports Root/Image/Fallback and aliases Avatar/AvatarImage/AvatarFallback"
+    },
+    {
+      "name": "image loads and fallback hides",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "fallback visible before load; img with alt after load; onLoadingStatusChange loaded; no idle"
+    },
+    {
+      "name": "missing source shows fallback and error",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "empty src renders no img, keeps fallback and reports error"
+    },
+    {
+      "name": "fallback delayMs",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "fallback absent before delay and present after delay"
+    },
+    {
+      "name": "source change and removal",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "old image disappears on src change; new src loads; removing image restores fallback"
+    },
+    {
+      "name": "root props and asChild",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "root span forwards className/style/onClick; asChild host is article; fallback renders"
+    },
+    {
+      "name": "SSR render",
+      "required": true,
+      "scope": "all",
+      "assertionSource": "renderToString emits root span and fallback without img"
+    }
+  ],
+  "sourceFiles": {
+    "port/electron-oh/tests/host.cjs": "c6d266f9fe5dbb50b1708c57d83e63d3fb85eb445ee6fe71186d1cf6b4ac3419",
+    "port/electron-oh/tests/package-lock.json": "dc553a05179629906727d62fb026643ae888a8e7af3b81ee0539fe59bc1d55f4"
+  }
+}

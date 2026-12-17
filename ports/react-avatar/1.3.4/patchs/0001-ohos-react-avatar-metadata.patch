@@ -1,0 +1,30 @@
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+-  "name": "@radix-ui/react-avatar",
+-  "version": "1.3.4",
++  "name": "@ohos-ports-electron/react-avatar",
++  "version": "1.3.4-electron-oh.0",
+   "license": "MIT",
+   "source": "./src/index.ts",
+   "main": "./dist/index.js",
+@@ -44,14 +44,14 @@
+       "optional": true
+     }
+   },
+-  "homepage": "https://radix-ui.com/primitives",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/react-avatar/1.3.4",
+   "repository": {
+     "type": "git",
+-    "url": "git+https://github.com/radix-ui/primitives.git",
+-    "directory": "packages/react/avatar"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/react-avatar/1.3.4"
+   },
+   "bugs": {
+-    "url": "https://github.com/radix-ui/primitives/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "scripts": {
+     "lint": "oxlint --max-warnings 0 src",
