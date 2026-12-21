@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "undici",
+    "version": "8.14.1",
+    "url": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+    "sha256": "9819815615cee4bb63cdab40ae6cc46b5956970c001ba6b27670338de42c1979",
+    "integrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+    "note": "Registry tarball; patch 0001 adds a WASM-free JsParser for OpenHarmony and selects it when process.platform is openharmony/ohos under --jitless."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/undici",
+    "version": "8.14.1-electron-oh.0",
+    "sha256": "020164f78b5f2627fc68a0333dda20b320cb0e47890a5d804e2de491d7cd6e16",
+    "integrity": "sha512-AP5aqJHlgYXmkT42fXEp23PPziI85eBKoA+jNeJpMw621Oiddy824PvEO1gpw2nqF/NnYn5fLSWnblMI3mIesQ==",
+    "archiveUrl": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/undici/8.14.1"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
