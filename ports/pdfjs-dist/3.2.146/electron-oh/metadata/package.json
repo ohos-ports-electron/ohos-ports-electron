@@ -1,0 +1,39 @@
+{
+  "name": "@ohos-ports-electron/pdfjs-dist",
+  "version": "3.2.146-electron-oh.0",
+  "main": "build/pdf.js",
+  "types": "types/src/pdf.d.ts",
+  "description": "Generic build of Mozilla's PDF.js library. (Electron-OH / OpenHarmony port)",
+  "keywords": [
+    "Mozilla",
+    "pdf",
+    "pdf.js"
+  ],
+  "homepage": "http://mozilla.github.io/pdf.js/",
+  "bugs": "https://github.com/mozilla/pdf.js/issues",
+  "license": "Apache-2.0",
+  "optionalDependencies": {
+    "canvas": "^2.11.0"
+  },
+  "dependencies": {
+    "web-streams-polyfill": "^3.2.1"
+  },
+  "browser": {
+    "canvas": false,
+    "fs": false,
+    "http": false,
+    "https": false,
+    "url": false,
+    "zlib": false
+  },
+  "format": "amd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/pdfjs-dist/3.2.146"
+  },
+  "openharmony": {
+    "upstream": "pdfjs-dist@3.2.146",
+    "adaptation": "Zero-patch pure-runtime port. build/pdf.js + build/pdf.worker.js ship unchanged; the port republishes the upstream npm tarball under the @ohos-ports-electron scope."
+  }
+}

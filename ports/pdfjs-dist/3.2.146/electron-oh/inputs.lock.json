@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "pdfjs-dist",
+    "version": "3.2.146",
+    "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-3.2.146.tgz",
+    "sha256": "6d4f6b04f399aee15b8f08a30b65394c79b115d6a6da564ac16f65f221d7f00c",
+    "integrity": "sha512-wy1OB/v75usRD1LqgxBUWC+ZOiKTmG5J8c2z9XVFrVSSWiVbSuseNojmvFa/TT0pYtcFmkL4zn6KaxvqfPYMRg==",
+    "note": "Registry tarball https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-3.2.146.tgz. The candidate republishes the same build/pdf.js and build/pdf.worker.js bytes under the @ohos-ports-electron scope with zero source patches."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/pdfjs-dist",
+    "version": "3.2.146-electron-oh.0",
+    "sha256": "16c51be5a2594de933e87c9a62be6c0b69b3d810fe9b749746ba977d9cfef33d",
+    "integrity": "sha512-XQMPWlK6zHqDK2qFeFmBzjHs74BMVfwOamW36QZ7R7Hwf2acjqFaOxz3usCBrshaNfy+tvS0PZhC6YdEFtIvyQ==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/pdfjs-dist/3.2.146"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
