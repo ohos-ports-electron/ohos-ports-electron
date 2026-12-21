@@ -5,12 +5,9 @@ import base64
 import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import shutil
-import subprocess
 import tarfile
-import tempfile
 import urllib.request
 
 PORT = Path(__file__).resolve().parents[2]
@@ -21,6 +18,17 @@ METADATA = PORT / 'electron-oh/metadata/package.json'
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def delivery_files(stage):
+    package = stage / 'package'
+    files = {}
+    for name in ('LICENCE_MIT', 'README.md', 'package.json'):
+        files[name] = (package / name).read_bytes()
+    for path in sorted((package / 'src').rglob('*')):
+        if path.is_file():
+            files[path.relative_to(package).as_posix()] = path.read_bytes()
+    return files
 
 
 def main():
@@ -44,38 +52,40 @@ def main():
     with tarfile.open(fileobj=io.BytesIO(baseline)) as archive:
         names = archive.getnames()
         assert len(names) == len(set(names)), 'duplicate baseline entries'
-        for m in archive.getmembers():
-            assert m.isfile() or m.isdir(), 'baseline link/special entry'
-            assert m.name == 'package' or m.name.startswith('package/'), 'baseline entry outside package/'
-            assert '..' not in Path(m.name).parts, 'unsafe baseline entry'
+        for member in archive.getmembers():
+            assert member.isfile() or member.isdir(), 'baseline link/special entry'
+            assert member.name == 'package' or member.name.startswith('package/'), 'baseline entry outside package/'
+            assert '..' not in Path(member.name).parts, 'unsafe baseline entry'
         for member in archive.getmembers():
             if member.name in ('package/README.md', 'package/LICENCE_MIT') or member.name.startswith('package/src/'):
                 archive.extract(member, stage, filter='data')
     shutil.copy2(METADATA, stage / 'package/package.json')
-    for name in ('LICENCE_MIT', 'README.md'):
-        assert (stage / 'package' / name).is_file(), f'missing {name}'
-    npm = shutil.which('npm') or shutil.which('npm.cmd') or 'npm'
-    result = subprocess.run([npm, 'pack', '--ignore-scripts', '--json', '--pack-destination', str(out)],
-                            cwd=stage / 'package', check=True, capture_output=True, text=True, encoding='utf-8')
-    row = json.loads(result.stdout)[-1]
-    tgz = out / row['filename']
+    files = delivery_files(stage)
+    metadata = json.loads(files['package.json'].decode('utf-8'))
+    assert metadata['name'] == lock['candidate']['name'], 'wrong target name'
+    assert metadata['version'] == lock['candidate']['version'], 'wrong target version'
+    expected = json.loads(INVENTORY.read_text(encoding='utf-8'))
+    assert {name: sha(data) for name, data in files.items()} == expected, 'candidate file inventory mismatch'
+
     candidate = out / 'candidate.tgz'
-    os.replace(tgz, candidate)
+    with tarfile.open(candidate, 'w:gz', format=tarfile.PAX_FORMAT) as archive:
+        for name in sorted(files):
+            data = files[name]
+            info = tarfile.TarInfo('package/' + name)
+            info.size = len(data)
+            info.mode = 0o644
+            info.mtime = 0
+            info.uid = info.gid = 0
+            info.uname = info.gname = ''
+            archive.addfile(info, io.BytesIO(data))
     data = candidate.read_bytes()
-    files = {}
-    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
-        names = archive.getnames()
-        assert len(names) == len(set(names)), 'duplicate candidate entries'
-        for m in archive.getmembers():
-            assert m.isfile() and m.name.startswith('package/') and '..' not in Path(m.name).parts, 'unsafe candidate entry'
-            files[m.name[8:]] = hashlib.sha256(archive.extractfile(m).read()).hexdigest()
-    meta = json.loads((stage / 'package/package.json').read_text(encoding='utf-8'))
-    assert meta['name'] == lock['candidate']['name'] and meta['version'] == lock['candidate']['version'], 'wrong target identity'
-    assert files == json.loads(INVENTORY.read_text(encoding='utf-8')), 'candidate file inventory mismatch'
     manifest = {
-        'name': meta['name'], 'version': meta['version'], 'sha256': sha(data),
+        'name': metadata['name'],
+        'version': metadata['version'],
+        'sha256': sha(data),
         'integrity': 'sha512-' + base64.b64encode(hashlib.sha512(data).digest()).decode(),
-        'baselineSha256': sha(baseline), 'files': files,
+        'baselineSha256': sha(baseline),
+        'files': expected,
     }
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     shutil.rmtree(stage, ignore_errors=True)
