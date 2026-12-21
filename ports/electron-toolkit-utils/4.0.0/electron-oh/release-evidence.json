@@ -1,0 +1,30 @@
+{
+  "candidateSha256": "d92f34e81f7bafc36bf7b0940456f2357ebd7b00aa8020fc5afc2e496a4e7685",
+  "note": "Electron-only. Full signed HAPs/logs/reports remain in E:\\p\\etk-utils and are bound by handoff.json.",
+  "version": "4.0.0-electron-oh.0",
+  "package": "@ohos-ports-electron/electron-toolkit-utils",
+  "baseline": "not-run",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109"
+  },
+  "targets": {
+    "electron34": {
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b"
+    },
+    "electron40": {
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f"
+    },
+    "electron37": {
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541"
+    }
+  },
+  "status": "ready",
+  "schemaVersion": 1
+}

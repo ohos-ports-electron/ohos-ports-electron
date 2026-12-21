@@ -1,0 +1,41 @@
+{
+  "name": "@ohos-ports-electron/electron-toolkit-utils",
+  "version": "4.0.0-electron-oh.0",
+  "description": "Utils for Electron main process. (Electron-OH / OpenHarmony port)",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "author": "Alex Wei<https://github.com/alex8088>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/electron-toolkit-utils/4.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/alex8088/electron-toolkit/issues"
+  },
+  "homepage": "https://github.com/alex8088/electron-toolkit/tree/master/packages/utils#readme",
+  "keywords": [
+    "electron",
+    "toolkit",
+    "main process"
+  ],
+  "peerDependencies": {
+    "electron": ">=13.0.0"
+  },
+  "openharmony": {
+    "upstream": "@electron-toolkit/utils@4.0.0",
+    "adaptation": "Electron-only: rollup dist bundled byte-identically; public API unchanged."
+  }
+}

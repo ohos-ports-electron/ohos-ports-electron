@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@electron-toolkit/utils",
+    "version": "4.0.0",
+    "url": "https://registry.npmjs.org/@electron-toolkit/utils/-/utils-4.0.0.tgz",
+    "sha256": "166aff01e712e249011bd8f02ba07b7985ebb933774b1ef4264e942ca44193a6",
+    "integrity": "sha512-qXSntwEzluSzKl4z5yFNBknmPGjPa3zFhE4mp9+h0cgokY5ornAeP+CJQDBhKsL1S58aOQfcwkD3NwLZCl+64g==",
+    "note": "Registry dist is rebuilt with the locked rollup version; delivery uses the rebuilt dist."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/electron-toolkit-utils",
+    "version": "4.0.0-electron-oh.0",
+    "sha256": "d92f34e81f7bafc36bf7b0940456f2357ebd7b00aa8020fc5afc2e496a4e7685",
+    "integrity": "sha512-Qm8ucMkPFMqyQTHA2qdxsUFLo7gtxnhgbShuRwtfEtz97BilhK1LUFjrS9C+bj70K/VSLrMVNhECKPh46g/Tqg==",
+    "archiveUrl": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/electron-toolkit-utils/4.0.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
