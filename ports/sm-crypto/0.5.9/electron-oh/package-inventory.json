@@ -1,0 +1,14 @@
+{
+  "LICENCE_MIT": "eb1207133ce0138b50f8e81810e9db94c6257fd9d218fbc4bc0cc6cfc9155c68",
+  "README.md": "b6d2adf4dd29e89f654988dc8f11354b9968dc2e7f939908cf14fed6fdfc6073",
+  "package.json": "b01e3541d2b9e22f4ccddf94a1a76b9ca3c207da090d0de4f871815dd58c2056",
+  "src/index.js": "4dc400d6eadd0f3c6c4309aca62c776ac14f222a24c4c99f9ec461b8547148dc",
+  "src/sm2/asn1.js": "4241e3f8ce25cf4b661425e72fa6ecc3beea2529e26927e8abb352f602082ea0",
+  "src/sm2/ec.js": "8a47bc2b5aafb3fb6c7b8b39be0e8768aec55eefe345fbab47c8a6055c328418",
+  "src/sm2/index.js": "035bee52fb128b2c31840b49d78f857bb5bab4442c8bdee4f33ac34349e7088d",
+  "src/sm2/rng.js": "00c39f87ff00aaabe3d7e8aa5b40f603e06a85d401ee11624db87ae8d97350f7",
+  "src/sm2/sm3.js": "ce5561fd9e91ee91be4e90d3cb3f0d58fbf5a7f37dfe11b39df0d67033943e67",
+  "src/sm2/utils.js": "343e503ec7e46c1702154cdeb0896596800981f14bde3b07c5caf13a324f2d2b",
+  "src/sm3/index.js": "f5c470298aa008f04ac98a7d33acb4768d69deffa51daf9d4904901e74249938",
+  "src/sm4/index.js": "b157752d42005b863c75b554a4cec22128ea4824d4c6e754e101c1a8da3e9357"
+}

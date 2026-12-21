@@ -1,0 +1,31 @@
+{
+    "name":  "@ohos-ports-electron/sm-crypto",
+    "version":  "0.5.9-electron-oh.0",
+    "description":  "sm-crypto (Electron-OH / OpenHarmony port)",
+    "main":  "src/index.js",
+    "keywords":  [
+                     "sm",
+                     "js",
+                     "crypto",
+                     "electron-oh",
+                     "openharmony"
+                 ],
+    "author":  "june_01",
+    "license":  "MIT",
+    "dependencies":  {
+                         "jsbn":  "^1.1.0"
+                     },
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+                       "directory":  "ports/sm-crypto/0.5.9"
+                   },
+    "files":  [
+                  "src",
+                  "LICENCE_MIT",
+                  "README.md"
+              ],
+    "engines":  {
+                    "node":  "\u003e=18"
+                }
+}
