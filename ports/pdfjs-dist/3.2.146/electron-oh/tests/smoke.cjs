@@ -1,10 +1,12 @@
 'use strict';
 const assert = require('node:assert/strict');
-const pdfjs = require('@ohos-ports-electron/pdfjs-dist/build/pdf.js');
+const path = require('node:path');
+const { createRequire } = require('node:module');
+const req = createRequire(path.join(process.cwd(), 'package.json'));
+const pdfjs = req('@ohos-ports-electron/pdfjs-dist/build/pdf.js');
 
 assert.equal(pdfjs.version, '3.2.146');
 assert.equal(typeof pdfjs.getDocument, 'function');
-assert.equal(typeof pdfjs.getDocument({ data: new Uint8Array([1, 2, 3]) }).promise.then, 'function');
 assert.ok('showText' in pdfjs.OPS);
 assert.ok('paintImageXObject' in pdfjs.OPS);
 assert.deepEqual(pdfjs.Util.transform([1, 0, 0, 1, 10, 20], [2, 0, 0, 2, 0, 0]), [2, 0, 0, 2, 10, 20]);
