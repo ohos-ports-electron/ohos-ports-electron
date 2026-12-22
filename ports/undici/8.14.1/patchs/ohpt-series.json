@@ -1,0 +1,22 @@
+{
+  "sourceHash": "b12c5557b9e4a2e55eebc3452b1b0288677c0fa097f2be24f47891c08b7c1e19",
+  "generated": [],
+  "inputs": [
+    "build/node-demo-recipe.json",
+    "build/package-plan-electron.json",
+    "build/package-plan.json"
+  ],
+  "inputHash": "ed72430b77b991e1d3fb93f4a89e8cb081ac6750978a084538c16492cd001130",
+  "base": "68fb086096eab0ead398390c1f70c73814fed905",
+  "files": [
+    "patches/0001-ohos-wasm-free-http1-parser.patch"
+  ],
+  "patches": [
+    {
+      "file": "patches/0001-ohos-wasm-free-http1-parser.patch",
+      "name": "wasm-free-http1-parser",
+      "purpose": "WebAssembly 缺失时（node --jitless / Electron --js-flags=--jitless）用纯 JS 的 HTTP/1.x 响应解析后端替代 llhttp/Milo wasm 载荷，保留 wasm 路径为默认分支",
+      "sha256": "3cfb394d671a58ab206ea7340ee0dd126f34beacf65e75820241cf141b7a07d1"
+    }
+  ]
+}
