@@ -1278,5 +1278,24 @@
       "ports/pdf-to-printer/5.8.1/README.md"
     ],
     "reviewed_at": "2026-12-22"
+  },
+  "@ohos-ports-electron/xlsx":   {
+    "version": "0.20.3-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成真机验收；具体小版本、宿主条件与功能边界见 release-evidence 与 PACKAGE_README。",
+    "main": true,
+    "main_note": "SheetJS 读写、格式转换、文本/HTML/CSV 渲染、公式导出、代码页解码、流式输出与 CFB 容器操作已在 Electron 主进程与独立 OpenHarmony Node 24.13.0 真机验证（Node 14/14，Electron 各 15/15，均两次冷启动）。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "CASE-15 DOM 表格导入在真实 Electron-OH 沙箱渲染进程通过；随包浏览器构建 dist/xlsx.full.min.js 可直接在渲染层加载，主进程亦可使用。",
+    "evidence": [
+      "ports/xlsx/0.20.3/electron-oh/release-evidence.json",
+      "ports/xlsx/0.20.3/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-22"
   }
 }
