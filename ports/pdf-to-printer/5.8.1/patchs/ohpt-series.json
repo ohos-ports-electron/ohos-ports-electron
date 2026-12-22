@@ -1,0 +1,52 @@
+{
+  "sourceHash": "a22959c2f4ab01f9adcc6e8976d09489dcf4604fb5685f1f69aa214f6e8da997",
+  "generated": [],
+  "inputs": [
+    "source/build-ohos-print-bridge.mjs",
+    "source/native/napi-print-bridge/bridge.c",
+    "source/package-lock.json",
+    "source/package.json",
+    "source/tsconfig.declarations.json",
+    "source/tsconfig.json",
+    "source/webpack.production.config.js"
+  ],
+  "inputHash": "20699a31cedfe25d1d5539f3cc17e0e976f29d5dbeb4b433cc51623d10666932",
+  "base": "2bb0fcb91c856466551fbba5fcbbb7b45dbd7426",
+  "files": [
+    "patches/0001-ohos-platform-guard.patch",
+    "patches/0002-ohos-print-napi-bridge.patch",
+    "patches/0003-ohos-print-backend.patch",
+    {
+      "file": "patches/0004-ohos-release-identity.patch",
+      "name": "release-identity",
+      "purpose": "发布身份（@ohos-ports-electron/pdf-to-printer@5.8.1-electron-oh.0、仓库目录、openharmony 说明）；仅改写 package.json，不改变 dist 字节",
+      "sha256": "e3115f61d40bd87fc522c90212d114adce102ca8111c834c18b3c540770d41b4"
+    },
+    {
+      "file": "patches/0005-ohos-platform-ohos-alias.patch",
+      "name": "ohos-platform-alias",
+      "purpose": "Electron-OH 40 自报 process.platform=\"ohos\"；把 \"ohos\" 与 \"openharmony\" 一并视为 OpenHarmony 放行，避免 40 目标回退为 Operating System not supported",
+      "sha256": "d3231d23361ef82224beedfe8c187795abf0dc0d26c13e42393942e10323b11d"
+    }
+  ],
+  "patches": [
+    {
+      "file": "patches/0001-ohos-platform-guard.patch",
+      "name": "platform-guard",
+      "purpose": "OpenHarmony 放行平台守卫（保留原 win32 判断，新增独立鸿蒙分支）",
+      "sha256": "c89cb905ab07a6a711d0821afe2130fd2456307f129f7c2f027ac8966d7dd741"
+    },
+    {
+      "file": "patches/0002-ohos-print-napi-bridge.patch",
+      "name": "print-napi-bridge",
+      "purpose": "新增 OpenHarmony Print Kit 同步 N-API 桥与构建入口（bridge.c、按宿主分离 .node 输出的 build-ohos-print-bridge.mjs、声明配置、webpack 平台条件、沙箱 libs 桥加载器）",
+      "sha256": "90094e0d434617bbbb1cf97acaf99a77463290771d9ed0284c5f52fe644d6b1d"
+    },
+    {
+      "file": "patches/0003-ohos-print-backend.patch",
+      "name": "print-backend",
+      "purpose": "print/getPrinters/getDefaultPrinter 接入 OpenHarmony 分支（fd 下发、名称解析、降级选项与 printDialog 可定位拒绝）",
+      "sha256": "92a4d5292a87da3c94de0859ba3ebdd89c1cbcd89bf33a34142ec5806ea843d3"
+    }
+  ]
+}

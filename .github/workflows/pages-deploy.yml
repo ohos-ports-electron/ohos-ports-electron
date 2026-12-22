@@ -74,6 +74,7 @@ on:
       - 'undici build and npm publish'
       - 'electron-toolkit-utils build and npm publish'
       - 'pdfjs-dist build and npm publish'
+      - 'pdf-to-printer build and npm publish'
     types: [completed]
   schedule:
     # 姣忓ぉ鍖椾含鏃堕棿鍑屾櫒 2:17锛圲TC 18:17锛夛紝瀹為檯杩愯鏃堕棿鐢?GitHub 璋冨害銆?

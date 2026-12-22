@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "pdf-to-printer",
+    "version": "5.8.1",
+    "url": "https://registry.npmjs.org/pdf-to-printer/-/pdf-to-printer-5.8.1.tgz",
+    "sha256": "eb3993417e0dd3fab7fb383af49e2e943ba9dbffb9a3cb17f79b1420e4f13dc4",
+    "integrity": "sha512-bVMrGbBiVw8G/z0b28DhMguoJa8rqbVcbfLtpQzGUJ7eaq188JA2AxsFeuFQwWxAvMCa1Hyh8vXc2QybQVrPrw==",
+    "note": "Registry tarball (13 files). Baseline is win32-only: it shells out to SumatraPDF.exe and PowerShell.exe, so OpenHarmony support is added entirely by patchs/0001..0005."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/pdf-to-printer",
+    "version": "5.8.1-electron-oh.0",
+    "sha256": "ed4c041b1996655d8c4d8f8ab2fdb490d992acc23af5875924ea384719a33682",
+    "integrity": "sha512-ogWeqVOQY+jzlk+tr2kMzI/HCPx8MHE1/HCQ2oyXX67e8kMvlrPkmbE9GOPUICzgTvPr1kY5c34AQsYNEi0rVA==",
+    "archiveUrl": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/pdf-to-printer/5.8.1"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

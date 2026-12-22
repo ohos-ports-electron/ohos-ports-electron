@@ -1,0 +1,19 @@
+diff --git a/src/utils/platform.ts b/src/utils/platform.ts
+index 914de024f5d408eec088f3d1b6dabc3b10f32698..b7c1e0f0a1f6d9c2a3b4e5f60718293a4b5c6d7e 100644
+--- a/src/utils/platform.ts
++++ b/src/utils/platform.ts
+@@ -1,7 +1,11 @@
+ import os from "os";
+ 
+-// process.platform reports "openharmony" on OpenHarmony PC. The @types/node
+-// Platform union predates that value, so compare through a string cast.
++// process.platform reports "openharmony" on OpenHarmony PC; newer
++// Electron-OH runtimes (e.g. 40.x) report "ohos" for the same platform. The
++// @types/node Platform union predates both values, so compare through a string
++// cast and accept both spellings.
++const OPENHARMONY_PLATFORMS = ["openharmony", "ohos"];
++
+ export function isOpenHarmony(): boolean {
+-  return (os.platform() as string) === "openharmony";
++  return OPENHARMONY_PLATFORMS.includes(os.platform() as string);
+ }

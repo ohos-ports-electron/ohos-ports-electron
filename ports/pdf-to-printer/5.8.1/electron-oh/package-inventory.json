@@ -1,0 +1,17 @@
+{
+  "LICENSE": "251d106cc80bfcd78d2bc0ad5bb5b6a42348953ea388ba21f89513e0e2912459",
+  "README.md": "fa40f2ae78bc2cda82c5c38c8395a0ef7cfb385d0fdd8b7cf40bf67a172f59be",
+  "dist/bundle.js": "b2d052cabd358fbd5e878f0d97215235d69637a1532e0e43755d0b4ef191222f",
+  "dist/get-default-printer/get-default-printer.d.ts": "21c9eefff36d4d947aa944743b233ead9e939569676ced34563ddba293205380",
+  "dist/get-printers/get-printers.d.ts": "116fd54f1bf8c7c76e1467e7fbab444510f7b3a1dee3041672d9822f25fce9fd",
+  "dist/index.d.ts": "b078c2ed2d7b188efd24c269eef8cbf44c519d23e2b16d3008b542129ad13596",
+  "dist/print/ohos-print-bridge.d.ts": "3fccf3ff75bf6a1830bef38a6629d04b766610ad445aa73b138e27e527de27b5",
+  "dist/print/print-ohos.d.ts": "6324ffb056d21201a8152415da6ecc7b79d05c35bc9a3d63457a6fb44248e58a",
+  "dist/print/print.d.ts": "9240c1f05ce1f5859d0b2e8495dba6db5614f47753ffd451e016cbf157767221",
+  "dist/utils/electron-util.d.ts": "b8d729320b81753365f7947f15ca71bd0e31291bc78fe73ed43f72ded70f484c",
+  "dist/utils/exec-file-async.d.ts": "91d80825c5bbd88123e9cf169d40d9ff18a878409d883e9859d5095a37859cec",
+  "dist/utils/platform.d.ts": "2c537927a87b7d9fd674ee0a7f4f502c2a2d033b4ac6ab9211dc1d21cfadd9d2",
+  "dist/utils/throw-if-unsupported-os.d.ts": "229e704cb8a480378ad00c8064c863b3f34b830bca065c3d431f3a78cd85bcd0",
+  "dist/utils/windows-printer-valid.d.ts": "d8757a3feee930602779b92cabf513e4d0a5458ed164e919ad386bbc8c8e3a9d",
+  "package.json": "0e45bbee9c9bfc1e6b9dc3c7c066af9262d21e409ea10eaf17409c32e937d723"
+}
