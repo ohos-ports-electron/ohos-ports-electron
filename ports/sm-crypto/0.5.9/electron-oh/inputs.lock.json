@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "sm-crypto",
+    "version": "0.5.9",
+    "url": "https://registry.npmjs.org/sm-crypto/-/sm-crypto-0.5.9.tgz",
+    "sha256": "20cf0839de28643e31a9b54aea3bd5fc8b3e20df121a0bdf8f02e625a03b4235",
+    "integrity": "sha512-zJAkvi6TQ0Y0lJJ2p5k/oZq5VQBcOEF/egYAlleaklApVtRHpblDSHvk2V8LxsjbdYd11PaZOWId7zJhfG1xrg==",
+    "note": "Registry tarball. Only src/, README.md and LICENCE_MIT are used; dist/*.js is a stale webpack3/babel6 prebuild and is excluded from the delivery surface."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/sm-crypto",
+    "version": "0.5.9-electron-oh.0",
+    "sha256": "f06ced6369c3c7dfce5fa432f5c407120589886caa82fa49b61a73ad872b1a71",
+    "integrity": "sha512-wupYr25Zv8e7UYYW6YwaEThW/Ig3nTzm2MRY/L4gUmzRumDg8fpZsgk9v8kFDihsjZZZxXB1Hp172c5LSzd1ZA==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each, 5/5 cases)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/sm-crypto/0.5.9"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
