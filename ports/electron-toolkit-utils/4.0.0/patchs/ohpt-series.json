@@ -1,0 +1,6 @@
+{
+  "sourceHash": "ab0575cfa4e48ea67c40d653a8b9d6c4751c3208b79099fdfbd58681cb6b07ac",
+  "generated": [],
+  "patches": [],
+  "note": "No source patch; dist rebuilt with the locked rollup toolchain from source/packages/utils."
+}

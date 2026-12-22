@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const lib = require(path.join(process.cwd(), 'node_modules', '@ohos-ports-electron', 'electron-toolkit-utils'));
+assert.equal(lib.is.dev, true);
+assert.equal(lib.platform.isWindows, process.platform === 'win32');
+assert.equal(lib.platform.isMacOS, process.platform === 'darwin');
+assert.equal(lib.platform.isLinux, process.platform === 'linux');
+assert.equal(lib.electronApp.setAutoLaunch(true), process.platform !== 'linux');
+assert.equal(typeof lib.optimizer.watchWindowShortcuts, 'function');
+console.log(JSON.stringify({ status: 'passed', node: process.versions.node, cases: ['is.dev', 'platform-flags', 'setAutoLaunch', 'optimizer-shape'] }));
