@@ -1,0 +1,680 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH 2/3] ohos-print-napi-bridge
+
+新增 OpenHarmony Print Kit 同步 N-API 桥与构建入口（bridge.c、按宿主分离 .node 输出的 build-ohos-print-bridge.mjs、声明配置、webpack 平台条件、沙箱 libs 桥加载器）
+
+diff --git a/build-ohos-print-bridge.mjs b/build-ohos-print-bridge.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a6f955907361b36060b0ba643abaf879751dcff9
+--- /dev/null
++++ b/build-ohos-print-bridge.mjs
+@@ -0,0 +1,76 @@
++#!/usr/bin/env node
++// OpenHarmony final-product build entry for pdf-to-printer.
++// Produces dist/bundle.js (webpack UMD), dist/index.d.ts (tsc declarations) and
++// dist/pdf_to_printer_bridge.node (Print Kit N-API bridge) for the target host.
++//
++//   OHPT_NODE_TARGET=node|electron   select the N-API host ABI
++//   DEVECO_SDK_HOME                   DevEco SDK root (NDK clang/sysroot)
++//   OHPT_NODE_HEADERS                 absolute Node-API headers directory
++//   OHPT_ELECTRON_SHIM                libshim.a path (electron target only)
++import { execFileSync } from "node:child_process";
++import fs from "node:fs";
++import path from "node:path";
++import { fileURLToPath } from "node:url";
++
++const here = path.dirname(fileURLToPath(import.meta.url));
++const argTarget = process.argv[2] === "--target" ? process.argv[3] : undefined;
++const target = argTarget || process.env.OHPT_NODE_TARGET || "node";
++const outIndex = process.argv.indexOf("--bridge-out");
++const bridgeOutArg = outIndex >= 0 ? process.argv[outIndex + 1] : undefined;
++if (target !== "node" && target !== "electron") {
++  throw new Error(`OHPT_NODE_TARGET must be node|electron, got ${target}`);
++}
++const sdk = process.env.DEVECO_SDK_HOME;
++if (!sdk) throw new Error("DEVECO_SDK_HOME is required");
++const ndk = path.join(sdk, "default", "openharmony", "native");
++const clang = path.join(ndk, "llvm", "bin", process.platform === "win32" ? "clang.exe" : "clang");
++const sysroot = path.join(ndk, "sysroot");
++const headers = process.env.OHPT_NODE_HEADERS;
++if (!headers || !path.isAbsolute(headers)) throw new Error("OHPT_NODE_HEADERS must be an absolute path");
++
++const dist = path.join(here, "dist");
++
++// 1. webpack UMD bundle (clean + bundle.js).
++// OHPT_NODE_TARGET also selects the webpack platform branch: webpack.production.config.js
++// drops the Windows SumatraPDF PE copy when it is set, so both targets ship without it.
++const webpack = path.join(here, "node_modules", "webpack", "bin", "webpack.js");
++execFileSync(process.execPath, [webpack, "--config", "webpack.production.config.js"], {
++  cwd: here,
++  stdio: "inherit",
++  env: { ...process.env, OHPT_NODE_TARGET: target },
++});
++
++// 2. TypeScript declarations for package.json types=dist/index.d.ts.
++const tsc = path.join(here, "node_modules", "typescript", "bin", "tsc");
++execFileSync(process.execPath, [tsc, "-p", "tsconfig.declarations.json"], {
++  cwd: here,
++  stdio: "inherit",
++});
++
++// 3. Cross-compile the Print Kit synchronous N-API bridge.
++const bridge = path.join(here, "native", "napi-print-bridge", "bridge.c");
++// The host-specific .node is kept outside dist/ so two hosts can be packaged
++// from the same JS bundle without rebuilding each other's provenance.
++const out = bridgeOutArg
++  ? path.resolve(here, bridgeOutArg)
++  : path.join(dist, "pdf_to_printer_bridge.node");
++fs.mkdirSync(path.dirname(out), { recursive: true });
++const args = [
++  "--target=aarch64-linux-ohos",
++  `--sysroot=${sysroot}`,
++  "-shared",
++  "-fPIC",
++  "-O2",
++  "-D__MUSL__",
++  `-I${headers}`,
++];
++if (target === "electron") args.push("-DHIDE_NAPI_AND_UV", "-DNAPI_VERSION=8");
++args.push(bridge, "-o", out, "-lohprint", "-Wl,--code-sign");
++if (target === "electron") {
++  const shim = process.env.OHPT_ELECTRON_SHIM;
++  if (!shim || !path.isAbsolute(shim)) throw new Error("OHPT_ELECTRON_SHIM must be an absolute path");
++  args.push(shim);
++}
++execFileSync(clang, args, { cwd: here, stdio: "inherit" });
++
++console.log(`built ${path.relative(here, out)} for ${target}`);
+diff --git a/native/napi-print-bridge/bridge.c b/native/napi-print-bridge/bridge.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..616af16b38539d037c96e0789627a95d17f8e535
+--- /dev/null
++++ b/native/napi-print-bridge/bridge.c
+@@ -0,0 +1,480 @@
++// OpenHarmony Print Kit synchronous N-API bridge for pdf-to-printer.
++// The Windows backend spawns SumatraPDF.exe / Powershell.exe; on OpenHarmony
++// both are replaced by in-process calls into libohprint.so (Print Kit NDK C API).
++#include <node_api.h>
++
++#include <fcntl.h>
++#include <stdbool.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <unistd.h>
++
++#include "BasicServicesKit/ohprint.h"
++
++static bool g_initialized = false;
++
++static const char *print_error_message(int rc) {
++  switch (rc) {
++    case PRINT_ERROR_NO_PERMISSION:
++      return "Print permission denied (ohos.permission.PRINT)";
++    case PRINT_ERROR_INVALID_PARAMETER:
++      return "Invalid print parameter";
++    case PRINT_ERROR_GENERIC_FAILURE:
++      return "Print generic failure";
++    case PRINT_ERROR_RPC_FAILURE:
++      return "Print RPC communication failure";
++    case PRINT_ERROR_SERVER_FAILURE:
++      return "Print server failure";
++    case PRINT_ERROR_INVALID_EXTENSION:
++      return "No available print extension";
++    case PRINT_ERROR_INVALID_PRINTER:
++      return "Invalid printer";
++    case PRINT_ERROR_INVALID_PRINT_JOB:
++      return "Invalid print job";
++    case PRINT_ERROR_FILE_IO:
++      return "Print file I/O error";
++    default:
++      return "Unknown print error";
++  }
++}
++
++static void throw_print_error(napi_env env, int rc) {
++  char buf[160];
++  snprintf(buf, sizeof(buf), "%s (code=%d)", print_error_message(rc), rc);
++  napi_value msgv, err, code;
++  napi_create_string_utf8(env, buf, NAPI_AUTO_LENGTH, &msgv);
++  napi_create_error(env, NULL, msgv, &err);
++  napi_create_int32(env, rc, &code);
++  napi_set_named_property(env, err, "code", code);
++  napi_throw(env, err);
++}
++
++static void throw_message(napi_env env, const char *message) {
++  napi_value msgv, err;
++  napi_create_string_utf8(env, message, NAPI_AUTO_LENGTH, &msgv);
++  napi_create_error(env, NULL, msgv, &err);
++  napi_throw(env, err);
++}
++
++// Returns 0 on success, otherwise the Print_ErrorCode. Idempotent per process.
++static int ensure_initialized(void) {
++  if (g_initialized) return 0;
++  Print_ErrorCode rc = OH_Print_Init();
++  if (rc != PRINT_ERROR_NONE) return (int)rc;
++  g_initialized = true;
++  return 0;
++}
++
++static bool read_string(napi_env env, napi_value obj, const char *key, char **out) {
++  napi_value v;
++  napi_valuetype type;
++  if (napi_get_named_property(env, obj, key, &v) != napi_ok) return false;
++  if (napi_typeof(env, v, &type) != napi_ok || type != napi_string) return false;
++  size_t len = 0;
++  if (napi_get_value_string_utf8(env, v, NULL, 0, &len) != napi_ok) return false;
++  char *buf = (char *)malloc(len + 1);
++  if (buf == NULL) return false;
++  if (napi_get_value_string_utf8(env, v, buf, len + 1, &len) != napi_ok) {
++    free(buf);
++    return false;
++  }
++  *out = buf;
++  return true;
++}
++
++static bool read_uint(napi_env env, napi_value obj, const char *key, uint32_t *out) {
++  napi_value v;
++  napi_valuetype type;
++  if (napi_get_named_property(env, obj, key, &v) != napi_ok) return false;
++  if (napi_typeof(env, v, &type) != napi_ok || type != napi_number) return false;
++  double d = 0;
++  if (napi_get_value_double(env, v, &d) != napi_ok) return false;
++  *out = (uint32_t)d;
++  return true;
++}
++
++static bool has_value(napi_env env, napi_value obj, const char *key) {
++  napi_value v;
++  napi_valuetype type;
++  if (napi_get_named_property(env, obj, key, &v) != napi_ok) return false;
++  if (napi_typeof(env, v, &type) != napi_ok) return false;
++  return type != napi_undefined && type != napi_null;
++}
++
++static void set_string(napi_env env, napi_value obj, const char *key, const char *value) {
++  napi_value v;
++  napi_create_string_utf8(env, value != NULL ? value : "", NAPI_AUTO_LENGTH, &v);
++  napi_set_named_property(env, obj, key, v);
++}
++
++static napi_value make_printer(napi_env env, const Print_PrinterInfo *info) {
++  napi_value obj;
++  napi_create_object(env, &obj);
++  set_string(env, obj, "deviceId", info->printerId);
++  set_string(env, obj, "name", info->printerName);
++  napi_value papers;
++  napi_create_array(env, &papers);
++  uint32_t index = 0;
++  if (info->capability.supportedPageSizes != NULL) {
++    for (uint32_t i = 0; i < info->capability.supportedPageSizesCount; i++) {
++      const char *name = info->capability.supportedPageSizes[i].name;
++      if (name == NULL) continue;
++      napi_value item;
++      napi_create_string_utf8(env, name, NAPI_AUTO_LENGTH, &item);
++      napi_set_element(env, papers, index++, item);
++    }
++  }
++  napi_set_named_property(env, obj, "paperSizes", papers);
++  return obj;
++}
++
++// Resolves a printer by name (case-insensitive) or by exact printer id.
++// Returns a malloc'd copy of the matching printer id, or NULL when not found.
++static char *resolve_printer_id(napi_env env, const Print_StringList *list, const char *name) {
++  for (uint32_t i = 0; i < list->count; i++) {
++    const char *id = list->list[i];
++    if (id == NULL) continue;
++    if (strcmp(id, name) == 0) return strdup(id);
++    Print_PrinterInfo *info = NULL;
++    Print_ErrorCode rc = OH_Print_QueryPrinterInfo(id, &info);
++    if (rc != PRINT_ERROR_NONE || info == NULL) {
++      if (info != NULL) OH_Print_ReleasePrinterInfo(info);
++      continue;
++    }
++    bool match = info->printerName != NULL && strcasecmp(info->printerName, name) == 0;
++    OH_Print_ReleasePrinterInfo(info);
++    if (match) return strdup(id);
++  }
++  return NULL;
++}
++
++static napi_value list_printers(napi_env env, napi_callback_info info) {
++  (void)info;
++  int init_rc = ensure_initialized();
++  if (init_rc != 0) {
++    throw_print_error(env, init_rc);
++    return NULL;
++  }
++  Print_StringList id_list;
++  memset(&id_list, 0, sizeof(id_list));
++  Print_ErrorCode rc = OH_Print_QueryPrinterList(&id_list);
++  napi_value result;
++  napi_create_array(env, &result);
++  if (rc == PRINT_ERROR_INVALID_PRINTER) {
++    // No connected/added printers: the source contract returns an empty list.
++    return result;
++  }
++  if (rc != PRINT_ERROR_NONE) {
++    throw_print_error(env, rc);
++    return NULL;
++  }
++  uint32_t index = 0;
++  for (uint32_t i = 0; i < id_list.count; i++) {
++    const char *id = id_list.list[i];
++    if (id == NULL) continue;
++    Print_PrinterInfo *printer = NULL;
++    Print_ErrorCode info_rc = OH_Print_QueryPrinterInfo(id, &printer);
++    if (info_rc != PRINT_ERROR_NONE || printer == NULL) {
++      if (printer != NULL) OH_Print_ReleasePrinterInfo(printer);
++      continue;
++    }
++    bool valid = printer->printerId != NULL && printer->printerId[0] != '\0' &&
++                 printer->printerName != NULL && printer->printerName[0] != '\0';
++    if (valid) {
++      napi_value item = make_printer(env, printer);
++      napi_set_element(env, result, index++, item);
++    }
++    OH_Print_ReleasePrinterInfo(printer);
++  }
++  OH_Print_ReleasePrinterList(&id_list);
++  return result;
++}
++
++static napi_value get_default_printer(napi_env env, napi_callback_info info) {
++  (void)info;
++  int init_rc = ensure_initialized();
++  if (init_rc != 0) {
++    throw_print_error(env, init_rc);
++    return NULL;
++  }
++  Print_StringList id_list;
++  memset(&id_list, 0, sizeof(id_list));
++  Print_ErrorCode rc = OH_Print_QueryPrinterList(&id_list);
++  napi_value null_value;
++  napi_get_null(env, &null_value);
++  if (rc == PRINT_ERROR_INVALID_PRINTER) return null_value;
++  if (rc != PRINT_ERROR_NONE) {
++    throw_print_error(env, rc);
++    return NULL;
++  }
++  napi_value found = NULL;
++  for (uint32_t i = 0; i < id_list.count; i++) {
++    const char *id = id_list.list[i];
++    if (id == NULL) continue;
++    Print_PrinterInfo *printer = NULL;
++    Print_ErrorCode info_rc = OH_Print_QueryPrinterInfo(id, &printer);
++    if (info_rc != PRINT_ERROR_NONE || printer == NULL) {
++      if (printer != NULL) OH_Print_ReleasePrinterInfo(printer);
++      continue;
++    }
++    bool valid = printer->printerId != NULL && printer->printerId[0] != '\0' &&
++                 printer->printerName != NULL && printer->printerName[0] != '\0';
++    if (valid && printer->isDefaultPrinter) {
++      found = make_printer(env, printer);
++    }
++    OH_Print_ReleasePrinterInfo(printer);
++    if (found != NULL) break;
++  }
++  OH_Print_ReleasePrinterList(&id_list);
++  return found != NULL ? found : null_value;
++}
++
++static void push_unsupported(napi_env env, napi_value arr, uint32_t *index, const char *name) {
++  napi_value item;
++  napi_create_string_utf8(env, name, NAPI_AUTO_LENGTH, &item);
++  napi_set_element(env, arr, (*index)++, item);
++}
++
++static bool map_orientation(const char *value, Print_OrientationMode *out) {
++  if (strcmp(value, "portrait") == 0) {
++    *out = ORIENTATION_MODE_PORTRAIT;
++    return true;
++  }
++  if (strcmp(value, "landscape") == 0) {
++    *out = ORIENTATION_MODE_LANDSCAPE;
++    return true;
++  }
++  return false;
++}
++
++static bool map_duplex(const char *value, Print_DuplexMode *out) {
++  if (strcmp(value, "simplex") == 0) {
++    *out = DUPLEX_MODE_ONE_SIDED;
++    return true;
++  }
++  if (strcmp(value, "duplex") == 0 || strcmp(value, "duplexlong") == 0) {
++    *out = DUPLEX_MODE_TWO_SIDED_LONG_EDGE;
++    return true;
++  }
++  if (strcmp(value, "duplexshort") == 0) {
++    *out = DUPLEX_MODE_TWO_SIDED_SHORT_EDGE;
++    return true;
++  }
++  return false;
++}
++
++static const char *resolve_page_size_id(napi_env env, const Print_PrinterInfo *info, const char *name) {
++  if (info->capability.supportedPageSizes != NULL) {
++    for (uint32_t i = 0; i < info->capability.supportedPageSizesCount; i++) {
++      const char *page_name = info->capability.supportedPageSizes[i].name;
++      if (page_name != NULL && strcasecmp(page_name, name) == 0) {
++        return info->capability.supportedPageSizes[i].id;
++      }
++    }
++  }
++  return NULL;
++}
++
++static napi_value print_file(napi_env env, napi_callback_info info) {
++  size_t argc = 2;
++  napi_value argv[2];
++  napi_get_cb_info(env, info, &argc, argv, NULL, NULL);
++  if (argc < 2) {
++    throw_message(env, "printFile requires (fd, options)");
++    return NULL;
++  }
++  int32_t fd = -1;
++  if (napi_get_value_int32(env, argv[0], &fd) != napi_ok || fd < 0) {
++    throw_message(env, "printFile requires a valid file descriptor");
++    return NULL;
++  }
++  napi_value options = argv[1];
++  if (options == NULL) {
++    throw_message(env, "printFile requires an options object");
++    return NULL;
++  }
++
++  int init_rc = ensure_initialized();
++  if (init_rc != 0) {
++    throw_print_error(env, init_rc);
++    return NULL;
++  }
++
++  char *printer_name = NULL;
++  read_string(env, options, "printer", &printer_name);
++
++  Print_StringList id_list;
++  memset(&id_list, 0, sizeof(id_list));
++  Print_ErrorCode rc = OH_Print_QueryPrinterList(&id_list);
++  if (rc == PRINT_ERROR_INVALID_PRINTER) {
++    free(printer_name);
++    throw_print_error(env, PRINT_ERROR_INVALID_PRINTER);
++    return NULL;
++  }
++  if (rc != PRINT_ERROR_NONE) {
++    free(printer_name);
++    throw_print_error(env, rc);
++    return NULL;
++  }
++
++  char *printer_id = NULL;
++  if (printer_name != NULL) {
++    printer_id = resolve_printer_id(env, &id_list, printer_name);
++    if (printer_id == NULL) {
++      char buf[256];
++      snprintf(buf, sizeof(buf), "Invalid printer: no printer named \"%s\" is available", printer_name);
++      free(printer_name);
++      OH_Print_ReleasePrinterList(&id_list);
++      throw_message(env, buf);
++      return NULL;
++    }
++  } else {
++    for (uint32_t i = 0; i < id_list.count; i++) {
++      const char *id = id_list.list[i];
++      if (id == NULL) continue;
++      Print_PrinterInfo *candidate = NULL;
++      if (OH_Print_QueryPrinterInfo(id, &candidate) != PRINT_ERROR_NONE || candidate == NULL) {
++        if (candidate != NULL) OH_Print_ReleasePrinterInfo(candidate);
++        continue;
++      }
++      if (candidate->isDefaultPrinter) printer_id = strdup(id);
++      OH_Print_ReleasePrinterInfo(candidate);
++      if (printer_id != NULL) break;
++    }
++    if (printer_id == NULL) {
++      free(printer_name);
++      OH_Print_ReleasePrinterList(&id_list);
++      throw_message(env, "Invalid printer: no default printer is configured");
++      return NULL;
++    }
++  }
++
++  Print_PrinterInfo *printer = NULL;
++  rc = OH_Print_QueryPrinterInfo(printer_id, &printer);
++  if (rc != PRINT_ERROR_NONE || printer == NULL) {
++    if (printer != NULL) OH_Print_ReleasePrinterInfo(printer);
++    free(printer_id);
++    free(printer_name);
++    OH_Print_ReleasePrinterList(&id_list);
++    throw_print_error(env, rc == PRINT_ERROR_NONE ? PRINT_ERROR_INVALID_PRINTER : (int)rc);
++    return NULL;
++  }
++
++  Print_PrintJob job;
++  memset(&job, 0, sizeof(job));
++  uint32_t fd_list[1];
++  fd_list[0] = (uint32_t)fd;
++  job.jobName = (char *)"pdf-to-printer";
++  job.fdList = fd_list;
++  job.fdListCount = 1;
++  job.printerId = printer_id;
++  job.documentFormat = DOCUMENT_FORMAT_PDF;
++  job.borderless = false;
++  job.orientationMode = printer->defaultValue.defaultOrientation;
++  job.colorMode = printer->defaultValue.defaultColorMode;
++  job.duplexMode = printer->defaultValue.defaultDuplexMode;
++  job.resolution = printer->defaultValue.defaultResolution;
++  job.printMargin = printer->defaultValue.defaultMargin;
++  job.printQuality = printer->defaultValue.defaultPrintQuality;
++  job.advancedOptions = printer->defaultValue.otherDefaultValues;
++  job.pageSizeId = printer->defaultValue.defaultPageSizeId;
++  job.paperSource = printer->defaultValue.defaultPaperSource;
++  job.copyNumber = 1;
++
++  napi_value unsupported;
++  napi_create_array(env, &unsupported);
++  uint32_t unsupported_index = 0;
++
++  char *orientation = NULL;
++  if (read_string(env, options, "orientation", &orientation)) {
++    Print_OrientationMode mode;
++    if (map_orientation(orientation, &mode)) job.orientationMode = mode;
++    free(orientation);
++  }
++
++  char *side = NULL;
++  if (read_string(env, options, "side", &side)) {
++    Print_DuplexMode mode;
++    if (map_duplex(side, &mode)) job.duplexMode = mode;
++    free(side);
++  }
++
++  uint32_t copies = 0;
++  if (read_uint(env, options, "copies", &copies) && copies > 0) job.copyNumber = copies;
++
++  bool monochrome = false;
++  napi_value mono_value;
++  napi_valuetype mono_type;
++  if (napi_get_named_property(env, options, "monochrome", &mono_value) == napi_ok &&
++      napi_typeof(env, mono_value, &mono_type) == napi_ok && mono_type == napi_boolean) {
++    napi_get_value_bool(env, mono_value, &monochrome);
++    job.colorMode = monochrome ? COLOR_MODE_MONOCHROME : COLOR_MODE_COLOR;
++  }
++
++  char *paper_size = NULL;
++  if (read_string(env, options, "paperSize", &paper_size)) {
++    const char *page_id = resolve_page_size_id(env, printer, paper_size);
++    if (page_id == NULL) {
++      char buf[256];
++      snprintf(buf, sizeof(buf), "Invalid paperSize: \"%s\" is not supported by this printer", paper_size);
++      free(paper_size);
++      free(printer_id);
++      free(printer_name);
++      OH_Print_ReleasePrinterInfo(printer);
++      OH_Print_ReleasePrinterList(&id_list);
++      throw_message(env, buf);
++      return NULL;
++    }
++    job.pageSizeId = (char *)page_id;
++    free(paper_size);
++  }
++
++  char *bin = NULL;
++  if (read_string(env, options, "bin", &bin)) job.paperSource = bin;
++
++  // Options without an equivalent in Print_PrintJob are reported, never faked.
++  if (has_value(env, options, "pages")) push_unsupported(env, unsupported, &unsupported_index, "pages");
++  if (has_value(env, options, "subset")) push_unsupported(env, unsupported, &unsupported_index, "subset");
++  if (has_value(env, options, "scale")) push_unsupported(env, unsupported, &unsupported_index, "scale");
++  if (has_value(env, options, "paperKind")) push_unsupported(env, unsupported, &unsupported_index, "paperKind");
++  if (has_value(env, options, "sumatraPdfPath"))
++    push_unsupported(env, unsupported, &unsupported_index, "sumatraPdfPath");
++
++  rc = OH_Print_StartPrintJob(&job);
++
++  free(bin);
++  free(printer_id);
++  free(printer_name);
++  OH_Print_ReleasePrinterInfo(printer);
++  OH_Print_ReleasePrinterList(&id_list);
++
++  if (rc != PRINT_ERROR_NONE) {
++    throw_print_error(env, rc);
++    return NULL;
++  }
++
++  napi_value result;
++  napi_create_object(env, &result);
++  napi_set_named_property(env, result, "unsupportedOptions", unsupported);
++  return result;
++}
++
++NAPI_MODULE_INIT() {
++  napi_value fn;
++  if (napi_create_function(env, "printFile", NAPI_AUTO_LENGTH, print_file, NULL, &fn) != napi_ok ||
++      napi_set_named_property(env, exports, "printFile", fn) != napi_ok) {
++    return NULL;
++  }
++  if (napi_create_function(env, "listPrinters", NAPI_AUTO_LENGTH, list_printers, NULL, &fn) != napi_ok ||
++      napi_set_named_property(env, exports, "listPrinters", fn) != napi_ok) {
++    return NULL;
++  }
++  if (napi_create_function(env, "getDefaultPrinter", NAPI_AUTO_LENGTH, get_default_printer, NULL, &fn) !=
++          napi_ok ||
++      napi_set_named_property(env, exports, "getDefaultPrinter", fn) != napi_ok) {
++    return NULL;
++  }
++  return exports;
++}
+diff --git a/src/print/ohos-print-bridge.ts b/src/print/ohos-print-bridge.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..94d24ed8ca6b0ee2d825765b27ac950d0af5a6ff
+--- /dev/null
++++ b/src/print/ohos-print-bridge.ts
+@@ -0,0 +1,67 @@
++import fs from "fs";
++import path from "path";
++import { PrintOptions } from "./print";
++
++export interface OhosPrinter {
++  deviceId: string;
++  name: string;
++  paperSizes: string[];
++}
++
++export interface OhosPrintBridge {
++  printFile(
++    fd: number,
++    options: PrintOptions,
++  ): { unsupportedOptions?: string[] };
++  listPrinters(): OhosPrinter[];
++  getDefaultPrinter(): OhosPrinter | null;
++}
++
++// Webpack rewrites a bare `require` into its internal module resolver, so an
++// absolute path to the .node addon cannot be resolved from the bundle.
++// `__non_webpack_require__` is webpack's documented escape hatch to the real
++// Node require; the published package ships only the UMD bundle, where it is
++// always available.
++declare const __non_webpack_require__: ((id: string) => unknown) | undefined;
++
++// The Electron HAP ships the addon in libs/arm64-v8a/ (the app resources
++// directory can be mounted noexec). The HarmonyOS sandbox exposes the 64-bit
++// native library directory as /data/storage/el1/bundle/libs/arm64, so look
++// there before falling back to the colocated addon.
++const sandboxLibDirs = ["/data/storage/el1/bundle/libs/arm64"];
++
++let bridge: OhosPrintBridge | undefined;
++
++export default function loadOhosPrintBridge(): OhosPrintBridge {
++  if (bridge) return bridge;
++  const req =
++    typeof __non_webpack_require__ === "function"
++      ? __non_webpack_require__
++      : undefined;
++  if (!req) {
++    throw new Error(
++      "pdf-to-printer: the OpenHarmony print bridge can only be loaded from the bundled dist/bundle.js",
++    );
++  }
++  const candidates = [
++    path.join(__dirname, "pdf_to_printer_bridge.node"),
++    // device-node: the private HNP ships the addon next to the node binary.
++    path.join(path.dirname(process.execPath), "pdf_to_printer_bridge.node"),
++    ...sandboxLibDirs.map((dir) =>
++      path.join(dir, "pdf_to_printer_bridge.node"),
++    ),
++  ];
++  let lastError: unknown;
++  for (const candidate of candidates) {
++    if (!fs.existsSync(candidate)) continue;
++    try {
++      bridge = req(candidate) as OhosPrintBridge;
++      return bridge;
++    } catch (error) {
++      lastError = error;
++    }
++  }
++  throw lastError instanceof Error
++    ? lastError
++    : new Error("pdf-to-printer: OpenHarmony print bridge not found");
++}
+diff --git a/tsconfig.declarations.json b/tsconfig.declarations.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..35948e001e7f930b46e92bee8af2bc20d68be5a6
+--- /dev/null
++++ b/tsconfig.declarations.json
+@@ -0,0 +1,10 @@
++{
++  "extends": "./tsconfig.json",
++  "compilerOptions": {
++    "outDir": "dist",
++    "declaration": true,
++    "emitDeclarationOnly": true
++  },
++  "include": ["src/**/*.ts"],
++  "exclude": ["src/**/*.spec.ts", "dist", "node_modules"]
++}
+diff --git a/webpack.production.config.js b/webpack.production.config.js
+index c549cabcf7b7a7279623d6fa12f70d2ad9eb5c0d..7f076b2dd29a48addda730a5d471c294b43ccc34 100644
+--- a/webpack.production.config.js
++++ b/webpack.production.config.js
+@@ -24,7 +24,12 @@ module.exports = {
+   },
+   plugins: [
+     new CleanWebpackPlugin(),
+-    new CopyPlugin({ patterns: [{ from: "./src/SumatraPDF-3.4.6-32.exe" }] }),
++    // Windows ships the SumatraPDF PE alongside the bundle. OpenHarmony replaces
++    // the child-process backend with the in-process Print Kit N-API bridge, which
++    // the OHOS build entry compiles into dist/ after webpack; the PE is not shipped.
++    ...(process.env.OHPT_NODE_TARGET
++      ? []
++      : [new CopyPlugin({ patterns: [{ from: "./src/SumatraPDF-3.4.6-32.exe" }] })]),
+   ],
+   target: "node",
+   node: {

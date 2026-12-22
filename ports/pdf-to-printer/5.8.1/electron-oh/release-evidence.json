@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "package": "@ohos-ports-electron/pdf-to-printer",
+  "version": "5.8.1-electron-oh.0",
+  "candidateSha256": "8866fc7abad8bfa5aaa08b0a7f037f265e0b80eb38f1bb0c643e9734c6887e72",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109"
+  },
+  "targets": {
+    "node-24": {
+      "candidate": "passed",
+      "cases": "5/5 x2",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff"
+    },
+    "electron34": {
+      "candidate": "passed",
+      "cases": "5/5 x2",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b"
+    },
+    "electron37": {
+      "candidate": "passed",
+      "cases": "5/5 x2",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541"
+    },
+    "electron40": {
+      "candidate": "passed",
+      "cases": "5/5 x2",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f"
+    }
+  },
+  "baseline": "not-run (upstream is win32-only and throws \"Operating System not supported\" on OpenHarmony; see reports/baseline/*/report.json)",
+  "platformNote": "Electron-OH 40 self-reports process.platform=ohos; patch 0005 accepts ohos and openharmony.",
+  "note": "Full signed HAPs, logs and complete demo projects remain in E:/p/pdf-to-printer and are bound by handoff.json (strict-delivery audit passed)."
+}

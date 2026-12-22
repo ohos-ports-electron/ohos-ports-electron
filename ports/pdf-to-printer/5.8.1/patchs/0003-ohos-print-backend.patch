@@ -1,0 +1,159 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH 3/3] ohos-print-backend
+
+print/getPrinters/getDefaultPrinter 接入 OpenHarmony 分支（fd 下发、名称解析、降级选项与 printDialog 可定位拒绝）
+
+diff --git a/src/get-default-printer/get-default-printer.ts b/src/get-default-printer/get-default-printer.ts
+index 4cd5a0a8dd6fa916869e925fa579fd6fceec1803..c7038d76de2191f0f20084baaae6d1053c1ad4b7 100644
+--- a/src/get-default-printer/get-default-printer.ts
++++ b/src/get-default-printer/get-default-printer.ts
+@@ -1,6 +1,8 @@
++import { isOpenHarmony } from "../utils/platform";
+ import execFileAsync from "../utils/exec-file-async";
+ import throwIfUnsupportedOperatingSystem from "../utils/throw-if-unsupported-os";
+ import isValidPrinter from "../utils/windows-printer-valid";
++import loadOhosPrintBridge from "../print/ohos-print-bridge";
+ import { Printer } from "..";
+ 
+ /**
+@@ -25,6 +27,10 @@ async function getDefaultPrinter(): Promise<Printer | null> {
+   try {
+     throwIfUnsupportedOperatingSystem();
+ 
++    if (isOpenHarmony()) {
++      return loadOhosPrintBridge().getDefaultPrinter();
++    }
++
+     const { stdout } = await execFileAsync("Powershell.exe", [
+       "-Command",
+       `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-CimInstance Win32_Printer -Property DeviceID,Name,PrinterPaperNames -Filter Default=true`,
+diff --git a/src/get-printers/get-printers.ts b/src/get-printers/get-printers.ts
+index c5a145f28ee6e698c256612fe022f0d976c0c051..ca00fca05d30354a7b9d5860d475e22770360ac7 100644
+--- a/src/get-printers/get-printers.ts
++++ b/src/get-printers/get-printers.ts
+@@ -1,6 +1,8 @@
++import { isOpenHarmony } from "../utils/platform";
+ import execFileAsync from "../utils/exec-file-async";
+ import isValidPrinter from "../utils/windows-printer-valid";
+ import throwIfUnsupportedOperatingSystem from "../utils/throw-if-unsupported-os";
++import loadOhosPrintBridge from "../print/ohos-print-bridge";
+ import { Printer } from "..";
+ 
+ /**
+@@ -40,6 +42,9 @@ async function getPrinters(): Promise<Printer[]> {
+ 
+   try {
+     throwIfUnsupportedOperatingSystem();
++    if (isOpenHarmony()) {
++      return loadOhosPrintBridge().listPrinters();
++    }
+     const { stdout } = await execFileAsync("Powershell.exe", [
+       "-Command",
+       `[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); Get-CimInstance Win32_Printer -Property DeviceID,Name,PrinterPaperNames`,
+diff --git a/src/print/print-ohos.ts b/src/print/print-ohos.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..4ca782cf54d09a542198dfc385f628c0ab8b5957
+--- /dev/null
++++ b/src/print/print-ohos.ts
+@@ -0,0 +1,75 @@
++import fs from "fs";
++import loadOhosPrintBridge from "./ohos-print-bridge";
++import { PrintOptions } from "./print";
++
++const validSubsets = ["odd", "even"];
++const validOrientations = ["portrait", "landscape"];
++const validScales = ["noscale", "shrink", "fit"];
++const validSides = ["duplex", "duplexshort", "duplexlong", "simplex"];
++
++// Mirrors the validation performed by getPrintSettings for the Windows path so
++// the OpenHarmony branch keeps the exact same error contract and messages.
++function validateOptions(options: PrintOptions): void {
++  const { subset, orientation, scale, side } = options;
++
++  if (subset) {
++    if (!validSubsets.includes(subset)) {
++      throw new Error(
++        `Invalid subset provided. Valid names: ${validSubsets.join(", ")}`,
++      );
++    }
++  }
++
++  if (orientation) {
++    if (!validOrientations.includes(orientation)) {
++      throw new Error(
++        `Invalid orientation provided. Valid names: ${validOrientations.join(", ")}`,
++      );
++    }
++  }
++
++  if (scale) {
++    if (!validScales.includes(scale)) {
++      throw new Error(
++        `Invalid scale provided. Valid names: ${validScales.join(", ")}`,
++      );
++    }
++  }
++
++  if (side) {
++    if (!validSides.includes(side)) {
++      throw new Error(
++        `Invalid side provided. Valid names: ${validSides.join(", ")}`,
++      );
++    }
++  }
++}
++
++export default async function printOhos(
++  pdf: string,
++  options: PrintOptions,
++): Promise<void> {
++  validateOptions(options);
++
++  // OH_Print_StartPrintByNative needs a UIAbility context and an asynchronous
++  // write-back callback; a Node host cannot supply either, so this path rejects
++  // with a locatable error instead of silently printing.
++  if (options.printDialog) {
++    throw new Error(
++      "printDialog is not supported on OpenHarmony: the system print dialog requires a UIAbility context that a Node host cannot provide",
++    );
++  }
++
++  const bridge = loadOhosPrintBridge();
++  const fd = fs.openSync(pdf, "r");
++  try {
++    const { unsupportedOptions } = bridge.printFile(fd, options);
++    if (unsupportedOptions && unsupportedOptions.length > 0) {
++      console.warn(
++        `pdf-to-printer: options not mapped on OpenHarmony: ${unsupportedOptions.join(", ")}`,
++      );
++    }
++  } finally {
++    fs.closeSync(fd);
++  }
++}
+diff --git a/src/print/print.ts b/src/print/print.ts
+index 5dd291f18708281522d9528003ef53156323d142..5d755fc2ebea69bd6a90d96bf55d68dfc23f3c97 100644
+--- a/src/print/print.ts
++++ b/src/print/print.ts
+@@ -1,8 +1,10 @@
+ import path from "path";
+ import fs from "fs";
++import { isOpenHarmony } from "../utils/platform";
+ import execAsync from "../utils/exec-file-async";
+ import fixPathForAsarUnpack from "../utils/electron-util";
+ import throwIfUnsupportedOperatingSystem from "../utils/throw-if-unsupported-os";
++import printOhos from "./print-ohos";
+ 
+ /**
+  * Configuration options for printing PDFs
+@@ -59,6 +61,10 @@ export default async function print(
+   if (!pdf) throw new Error("No PDF specified");
+   if (!fs.existsSync(pdf)) throw new Error("No such file");
+ 
++  if (isOpenHarmony()) {
++    return printOhos(pdf, options);
++  }
++
+   let sumatraPdf =
+     options.sumatraPdfPath || path.join(__dirname, "SumatraPDF-3.4.6-32.exe");
+   if (!options.sumatraPdfPath) sumatraPdf = fixPathForAsarUnpack(sumatraPdf);
