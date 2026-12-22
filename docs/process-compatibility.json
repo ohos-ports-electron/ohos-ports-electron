@@ -1259,5 +1259,24 @@
       "ports/pdfjs-dist/3.2.146/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-22"
+  },
+  "@ohos-ports-electron/pdf-to-printer": {
+    "version": "5.8.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 5/5、两次冷启动；未验证其他小版本，Electron 版本范围以 release-evidence 和 PORT 说明为准。",
+    "main": true,
+    "main_note": "主进程通过进程内 Print Kit N-API 桥（libohprint.so）完成打印与打印机枚举；Electron-OH 34/37/40 与独立 Node 24.13.0 均 5/5 x2 通过（输入校验/平台守卫、默认打印机静默打印、按名指定与未知名称拒绝、打印机列表形状、降级选项与 printDialog 拒绝）。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "打印桥是依赖 ohos.permission.PRINT 与 Print Kit 的 N-API 原生扩展，只随 Electron 主进程/Node 宿主加载；沙箱渲染进程无法直接装载 .node，需经 IPC 调主进程。",
+    "evidence": [
+      "ports/pdf-to-printer/5.8.1/electron-oh/release-evidence.json",
+      "ports/pdf-to-printer/5.8.1/README.md"
+    ],
+    "reviewed_at": "2026-12-22"
   }
 }
