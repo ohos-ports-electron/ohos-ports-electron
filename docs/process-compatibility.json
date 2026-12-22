@@ -1184,5 +1184,80 @@
       "ports/react-avatar/1.3.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-17"
+  },
+  "@ohos-ports-electron/sm-crypto": {
+    "version": "0.5.9-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 真机验收；具体小版本与宿主条件见包内 release-evidence。",
+    "main": true,
+    "main_note": "SM2/SM3/SM4 纯 JS 实现，已在 Electron-OH 主进程与独立 OpenHarmony Node 24.13.0 真机验证（每目标 5/5，两次冷启动）。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未在渲染进程单独验证；sm-crypto 为纯 JS、无 Node 原生依赖，接入前需按渲染环境 crypto 能力评估随机源与加密路径。",
+    "evidence": [
+      "ports/sm-crypto/0.5.9/electron-oh/release-evidence.json",
+      "ports/sm-crypto/0.5.9/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-22"
+  },
+  "@ohos-ports-electron/undici": {
+    "version": "8.14.1-electron-oh.0",
+    "electron": [
+      "37",
+      "40"
+    ],
+    "electron_note": "已在 Electron-OH 37.2.0、v40.0.1-release 真机验收；Electron-OH 34（内置 Node 20.18.1）因上游要求 Node >=22.19 未纳入（用户明确排除），详见 release-evidence。",
+    "main": true,
+    "main_note": "HTTP/1.1 客户端，已在 Electron-OH 主进程与独立 OpenHarmony Node 24.13.0 真机验证（每目标 26/26，两次冷启动）。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "依赖 Node net/http 与 worker_threads，普通沙箱渲染页面通过 IPC 在主进程发起请求。",
+    "evidence": [
+      "ports/undici/8.14.1/electron-oh/release-evidence.json",
+      "ports/undici/8.14.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-22"
+  },
+  "@ohos-ports-electron/electron-toolkit-utils": {
+    "version": "4.0.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 真机验收；具体小版本与宿主条件见包内 release-evidence。",
+    "main": true,
+    "main_note": "@electron-toolkit/utils 主进程工具集，已在 Electron-OH 34/37/40 主进程真机验证（每目标 6/6，两次冷启动）。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "主要面向 Electron 主进程（is/platform/optimizer/electronApp 等），渲染进程按需经 IPC 使用。",
+    "evidence": [
+      "ports/electron-toolkit-utils/4.0.0/electron-oh/release-evidence.json",
+      "ports/electron-toolkit-utils/4.0.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-22"
+  },
+  "@ohos-ports-electron/pdfjs-dist": {
+    "version": "3.2.146-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 真机验收；主进程与渲染进程能力见 release-evidence。",
+    "main": true,
+    "main_note": "解析、文本、元数据、CMap/标准字体、加密、Range/HTTP、Worker、表单、SVG 等已在主进程与独立 Node 24.13.0 真机验证（Node 11/11，Electron main 14/14，两次冷启动）。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "CASE-12..15 在真实 Electron-OH 渲染进程（Chromium/ArkWeb DOM + Canvas2D）验证页面渲染、文本层、注释编辑与 XFA。",
+    "evidence": [
+      "ports/pdfjs-dist/3.2.146/electron-oh/release-evidence.json",
+      "ports/pdfjs-dist/3.2.146/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-22"
   }
 }
