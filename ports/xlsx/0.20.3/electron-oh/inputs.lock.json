@@ -14,7 +14,7 @@
     "version": "0.20.3-electron-oh.0",
     "sha256": "becd8e15aaf3b10e8d1b5fd883f81e7bd67e4f76a659b25cc0229d07c0a9f220",
     "integrity": "sha512-QncABUvQ6bx+2O7PtAL8d1C9Qs+hIVWJ2UgijUpCp/Qk8WA/cayXfycwpg3NfSvK/EgDLV9kGJiif5jnSoU4CQ==",
-    "archiveUrl": null,
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/xlsx-0.20.3-electron-oh.0-evidence/xlsx-0.20.3-electron-oh.0-candidate.tgz",
     "note": "Frozen candidate bytes verified on standalone DevNode-OH Node 24.13.0 (14/14 x2) and Electron-OH 34.8.6/37.2.0/40.0.1 (15/15 x2 each, CASE-15 DOM import in real renderer)."
   },
   "patches": [

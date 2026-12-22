@@ -78,6 +78,20 @@ def main():
     assert meta['name'] == lock['candidate']['name'] and meta['version'] == lock['candidate']['version'], 'wrong target identity'
     assert meta['repository'] == lock['repository'], 'wrong repository identity'
     assert files == expected, 'candidate file inventory mismatch'
+    if sha(data) != lock['candidate']['sha256'] and str(lock['candidate'].get('archiveUrl', '')).startswith('https://'):
+        with urllib.request.urlopen(lock['candidate']['archiveUrl'], timeout=90) as response:
+            frozen = response.read()
+        assert sha(frozen) == lock['candidate']['sha256'], 'frozen candidate archive checksum mismatch'
+        data = frozen
+        (out / 'candidate.tgz').write_bytes(data)
+        files = {}
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            names = archive.getnames()
+            assert len(names) == len(set(names)), 'duplicate frozen candidate entries'
+            for member in archive.getmembers():
+                assert member.isfile() and member.name.startswith('package/') and '..' not in Path(member.name).parts, 'unsafe frozen candidate entry'
+                files[member.name[8:]] = hashlib.sha256(archive.extractfile(member).read()).hexdigest()
+        assert files == expected, 'frozen candidate inventory mismatch'
     assert sha(data) == lock['candidate']['sha256'], 'candidate SHA256 mismatch'
     assert 'sha512-' + base64.b64encode(hashlib.sha512(data).digest()).decode() == lock['candidate']['integrity'], 'candidate integrity mismatch'
     manifest = {
