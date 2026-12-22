@@ -1,0 +1,18 @@
+{
+  "sourceHash": "git-commit-d2f2e179636be22f3af3c306df7783ea10a2c7e3",
+  "base": "d2f2e179636be22f3af3c306df7783ea10a2c7e3",
+  "generated": [],
+  "inputs": [],
+  "files": [
+    "patchs/0001-package-identity.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "name": "package-identity",
+      "purpose": "Republish the byte-identical @e965/xlsx@0.20.3 release files under @ohos-ports-electron/xlsx@0.20.3-electron-oh.0: package.json name/version/description/repository/openharmony only; upstream dev scripts/devDependencies removed; no JavaScript/runtime file changes.",
+      "appliesTo": "package.json from the locked npm baseline.",
+      "sha256": "0d1199d8fc7b205c97fb0a0b43b1766af9d05958386a2a172aa8e9d3dfd6f150"
+    }
+  ]
+}
