@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import argparse, base64, gzip, hashlib, io, json
+import argparse, base64, hashlib, io, json, struct, zlib
 from pathlib import Path
 import tarfile
 
@@ -10,6 +10,45 @@ INV = PORT / 'electron-oh/package-inventory.json'
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
+
+
+def gzip_stored(data: bytes) -> bytes:
+    """Deterministic gzip container with stored (uncompressed) DEFLATE blocks.
+
+    zlib/zlib-ng produce different deflate bytes and even different stored-block
+    chunking, so neither compression level nor 'level 0' is byte-stable across
+    hosts. Writing the container ourselves keeps the frozen tarball identical on
+    Windows and on the Linux CI runner.
+    """
+    out = bytearray(b'\x1f\x8b\x08\x00' + b'\x00\x00\x00\x00' + b'\x00\xff')
+    chunk = 65535
+    offset = 0
+    while offset < len(data):
+        block = data[offset:offset + chunk]
+        offset += len(block)
+        final = 1 if offset >= len(data) else 0
+        out.append(final)
+        out += struct.pack('<HH', len(block), 0xFFFF ^ len(block))
+        out += block
+    if not data:
+        out += b'\x01\x00\x00\xff\xff'
+    out += struct.pack('<II', zlib.crc32(data) & 0xFFFFFFFF, len(data) & 0xFFFFFFFF)
+    return bytes(out)
+
+
+def tar_bytes(files) -> bytes:
+    raw = io.BytesIO()
+    with tarfile.open(fileobj=raw, mode='w', format=tarfile.PAX_FORMAT) as t:
+        for name in sorted(files):
+            data = files[name]
+            ti = tarfile.TarInfo('package/' + name)
+            ti.size = len(data)
+            ti.mode = 0o644
+            ti.mtime = 0
+            ti.uid = ti.gid = 0
+            ti.uname = ti.gname = ''
+            t.addfile(ti, io.BytesIO(data))
+    return raw.getvalue()
 
 
 def main():
@@ -28,21 +67,8 @@ def main():
              for f in sorted((port / 'files').rglob('*')) if f.is_file()}
     assert {k: sha(v) for k, v in files.items()} == json.loads(
         INV.read_text(encoding='utf-8')), 'inventory mismatch'
-    tgz = out / 'candidate.tgz'
-    # A fixed gzip MTIME keeps the container byte-identical across runs and hosts;
-    # the CPU/OS byte is pinned by writing the header through the same Python zlib.
-    with tgz.open('wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz:
-        with tarfile.open(fileobj=gz, mode='w', format=tarfile.PAX_FORMAT) as t:
-            for name in sorted(files):
-                data = files[name]
-                ti = tarfile.TarInfo('package/' + name)
-                ti.size = len(data)
-                ti.mode = 0o644
-                ti.mtime = 0
-                ti.uid = ti.gid = 0
-                ti.uname = ti.gname = ''
-                t.addfile(ti, io.BytesIO(data))
-    data = tgz.read_bytes()
+    data = gzip_stored(tar_bytes(files))
+    (out / 'candidate.tgz').write_bytes(data)
     manifest = {
         'name': lock['candidate']['name'],
         'version': lock['candidate']['version'],

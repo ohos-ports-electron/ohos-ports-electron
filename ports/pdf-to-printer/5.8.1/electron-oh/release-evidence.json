@@ -3,7 +3,7 @@
   "status": "ready",
   "package": "@ohos-ports-electron/pdf-to-printer",
   "version": "5.8.1-electron-oh.0",
-  "candidateSha256": "ed4c041b1996655d8c4d8f8ab2fdb490d992acc23af5875924ea384719a33682",
+  "candidateSha256": "8866fc7abad8bfa5aaa08b0a7f037f265e0b80eb38f1bb0c643e9734c6887e72",
   "device": {
     "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
     "system": "OpenHarmony-7.0.0.109"

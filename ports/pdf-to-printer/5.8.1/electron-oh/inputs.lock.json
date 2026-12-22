@@ -11,8 +11,8 @@
   "candidate": {
     "name": "@ohos-ports-electron/pdf-to-printer",
     "version": "5.8.1-electron-oh.0",
-    "sha256": "ed4c041b1996655d8c4d8f8ab2fdb490d992acc23af5875924ea384719a33682",
-    "integrity": "sha512-ogWeqVOQY+jzlk+tr2kMzI/HCPx8MHE1/HCQ2oyXX67e8kMvlrPkmbE9GOPUICzgTvPr1kY5c34AQsYNEi0rVA==",
+    "sha256": "8866fc7abad8bfa5aaa08b0a7f037f265e0b80eb38f1bb0c643e9734c6887e72",
+    "integrity": "sha512-GSzjmHxvyybCkFF8rp5xoctnuHcLshdx7lknI5HJBZFWY6GkNfLRkgp8CN0Tg7B2NSTXoaaCVX4nnSldcuLZpg==",
     "archiveUrl": null
   },
   "repository": {
