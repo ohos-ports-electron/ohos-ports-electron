@@ -1,0 +1,18 @@
+{
+  "sourceHash": "npm-grunt-contrib-concat@2.1.0",
+  "base": "registry.npmjs.org/grunt-contrib-concat/-/grunt-contrib-concat-2.1.0.tgz",
+  "generated": [],
+  "inputs": [],
+  "files": [
+    "patchs/0001-package-identity.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "name": "package-identity",
+      "purpose": "Republish the byte-identical grunt-contrib-concat@2.1.0 release files under @ohos-ports-electron/grunt-contrib-concat@2.1.0-electron-oh.0: package.json name/version/description/keywords/repository only; no JavaScript/runtime file changes.",
+      "appliesTo": "package.json from the locked npm baseline.",
+      "sha256": "81db43c9f850a0183ad60c3e7805121cf6df673573046755f79d9b82bc41fc2b"
+    }
+  ]
+}

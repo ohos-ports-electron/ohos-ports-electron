@@ -1,0 +1,7 @@
+{
+  "README.md": "06c15d026f539784f5bc0a3912f82ebf24dba8d96f97bd9ba5481d466f0a5184",
+  "package.json": "f7f9e8f626049cecc93ab0444589fb25e1f5e924b19c20e1914cb84ab177dc00",
+  "tasks/concat.js": "1e1d44a4d8d41c9d233209d37f9d75699450782fbfcc6cb9f369eb3196c3015c",
+  "tasks/lib/comment.js": "2cc2b83df011ecf5906c59c60bdef2ae3bdf0d7713c3f465ca1308ba402c82c3",
+  "tasks/lib/sourcemap.js": "0bdcaaacb8e33bffa22efbd69b99d42377e350ded2038c056a776d0a925857a8"
+}
