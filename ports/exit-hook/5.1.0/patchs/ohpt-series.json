@@ -1,0 +1,18 @@
+{
+  "sourceHash": "npm-exit-hook@5.1.0",
+  "base": "registry.npmjs.org/exit-hook/-/exit-hook-5.1.0.tgz",
+  "generated": [],
+  "inputs": [],
+  "files": [
+    "patchs/0001-package-identity.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "name": "package-identity",
+      "purpose": "Republish the byte-identical exit-hook@5.1.0 release files under @ohos-ports-electron/exit-hook@5.1.0-electron-oh.0: package.json name/version/description/keywords/repository only; no JavaScript/runtime file changes.",
+      "appliesTo": "package.json from the locked npm baseline.",
+      "sha256": "ddbc87a77d5999d67cf179c9c0b4e94f89245ec74bffde535a0aaf1519398e17"
+    }
+  ]
+}

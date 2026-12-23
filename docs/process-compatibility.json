@@ -1297,5 +1297,23 @@
       "ports/xlsx/0.20.3/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-22"
+  },
+  "@ohos-ports-electron/radix-ui": {
+    "version": "1.9.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37"
+    ],
+    "electron_note": "两次冷启动：v34.8.6-release、37.2.0；支持范围绑定报告中的引擎哈希。",
+    "main": true,
+    "main_note": "jsdom 26.1.0 夹具下通过 12 项组件/导出/SSR 用例；独立鸿蒙 Node 24.13.0 同样通过，非原生 DOM 支持声明。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "真实 Chromium BrowserWindow 验证 Dialog、Accordion、Checkbox、Tabs 和卸载；未覆盖所有浏览器 API 或布局。",
+    "evidence": [
+      "ports/radix-ui/1.9.1/electron-oh/release-evidence.json",
+      "ports/radix-ui/1.9.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
   }
 }
