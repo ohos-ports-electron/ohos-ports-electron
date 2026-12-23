@@ -1,0 +1,28 @@
+{
+  "name": "@ohos-ports-electron/eslint-config-jquery",
+  "version": "3.0.2-electron-oh.0",
+  "description": "jQuery eslint config (Electron-OH / OpenHarmony port)",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/eslint-config-jquery/3.0.2"
+  },
+  "homepage": "https://contribute.jquery.org/style-guide/js/",
+  "issues": "https://github.com/jquery/eslint-config-jquery/issues",
+  "keywords": [
+    "style guide",
+    "eslint",
+    "config",
+    "lint",
+    "jquery",
+    "eslintconfig",
+    "electron-oh",
+    "openharmony"
+  ],
+  "files": [
+    "index.js"
+  ],
+  "author": "Gaidarenko Oleg <markelog@gmail.com>",
+  "license": "MIT"
+}
