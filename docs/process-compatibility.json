@@ -1391,5 +1391,24 @@
       "ports/clipboard/2.0.11/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/node-jsencrypt":   {
+    "version": "1.0.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 8/8、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 8/8。未验证其他小版本。",
+    "main": true,
+    "main_note": "纯 JavaScript RSA 库在 Electron-OH 主进程内直接加载：默认 1024 位密钥生成、PEM/DER 导入导出、PKCS#1 v1.5 加解密往返、多字节 UTF-8 与非法密文/密钥拒绝均通过；不涉及子进程；Electron-OH 34/37/40 与独立 Node 24.13.0 均 8/8、两次冷启动。",
+    "renderer": false,
+    "renderer_status": "unverified",
+    "renderer_note": "加密库不依赖渲染环境，本次仅在 Electron-OH 主进程与独立 Node 验证，未在渲染进程验证。",
+    "evidence": [
+      "ports/node-jsencrypt/1.0.0/electron-oh/release-evidence.json",
+      "ports/node-jsencrypt/1.0.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
   }
 }
