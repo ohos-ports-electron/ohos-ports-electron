@@ -26,6 +26,7 @@ on:
       - 'ffmpeg build and npm publish'
       - 'jsdom build and npm publish'
       - 'livekit-client build and npm publish'
+      - 'radix-ui build and npm publish'
       - 'react-dialog build and npm publish'
       - 'react-avatar build and npm publish'
       - 'vscode-ripgrep build and npm publish'
