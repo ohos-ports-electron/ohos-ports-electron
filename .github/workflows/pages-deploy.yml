@@ -26,6 +26,7 @@ on:
       - 'ffmpeg build and npm publish'
       - 'jsdom build and npm publish'
       - 'livekit-client build and npm publish'
+      - 'radix-ui build and npm publish'
       - 'react-dialog build and npm publish'
       - 'react-avatar build and npm publish'
       - 'vscode-ripgrep build and npm publish'
@@ -77,6 +78,8 @@ on:
       - 'pdf-to-printer build and npm publish'
       - 'xlsx build and npm publish'
       - 'node-cron build and npm publish'
+      - 'grunt-contrib-concat build and npm publish'
+      - 'exit-hook build and npm publish'
     types: [completed]
   schedule:
     # 姣忓ぉ鍖椾含鏃堕棿鍑屾櫒 2:17锛圲TC 18:17锛夛紝瀹為檯杩愯鏃堕棿鐢?GitHub 璋冨害銆?

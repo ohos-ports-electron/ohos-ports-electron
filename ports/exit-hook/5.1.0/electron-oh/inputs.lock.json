@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "exit-hook",
+  "baseline": {
+    "name": "exit-hook",
+    "version": "5.1.0",
+    "url": "https://registry.npmjs.org/exit-hook/-/exit-hook-5.1.0.tgz",
+    "sha256": "644e471d78302df4c3016bc83103ae2c3c082f9cae0bd2248f97d143b1a5f730",
+    "integrity": "sha512-INjr2xyxHo7bhAqf5ong++GZPPnpcuBcaXUKt03yf7Fie9yWD7FapL4teOU0+awQazGs5ucBh7xWs/AD+6nhog==",
+    "note": "Registry npm tarball exit-hook@5.1.0. All candidate runtime files are byte-identical; only package.json metadata differs (patchs/0001-package-identity.patch)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/exit-hook",
+    "version": "5.1.0-electron-oh.0",
+    "sha256": "a83ecf85a5bf887a4acb78e68a28c3aee302c048558b9c2916f725778b7270ee",
+    "integrity": "sha512-uGiKqgIL4fqvLHnBa+G9LT3fxN2nm6+8+Kc5LPSfpqRyhk9o+o25RBjiDnwAScTe4ACdDTXkDDS26pp/GOhu2g==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on node-24 (Node 24.13.0, 11/11 x2), electron34 (Electron-OH v34.8.6-release, 11/11 x2), electron37 (Electron-OH 37.2.0, 11/11 x2), electron40 (Electron-OH v40.0.1-release, 11/11 x2)."
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "sha256": "ddbc87a77d5999d67cf179c9c0b4e94f89245ec74bffde535a0aaf1519398e17",
+      "appliesTo": "package.json"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/exit-hook/5.1.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

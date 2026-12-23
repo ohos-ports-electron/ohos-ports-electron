@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "aggregate CommonJS and subpath exports",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "native ESM entry and subpath exports",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-02-collapsible",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-03-dialog",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-04-menu",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-05-overlays",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-06-form-controls",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-07-form-input",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-08-navigation",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-09-display",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-10-toast",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "case-11-ssr",
+      "required": true,
+      "scope": "common"
+    },
+    {
+      "name": "real Chromium renderer interactions",
+      "required": false,
+      "scope": "electron"
+    }
+  ]
+}

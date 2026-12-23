@@ -1,0 +1,294 @@
+{
+  "status": "ready",
+  "candidateSha256": "8f2efb7a95c53d830b65d9da60cb633bea71b1a7c990d9bc500e8b96595dc017",
+  "archive": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/radix-ui-1.9.1-electron-oh.0-evidence/radix-ui-1.9.1-electron-oh.0-device-evidence.tar.gz",
+    "sha256": "b83c0e983ecf659eea03d41e3f2a937e2a704e38a6ecdc9595e0dad948e51c68"
+  },
+  "targets": {
+    "node": {
+      "baseline": {
+        "reportSha256": "60606c9f3170f0165b5bf428ae4a17cfd400f60892aae1e8611031fcec1d3465",
+        "status": "passed",
+        "engineSha256": "f91f1fa076d3061db8799f70a50f85e71191764c6a4b2df6fb4936b02885898c",
+        "reportedVersions": {
+          "node": "24.13.0",
+          "acorn": "8.15.0",
+          "ada": "3.3.0",
+          "amaro": "1.1.5",
+          "ares": "1.34.6",
+          "brotli": "1.1.0",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "47.0",
+          "icu": "77.1",
+          "llhttp": "9.3.0",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.67.1",
+          "openssl": "3.5.4",
+          "simdjson": "4.1.0",
+          "simdutf": "6.4.0",
+          "sqlite": "3.50.4",
+          "tz": "2025b",
+          "undici": "7.18.2",
+          "unicode": "16.0",
+          "uv": "1.51.0",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.37",
+          "zlib": "1.3.1-470d3a2",
+          "zstd": "1.5.7"
+        },
+        "pids": [
+          550,
+          691
+        ],
+        "runIds": [
+          "1797990683046-550",
+          "1797990692520-691"
+        ],
+        "pass": [
+          12,
+          12
+        ]
+      },
+      "candidate": {
+        "reportSha256": "557c4420e59b8995da9f7ba62ddb7a2783e231fd802f66c15a5df6f9d1b7ab3e",
+        "status": "passed",
+        "engineSha256": "f91f1fa076d3061db8799f70a50f85e71191764c6a4b2df6fb4936b02885898c",
+        "reportedVersions": {
+          "node": "24.13.0",
+          "acorn": "8.15.0",
+          "ada": "3.3.0",
+          "amaro": "1.1.5",
+          "ares": "1.34.6",
+          "brotli": "1.1.0",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "47.0",
+          "icu": "77.1",
+          "llhttp": "9.3.0",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.67.1",
+          "openssl": "3.5.4",
+          "simdjson": "4.1.0",
+          "simdutf": "6.4.0",
+          "sqlite": "3.50.4",
+          "tz": "2025b",
+          "undici": "7.18.2",
+          "unicode": "16.0",
+          "uv": "1.51.0",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.37",
+          "zlib": "1.3.1-470d3a2",
+          "zstd": "1.5.7"
+        },
+        "pids": [
+          11534,
+          11691
+        ],
+        "runIds": [
+          "1797991436524-11534",
+          "1797991445932-11691"
+        ],
+        "pass": [
+          12,
+          12
+        ]
+      }
+    },
+    "electron34": {
+      "baseline": {
+        "reportSha256": "9407e241001635a479a3d1c02a2a29c9844e08b5cb1599e24744407920500fb7",
+        "status": "passed",
+        "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "acorn": "8.12.1",
+          "ada": "2.9.0",
+          "ares": "1.33.1",
+          "base64": "0.5.2",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "1.4.1",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "8.1.2",
+          "modules": "132",
+          "napi": "9",
+          "nghttp2": "1.61.0",
+          "openssl": "0.0.0",
+          "simdutf": "5.5.0",
+          "tz": "2024b",
+          "undici": "6.20.0",
+          "unicode": "15.1",
+          "uv": "1.46.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.2.152.36-electron.0",
+          "zlib": "1.3.0.1-motley",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          4796,
+          4972
+        ],
+        "runIds": [
+          "1797991029021-4796",
+          "1797991040910-4972"
+        ],
+        "pass": [
+          13,
+          13
+        ]
+      },
+      "candidate": {
+        "reportSha256": "ce70b7706ca1bbc29ae6bc502bc7ba43e8332a344801b6b41232f3a3e94bd41c",
+        "status": "passed",
+        "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+        "reportedVersions": {
+          "node": "20.18.1",
+          "acorn": "8.12.1",
+          "ada": "2.9.0",
+          "ares": "1.33.1",
+          "base64": "0.5.2",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "1.4.1",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "8.1.2",
+          "modules": "132",
+          "napi": "9",
+          "nghttp2": "1.61.0",
+          "openssl": "0.0.0",
+          "simdutf": "5.5.0",
+          "tz": "2024b",
+          "undici": "6.20.0",
+          "unicode": "15.1",
+          "uv": "1.46.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.2.152.36-electron.0",
+          "zlib": "1.3.0.1-motley",
+          "electron": "v34.8.6-release",
+          "chrome": "132.0.6834.161"
+        },
+        "pids": [
+          9995,
+          10405
+        ],
+        "runIds": [
+          "1797991338861-9995",
+          "1797991351591-10405"
+        ],
+        "pass": [
+          13,
+          13
+        ]
+      }
+    },
+    "electron37": {
+      "baseline": {
+        "reportSha256": "0e9ccf68896f0b309d4effa85e31fe956da6dbc9aa960994ff9e02ebf36b8c72",
+        "status": "passed",
+        "engineSha256": "ac04981e723cc8e5ad9d0821948be22e689e3f3be87879c7002e58f4f71aa350",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "acorn": "8.14.1",
+          "ada": "2.9.2",
+          "amaro": "0.4.1",
+          "ares": "1.34.5",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "9.3.0",
+          "modules": "136",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.64.0",
+          "openssl": "0.0.0",
+          "simdjson": "3.12.3",
+          "simdutf": "7.0.0",
+          "tz": "2025b",
+          "undici": "6.21.2",
+          "unicode": "15.1",
+          "uv": "1.52.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.8.258.19-electron.0",
+          "zlib": "1.3.1",
+          "zstd": "1.5.8",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          1277,
+          1777
+        ],
+        "runIds": [
+          "1797990755540-1277",
+          "1797990770231-1777"
+        ],
+        "pass": [
+          13,
+          13
+        ]
+      },
+      "candidate": {
+        "reportSha256": "3966982f393dbe6ed0f29f489d69bb1c17cde580ed5e1e03b5cb4c2f04fb8d3f",
+        "status": "passed",
+        "engineSha256": "ac04981e723cc8e5ad9d0821948be22e689e3f3be87879c7002e58f4f71aa350",
+        "reportedVersions": {
+          "node": "22.17.0",
+          "acorn": "8.14.1",
+          "ada": "2.9.2",
+          "amaro": "0.4.1",
+          "ares": "1.34.5",
+          "brotli": "1.0.9",
+          "cjs_module_lexer": "2.1.0",
+          "cldr": "44.1",
+          "icu": "74.2",
+          "llhttp": "9.3.0",
+          "modules": "136",
+          "napi": "10",
+          "nbytes": "0.1.1",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.64.0",
+          "openssl": "0.0.0",
+          "simdjson": "3.12.3",
+          "simdutf": "7.0.0",
+          "tz": "2025b",
+          "undici": "6.21.2",
+          "unicode": "15.1",
+          "uv": "1.52.0",
+          "uvwasi": "0.0.21",
+          "v8": "13.8.258.19-electron.0",
+          "zlib": "1.3.1",
+          "zstd": "1.5.8",
+          "electron": "37.2.0",
+          "chrome": "138.0.7204.45"
+        },
+        "pids": [
+          8233,
+          9124
+        ],
+        "runIds": [
+          "1797991239385-8233",
+          "1797991256471-9124"
+        ],
+        "pass": [
+          13,
+          13
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Node and main-process DOM cases use jsdom 26.1.0 fixtures, including mocked observers and image loading.",
+    "Chromium case is Electron-only and mandatory for both Electron targets.",
+    "No physical keyboard/mouse accessibility certification or exhaustive browser/layout testing."
+  ],
+  "authentication": "Device evidence archived from this task; CI does not rerun devices."
+}
