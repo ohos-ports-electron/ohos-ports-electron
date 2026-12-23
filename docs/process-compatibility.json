@@ -1315,5 +1315,81 @@
       "ports/radix-ui/1.9.1/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/exit-hook": {
+    "version": "5.1.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 11/11、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 11/11。未验证其他小版本。",
+    "main": true,
+    "main_note": "在 Electron-OH 主进程内直接加载候选包，同步钩子的注册与卸载、监听器复用和参数校验通过；退出码、信号与异步钩子等退出路径由主进程启动的独立 Node 24.13.0 子进程逐项验证。Electron-OH 34/37/40 与独立 Node 均 11/11、两次冷启动。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "依赖 Node 的 process 退出事件、信号和 process.exit；沙箱渲染进程不提供这些能力，退出钩子应注册在 Electron 主进程。未在渲染进程验证。",
+    "evidence": [
+      "ports/exit-hook/5.1.0/electron-oh/release-evidence.json",
+      "ports/exit-hook/5.1.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/grunt-contrib-concat": {
+    "version": "2.1.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 13/13、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 13/13。未验证其他小版本。",
+    "main": true,
+    "main_note": "Grunt 插件在 Electron-OH 主进程内由 grunt 1.5.3 实际加载（按包名 loadNpmTasks 与按路径 loadTasks 两种方式），多目标拼接、分隔符、banner/footer、文件映射与 source-map 用例通过；Electron-OH 34/37/40 与独立 Node 24.13.0 均 13/13、两次冷启动。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "Grunt 任务插件，依赖 Node 文件系统和 Grunt 运行环境，在主进程或构建阶段使用；普通沙箱渲染页面不直接加载。",
+    "evidence": [
+      "ports/grunt-contrib-concat/2.1.0/electron-oh/release-evidence.json",
+      "ports/grunt-contrib-concat/2.1.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/node-cron": {
+    "version": "4.6.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 11/11、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 11/11。未验证其他小版本。",
+    "main": true,
+    "main_note": "在 Electron-OH 主进程内直接加载：表达式校验、按秒调度、时区与夏令时、分布式协调、日志以及后台 daemon 任务均通过。后台任务需要宿主应用随包提供 Node 运行时并通过 NODE_CRON_OHOS_* 环境变量指定路径；Electron-OH 34/37/40 与独立 Node 24.13.0 均 11/11、两次冷启动。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "定时任务库，完整入口包含基于 child_process 的后台任务，普通沙箱渲染页面不能直接使用；未在渲染进程验证。",
+    "evidence": [
+      "ports/node-cron/4.6.0/electron-oh/release-evidence.json",
+      "ports/node-cron/4.6.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/clipboard": {
+    "version": "2.0.11-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 的渲染进程完成设备验证：每个目标 8/8、两次冷启动。该库依赖浏览器 DOM，未提供独立 Node 目标；未验证其他小版本。",
+    "main": false,
+    "main_note": "依赖浏览器 DOM（document、Selection、execCommand），Electron 主进程没有 DOM，不适用。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "在 Electron-OH 渲染进程（开启 contextIsolation、关闭 nodeIntegration 的隔离页面）加载随包 dist/clipboard.js：元素与输入框的复制和剪切、成功与失败事件、触发器绑定与事件委托、选项解析及异常降级 8/8 通过。",
+    "evidence": [
+      "ports/clipboard/2.0.11/electron-oh/release-evidence.json",
+      "ports/clipboard/2.0.11/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
   }
 }
