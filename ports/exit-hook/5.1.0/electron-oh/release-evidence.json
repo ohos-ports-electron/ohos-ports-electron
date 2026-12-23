@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "package": "@ohos-ports-electron/exit-hook",
+  "version": "5.1.0-electron-oh.0",
+  "candidateSha256": "a83ecf85a5bf887a4acb78e68a28c3aee302c048558b9c2916f725778b7270ee",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109",
+    "deviceClass": "HAD-W24",
+    "arch": "aarch64"
+  },
+  "targets": {
+    "node-24": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "11/11 x2",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff",
+      "note": "DevNode-OH Node 24.13.0, private HNP, --jitless with the syscall fallback shim."
+    },
+    "electron34": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "11/11 x2",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b"
+    },
+    "electron37": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "11/11 x2",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541"
+    },
+    "electron40": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "11/11 x2",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+      "note": "v40.0.1-release reports process.platform=ohos; raw device.log shows all cases passed twice."
+    }
+  },
+  "reports": "Full signed HAPs, raw device logs, per-case reports and handoff.json remain in the single-library project (E:\\b\\exit-hook, .local/ws-*); handoff.json binds each report/HAP by SHA256. Baseline is recorded not-run because all candidate runtime files are byte-identical to the published baseline and only package metadata differs."
+}

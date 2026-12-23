@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "grunt-contrib-concat",
+  "baseline": {
+    "name": "grunt-contrib-concat",
+    "version": "2.1.0",
+    "url": "https://registry.npmjs.org/grunt-contrib-concat/-/grunt-contrib-concat-2.1.0.tgz",
+    "sha256": "49f7b26f1ecacef67310b8e898a371bbf02ffd2fc580d704403502925bc2f6ca",
+    "integrity": "sha512-Vnl95JIOxfhEN7bnYIlCgQz41kkbi7tsZ/9a4usZmxNxi1S2YAIOy8ysFmO8u4MN26Apal1O106BwARdaNxXQw==",
+    "note": "Registry npm tarball grunt-contrib-concat@2.1.0. All candidate runtime files are byte-identical; only package.json metadata differs (patchs/0001-package-identity.patch)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/grunt-contrib-concat",
+    "version": "2.1.0-electron-oh.0",
+    "sha256": "aa26ede64739641fbef9f4c8b0bf99509b66caaec448958cd8efd8d3586c0701",
+    "integrity": "sha512-YiPqcs0L2GH255sKhVDjjAQSr25Czcu6qrx9De/ywqkilVPu9Bv/RaLq6qLytzx28LMYpR5QQEZhMrW6A7tQsg==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on node-24 (Node 24.13.0, 13/13 x2), electron34 (Electron-OH v34.8.6-release, 13/13 x2), electron37 (Electron-OH 37.2.0, 13/13 x2), electron40 (Electron-OH v40.0.1-release, 13/13 x2)."
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "sha256": "81db43c9f850a0183ad60c3e7805121cf6df673573046755f79d9b82bc41fc2b",
+      "appliesTo": "package.json"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/grunt-contrib-concat/2.1.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

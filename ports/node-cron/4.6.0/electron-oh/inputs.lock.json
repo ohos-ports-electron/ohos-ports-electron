@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "node-cron",
+  "baseline": {
+    "name": "node-cron",
+    "version": "4.6.0",
+    "url": "https://registry.npmjs.org/node-cron/-/node-cron-4.6.0.tgz",
+    "sha256": "78766bf4f4de32b009259e4e780a9ac8cd7155da970052427e68518cbeecfd32",
+    "integrity": "sha512-Si/bzYiKRHOB8/a99T2+SDGN582ONDMSTlJr5oCkT6GtnqPjZ2s10eoQRYkW9ZHwjVxONL+W8Fb+qR0AHMQsdg==",
+    "note": "Registry npm tarball node-cron@4.6.0. All candidate runtime files are byte-identical; only package.json metadata differs (patchs/0001-package-identity.patch)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/node-cron",
+    "version": "4.6.0-electron-oh.0",
+    "sha256": "94da242519b76990fd397c3b47bdab379a18a15b548165f7e241877b6d7c6a1c",
+    "integrity": "sha512-kqRfvyGTrr916BZ9I7fPeitTZnTMoJDvnmyUpY5+PCY7WcEFLty0C5+xEaWhruZJhdQvdNnYCJZUQr2asBDiKg==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on node-24 (Node 24.13.0, 11/11 x2), electron34 (Electron-OH v34.8.6-release, 11/11 x2), electron37 (Electron-OH 37.2.0, 11/11 x2), electron40 (Electron-OH v40.0.1-release, 11/11 x2)."
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "sha256": "e1159708934e1f215933826f8764596348ea5affc298bc8867ab4058491010b3",
+      "appliesTo": "package.json from the locked npm baseline."
+    },
+    {
+      "file": "patchs/0002-ohos-background-daemon-fork.dist.patch",
+      "sha256": "88505699c7ae15809ba929ed51641bc0e2192f574e7420fcc381dbdcb795772d",
+      "appliesTo": "dist/node-cron.cjs, dist/node-cron.cjs.map, dist/node-cron.js, dist/node-cron.js.map from the locked npm baseline."
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/node-cron/4.6.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

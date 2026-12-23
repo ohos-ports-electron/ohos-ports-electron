@@ -1,0 +1,52 @@
+diff --git a/package.json b/package.json
+index cdf5995..e060cac 100644
+--- a/package.json
++++ b/package.json
+@@ -1,36 +1,32 @@
+ {
+-  "name": "grunt-contrib-concat",
+-  "description": "Concatenate files.",
+-  "version": "2.1.0",
++  "name": "@ohos-ports-electron/grunt-contrib-concat",
++  "description": "Concatenate files. (Electron-OH / OpenHarmony port)",
++  "version": "2.1.0-electron-oh.0",
+   "author": {
+     "name": "Grunt Team",
+     "url": "http://gruntjs.com/"
+   },
+-  "repository": "gruntjs/grunt-contrib-concat",
++  "repository": {
++    "type": "git",
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/grunt-contrib-concat/2.1.0"
++  },
+   "license": "MIT",
+   "engines": {
+     "node": ">=0.12.0"
+   },
+   "main": "tasks/concat.js",
+-  "scripts": {
+-    "test": "grunt test"
+-  },
+   "dependencies": {
+     "chalk": "^4.1.2",
+     "source-map": "^0.5.3"
+   },
+-  "devDependencies": {
+-    "grunt": "^1.4.1",
+-    "grunt-contrib-clean": "^2.0.0",
+-    "grunt-contrib-internal": "^7.0.0",
+-    "grunt-contrib-jshint": "^3.2.0",
+-    "grunt-contrib-nodeunit": "^4.0.0"
+-  },
+   "peerDependencies": {
+     "grunt": ">=1.4.1"
+   },
+   "keywords": [
+-    "gruntplugin"
++    "gruntplugin",
++    "electron-oh",
++    "openharmony"
+   ],
+   "files": [
+     "tasks"

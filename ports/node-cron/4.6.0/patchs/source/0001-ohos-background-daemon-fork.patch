@@ -1,0 +1,64 @@
+From: OHPT <ohpt@localhost>
+Subject: [PATCH 1/1] ohos-background-daemon-fork
+
+HarmonyOS PC app domain: fork the background daemon with an explicit private-HNP node binary, --jitless and a cleaned env (LD_* / Electron vars stripped, HNP LD_LIBRARY_PATH/LD_PRELOAD injected from NODE_CRON_OHOS_*); original fork path kept for other platforms.
+Applies on both process.platform values reported by Electron-OH on HarmonyOS PC: openharmony (34/37) and ohos (40).
+
+diff --git a/src/tasks/background-scheduled-task/background-scheduled-task.ts b/src/tasks/background-scheduled-task/background-scheduled-task.ts
+index 819fde3..fe0fa0e 100644
+--- a/src/tasks/background-scheduled-task/background-scheduled-task.ts
++++ b/src/tasks/background-scheduled-task/background-scheduled-task.ts
+@@ -1,6 +1,6 @@
+ import { dirname, resolve as resolvePath } from 'path';
+ import { fileURLToPath } from 'url';
+-import { fork, ChildProcess} from 'child_process';
++import { fork, ChildProcess, ForkOptions} from 'child_process';
+ 
+ import { Execution, LastRun, ScheduledTask, TaskContext, TaskEvent, TaskOptions } from '../scheduled-task';
+ import { createID } from '../../create-id';
+@@ -16,6 +16,35 @@ import { RunCoordinator, SkipReason, resolveRunCoordinator } from '../../coordin
+ // __filename.
+ const daemonPath = resolvePath(dirname(fileURLToPath(import.meta.url)), 'daemon.js');
+ 
++// HarmonyOS PC: the app domain only executes binaries shipped in the app's
++// private HNP, V8 JIT cannot allocate executable memory (a plain fork child
++// dies on SIGTRAP) and libuv's io_uring/close_range syscalls are killed by
++// seccomp (SIGSYS). The daemon therefore has to be forked with an explicit
++// node binary, `--jitless` and a cleaned environment. Paths/flags are supplied
++// by the embedding app through NODE_CRON_OHOS_NODE,
++// NODE_CRON_OHOS_LD_LIBRARY_PATH and NODE_CRON_OHOS_LD_PRELOAD, because a
++// library cannot know its host package's HNP layout. Other platforms keep
++// using the default `fork(daemonPath)` below.
++function forkOptions(): ForkOptions | undefined {
++  // The installed @types/node predates HarmonyOS; the runtime value is
++  // 'openharmony' on Electron-OH 34/37 and 'ohos' on Electron-OH 40.
++  const platform = process.platform as string;
++  if (platform !== 'openharmony' && platform !== 'ohos') return undefined;
++
++  const childEnv: NodeJS.ProcessEnv = { ...process.env };
++  for (const key of Object.keys(childEnv)) {
++    if (/^(ELECTRON_|OHOS_SOCKET|HNP_|MALI_|UBSAN_|LD_)/.test(key)) delete childEnv[key];
++  }
++  const libDir = process.env.NODE_CRON_OHOS_LD_LIBRARY_PATH;
++  if (libDir) childEnv.LD_LIBRARY_PATH = libDir;
++  const preload = process.env.NODE_CRON_OHOS_LD_PRELOAD;
++  if (preload) childEnv.LD_PRELOAD = preload;
++  childEnv.UV_USE_IO_URING = '0';
++
++  const execPath = process.env.NODE_CRON_OHOS_NODE || process.execPath;
++  return { execPath, execArgv: ['--jitless'], env: childEnv };
++}
++
+ class TaskEmitter extends EventEmitter{}
+ 
+ class BackgroundScheduledTask implements ScheduledTask{
+@@ -272,7 +301,8 @@ class BackgroundScheduledTask implements ScheduledTask{
+       let startSucceeded = false;
+ 
+       try {
+-        this.forkProcess = fork(daemonPath);
++        const ohosOptions = forkOptions();
++        this.forkProcess = ohosOptions ? fork(daemonPath, [], ohosOptions) : fork(daemonPath);
+ 
+         this.forkProcess.on('error', (err) => {
+           failStart(new Error(`Error on daemon: ${err.message}`));
