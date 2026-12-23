@@ -16,6 +16,11 @@ PORT = Path(__file__).resolve().parents[2]
 LOCK = PORT / 'electron-oh/inputs.lock.json'
 INVENTORY = PORT / 'electron-oh/package-inventory.json'
 METADATA = PORT / 'electron-oh/metadata/package.json'
+# The published candidate was frozen on Windows, where the executable bit of the
+# upstream git hook cannot be stored. Linux CI keeps that bit when extracting the
+# baseline and would pack different bytes, so the hook is normalised to the
+# published mode before packing.
+MODE_NORMALIZATION = {'.husky/pre-commit': 0o644}
 
 
 def sha(data):
@@ -60,6 +65,10 @@ def main():
         assert sha(patch.read_bytes()) == patch_info['sha256'], 'patch hash mismatch'
         subprocess.run(['git', 'apply', '-p1', '--whitespace=nowarn', str(patch)], cwd=package, check=True)
     assert (package / 'package.json').read_bytes() == METADATA.read_bytes(), 'metadata/package.json differs from patched baseline package.json'
+    for relative, mode in MODE_NORMALIZATION.items():
+        target = package / relative
+        assert target.is_file(), f'mode normalization target missing: {relative}'
+        os.chmod(target, mode)
     expected = json.loads(INVENTORY.read_text(encoding='utf-8'))
     result = subprocess.run([npm_cmd(), 'pack', '--ignore-scripts', '--json', '--pack-destination', str(out)],
                             cwd=package, check=True, capture_output=True, text=True, encoding='utf-8')
@@ -73,6 +82,7 @@ def main():
         assert len(names) == len(set(names)), 'duplicate candidate entries'
         for member in archive.getmembers():
             assert member.isfile() and member.name.startswith('package/') and '..' not in Path(member.name).parts, 'unsafe candidate entry'
+            assert not member.mode & 0o111, f'executable entry in candidate: {member.name}'
             files[member.name[8:]] = hashlib.sha256(archive.extractfile(member).read()).hexdigest()
     meta = json.loads((package / 'package.json').read_text(encoding='utf-8'))
     assert meta['name'] == lock['candidate']['name'] and meta['version'] == lock['candidate']['version'], 'wrong target identity'
