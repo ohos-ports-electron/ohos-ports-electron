@@ -1,0 +1,35 @@
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+-  "name": "radix-ui",
+-  "version": "1.9.1",
++  "name": "@ohos-ports-electron/radix-ui",
++  "version": "1.9.1-electron-oh.0",
+   "license": "MIT",
+   "source": "./src/index.ts",
+   "main": "./dist/index.js",
+@@ -119,8 +119,8 @@
+   "homepage": "https://radix-ui.com/primitives",
+   "repository": {
+     "type": "git",
+-    "url": "git+https://github.com/radix-ui/primitives.git",
+-    "directory": "packages/react/radix-ui"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/radix-ui/1.9.1"
+   },
+   "bugs": {
+     "url": "https://github.com/radix-ui/primitives/issues"
+@@ -143,5 +143,10 @@
+         "./*"
+       ]
+     }
++  },
++  "publishConfig": {
++    "access": "public",
++    "registry": "https://registry.npmjs.org/",
++    "tag": "electron-oh"
+   }
+-}
+\ No newline at end of file
++}
