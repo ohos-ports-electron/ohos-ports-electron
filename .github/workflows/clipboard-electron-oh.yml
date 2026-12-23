@@ -72,7 +72,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/host"
           cd "$RUNNER_TEMP/host"
           npm init -y >/dev/null
-          npm install "$RUNNER_TEMP/bundle/candidate.tgz" --no-audit --no-fund
+          npm install "$RUNNER_TEMP/bundle/candidate.tgz" jsdom@26.1.0 --no-audit --no-fund
           node "$GITHUB_WORKSPACE/$PORT/electron-oh/tests/smoke.cjs"
 
   publish:
