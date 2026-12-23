@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "clipboard",
+  "baseline": {
+    "name": "clipboard",
+    "version": "2.0.11",
+    "url": "https://registry.npmjs.org/clipboard/-/clipboard-2.0.11.tgz",
+    "sha256": "735f1b1e9ac7266401ed5f72728738007599ce6e1f3b14e490dab8b0fd1b653f",
+    "integrity": "sha512-C+0bbOqkezLIsmWSvlsXS0Q0bmkugu7jcfMIACB+RDEntIzQIkdr148we28AfSloQLRdZlYL/QYyrq05j/3Faw==",
+    "note": "Registry npm tarball clipboard@2.0.11. All candidate runtime files are byte-identical; only package.json metadata differs (patchs/0001-package-identity.patch)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/clipboard",
+    "version": "2.0.11-electron-oh.0",
+    "sha256": "183e84f2116efbdd49eb819ce9e280e3f81029ac1a75d47de92c3e85cb021b65",
+    "integrity": "sha512-R9KLWk2zj0xY3JejjNZFtvDlPdsWfbtth2Ff/IcOQc8WrJ5MxKBfcCKSPYFcBDtNtdzs8q4p8g4qsNJ6WArqMA==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on electron34 (Electron-OH v34.8.6-release, 8/8 x2), electron37 (Electron-OH 37.2.0, 8/8 x2), electron40 (Electron-OH v40.0.1-release, 8/8 x2)."
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "sha256": "6b4cb78b496b877ad3e93abf2afdff5200503d31b7f9c4902a922926752a8bff",
+      "appliesTo": "package.json from the locked npm baseline."
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/clipboard/2.0.11"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@ohos-ports-electron/clipboard",
+  "version": "2.0.11-electron-oh.0",
+  "description": "Modern copy to clipboard. No Flash. Just 2kb (Electron-OH / OpenHarmony port)",
+  "homepage": "https://clipboardjs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/clipboard/2.0.11"
+  },
+  "license": "MIT",
+  "main": "dist/clipboard.js",
+  "types": "src/clipboard.d.ts",
+  "keywords": [
+    "clipboard",
+    "copy",
+    "cut",
+    "electron-oh",
+    "openharmony"
+  ],
+  "dependencies": {
+    "good-listener": "^1.2.2",
+    "select": "^1.1.2",
+    "tiny-emitter": "^2.0.0"
+  },
+  "lint-staged": {
+    "*.{js,css,md}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  }
+}
