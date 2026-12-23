@@ -1,0 +1,18 @@
+{
+  "sourceHash": "npm-clipboard@2.0.11",
+  "base": "registry.npmjs.org/clipboard/-/clipboard-2.0.11.tgz",
+  "generated": [],
+  "inputs": [],
+  "files": [
+    "patchs/0001-package-identity.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "name": "package-identity",
+      "purpose": "Republish the clipboard@2.0.11 release files under @ohos-ports-electron/clipboard@2.0.11-electron-oh.0: package.json name/version/description/keywords/repository only.",
+      "appliesTo": "package.json from the locked npm baseline.",
+      "sha256": "6b4cb78b496b877ad3e93abf2afdff5200503d31b7f9c4902a922926752a8bff"
+    }
+  ]
+}
