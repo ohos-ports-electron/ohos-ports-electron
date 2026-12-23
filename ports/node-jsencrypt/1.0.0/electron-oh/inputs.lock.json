@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "node-jsencrypt",
+    "version": "1.0.0",
+    "url": "https://registry.npmjs.org/node-jsencrypt/-/node-jsencrypt-1.0.0.tgz",
+    "sha256": "9bcce008b89466476ddcbf1b9250a2b426f30c3f37ffb75f7173ac38487dac8d",
+    "integrity": "sha512-ANQ/XkOVS02R89MtfoelFxarMsLA12nlOT802VS4LVhl+JRSRZIvkLIjvKYZmIar+mENUkR9mBKUdcdiPy/7lA==",
+    "note": "Registry npm tarball node-jsencrypt@1.0.0. Every candidate file except package/package.json is byte-identical to the baseline; the candidate is produced by rebasing the baseline tarball (no npm pack step)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/node-jsencrypt",
+    "version": "1.0.0-electron-oh.0",
+    "archiveUrl": null,
+    "sha256": "d87c76d3a7492df7fdad72aa7fd927c0a8878e2743a82af7e251c649ce62554a",
+    "integrity": "sha512-tvLHD4FHrLmqbjsOQvHIuMJEKjJJc1aIReN8Frf1JA2eY3d/SWg6NHkXUfeCRhLy99v3JO5vt7pop07DXphLYg==",
+    "note": "Frozen candidate bytes verified on node-24 (8/8 x2), electron34 (8/8 x2), electron37 (8/8 x2), electron40 (8/8 x2)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/node-jsencrypt/1.0.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "upstreamName": "node-jsencrypt"
+}
