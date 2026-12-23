@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "eslint-config-jquery",
+  "baseline": {
+    "name": "eslint-config-jquery",
+    "version": "3.0.2",
+    "url": "https://registry.npmjs.org/eslint-config-jquery/-/eslint-config-jquery-3.0.2.tgz",
+    "sha256": "aadce316783177bd98c68737fa9b24a3cd28ff2c0e5632a8a9588fadb4363713",
+    "integrity": "sha512-1CdP7AY5ZuhDGUXz+/b7FwhRnDoK0A1swz+2nZ+zpEYJ3EyV085AOAfpFJL2s+ioHDspNQEsGSsl9uUEm9/f/g==",
+    "note": "Registry npm tarball eslint-config-jquery@3.0.2. All candidate runtime files are byte-identical; only package.json metadata differs (patchs/0001-package-identity.patch)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/eslint-config-jquery",
+    "version": "3.0.2-electron-oh.0",
+    "sha256": "961a478c2760ee26efa2964746e01b30c1fa4419688181e76eb785cecad371e4",
+    "integrity": "sha512-2/sLBxxwmh62/BT59OctZY1Ag3FxS/r7EPnXU6Nkwt4XfkkZd7OKrt44zpwhu1Gw6eTv9PLIOlx/xqH8T1+W+g==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on node-24 (Node 24.13.0, 50/50 x2), electron34 (Electron-OH v34.8.6-release, 50/50 x2), electron37 (Electron-OH 37.2.0, 50/50 x2), electron40 (Electron-OH v40.0.1-release, 50/50 x2)."
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "sha256": "adb69f86c4f1e6dcad119f0907ed50c6269d35664bf83f0990a7a9638ff9ed25",
+      "appliesTo": "package.json from the locked npm baseline."
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/eslint-config-jquery/3.0.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

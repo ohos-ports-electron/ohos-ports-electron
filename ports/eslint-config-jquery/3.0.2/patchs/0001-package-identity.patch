@@ -1,0 +1,43 @@
+diff --git a/package.json b/package.json
+index f1d678f..1e38d31 100644
+--- a/package.json
++++ b/package.json
+@@ -1,14 +1,12 @@
+ {
+-  "name": "eslint-config-jquery",
+-  "version": "3.0.2",
+-  "description": "jQuery eslint config",
++  "name": "@ohos-ports-electron/eslint-config-jquery",
++  "version": "3.0.2-electron-oh.0",
++  "description": "jQuery eslint config (Electron-OH / OpenHarmony port)",
+   "main": "index.js",
+-  "scripts": {
+-    "test": "eslint ."
+-  },
+   "repository": {
+     "type": "git",
+-    "url": "jquery/eslint-config-jquery"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/eslint-config-jquery/3.0.2"
+   },
+   "homepage": "https://contribute.jquery.org/style-guide/js/",
+   "issues": "https://github.com/jquery/eslint-config-jquery/issues",
+@@ -18,14 +16,13 @@
+     "config",
+     "lint",
+     "jquery",
+-    "eslintconfig"
++    "eslintconfig",
++    "electron-oh",
++    "openharmony"
+   ],
+   "files": [
+     "index.js"
+   ],
+   "author": "Gaidarenko Oleg <markelog@gmail.com>",
+-  "license": "MIT",
+-  "devDependencies": {
+-    "eslint": "^8.5.0"
+-  }
++  "license": "MIT"
+ }

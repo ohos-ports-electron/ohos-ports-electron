@@ -1,0 +1,18 @@
+{
+  "sourceHash": "npm-eslint-config-jquery@3.0.2",
+  "base": "registry.npmjs.org/eslint-config-jquery/-/eslint-config-jquery-3.0.2.tgz",
+  "generated": [],
+  "inputs": [],
+  "files": [
+    "patchs/0001-package-identity.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "name": "package-identity",
+      "purpose": "Republish the eslint-config-jquery@3.0.2 release files under @ohos-ports-electron/eslint-config-jquery@3.0.2-electron-oh.0: package.json name/version/description/keywords/repository only.",
+      "appliesTo": "package.json from the locked npm baseline.",
+      "sha256": "adb69f86c4f1e6dcad119f0907ed50c6269d35664bf83f0990a7a9638ff9ed25"
+    }
+  ]
+}
