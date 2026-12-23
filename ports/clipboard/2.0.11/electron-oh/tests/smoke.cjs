@@ -5,7 +5,6 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
 const { createRequire } = require('node:module');
 
 const req = createRequire(path.join(process.cwd(), 'package.json'));
@@ -16,15 +15,11 @@ assert.equal(pkgJson.version, '2.0.11-electron-oh.0');
 assert.equal(pkgJson.main, 'dist/clipboard.js');
 assert.equal(fs.existsSync(path.join(pkgRoot, 'dist', 'clipboard.js')), true);
 
-// Resolve jsdom only after making sure it is installed: Node caches a failed module lookup
-// for the lifetime of the process, so a require after the install would still fail.
-let JSDOM;
+// jsdom is installed by the compatibility job next to the candidate; the test only loads it.
 if (!fs.existsSync(path.join(process.cwd(), 'node_modules', 'jsdom', 'package.json'))) {
-  const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
-  const install = spawnSync(process.execPath, [npmCli, 'install', '--no-save', '--no-audit', '--no-fund', 'jsdom@26.1.0'], { encoding: 'utf8' });
-  if (install.status !== 0) throw new Error('jsdom install failed: ' + install.stdout + install.stderr);
+  throw new Error('jsdom@26.1.0 is not installed in this host project; run npm install <candidate.tgz> jsdom@26.1.0 first');
 }
-({ JSDOM } = req('jsdom'));
+const { JSDOM } = req('jsdom');
 
 const dom = new JSDOM('<!doctype html><html><head></head><body>'
   + '<button id="copy" data-clipboard-text="hello smoke"><span>Copy</span></button>'
