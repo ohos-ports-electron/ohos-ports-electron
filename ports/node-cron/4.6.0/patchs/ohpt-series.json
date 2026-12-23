@@ -1,0 +1,32 @@
+{
+  "sourceHash": "npm-node-cron@4.6.0",
+  "base": "registry.npmjs.org/node-cron/-/node-cron-4.6.0.tgz",
+  "generated": [],
+  "inputs": [],
+  "files": [
+    "patchs/0001-package-identity.patch",
+    "patchs/0002-ohos-background-daemon-fork.dist.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-package-identity.patch",
+      "name": "package-identity",
+      "purpose": "Republish the node-cron@4.6.0 release files under @ohos-ports-electron/node-cron@4.6.0-electron-oh.0: package.json name/version/description/keywords/repository only.",
+      "appliesTo": "package.json from the locked npm baseline.",
+      "sha256": "e1159708934e1f215933826f8764596348ea5affc298bc8867ab4058491010b3"
+    },
+    {
+      "file": "patchs/0002-ohos-background-daemon-fork.dist.patch",
+      "name": "ohos-background-daemon-fork",
+      "purpose": "Compiled effect of the OpenHarmony background-daemon fork patch: fork the daemon with the private-HNP node binary, --jitless and a cleaned environment when process.platform is openharmony or ohos; other platforms keep the default fork path.",
+      "appliesTo": "dist/node-cron.cjs, dist/node-cron.cjs.map, dist/node-cron.js, dist/node-cron.js.map from the locked npm baseline.",
+      "sha256": "88505699c7ae15809ba929ed51641bc0e2192f574e7420fcc381dbdcb795772d"
+    }
+  ],
+  "source": {
+    "base": "0be2ca03ffebc79fa823081b8a44bff6f731a583 (tag v4.6.0)",
+    "file": "patchs/source/0001-ohos-background-daemon-fork.patch",
+    "sha256": "0debcb4ced2c9961cfe07ca5786e5f5f9b4b46b0224c46c827859b0cbedf4ca8",
+    "note": "TypeScript source patch kept for provenance; the distributed dist files are produced from it and delivered through the dist patch above."
+  }
+}

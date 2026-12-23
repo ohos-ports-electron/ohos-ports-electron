@@ -1,0 +1,63 @@
+{
+  "name": "@ohos-ports-electron/node-cron",
+  "version": "4.6.0-electron-oh.0",
+  "description": "Job scheduling for Node.js with overlap prevention, distributed coordination, and background tasks. Zero dependencies, written in TypeScript. (Electron-OH / OpenHarmony port)",
+  "author": "Lucas Merencia",
+  "license": "ISC",
+  "homepage": "https://nodecron.com",
+  "type": "module",
+  "main": "./dist/node-cron.cjs",
+  "module": "./dist/node-cron.js",
+  "types": "./dist/node-cron.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/node-cron.d.ts",
+        "default": "./dist/node-cron.js"
+      },
+      "require": {
+        "types": "./dist/node-cron.d.cts",
+        "default": "./dist/node-cron.cjs"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist/"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/node-cron/4.6.0"
+  },
+  "keywords": [
+    "cron",
+    "crontab",
+    "cronjob",
+    "node-cron",
+    "scheduler",
+    "task-scheduler",
+    "job-scheduler",
+    "schedule",
+    "scheduled-tasks",
+    "task",
+    "job",
+    "typescript",
+    "nodejs",
+    "background-jobs",
+    "distributed-cron",
+    "overlap-prevention",
+    "cron-jobs",
+    "electron-oh",
+    "openharmony"
+  ],
+  "bugs": {
+    "url": "https://github.com/node-cron/node-cron/issues"
+  }
+}
