@@ -1,0 +1,21 @@
+{
+  "package.json": "7420b67b7637d409061209b193dd709934f3ea22a23f56f355c3d200597d7423",
+  ".editorconfig": "29f415a7134062e36faa312c9bf4a20dd48375c5895003b2ff0fc01cc21b7ab8",
+  ".gitattributes": "e753774a5c6c845d5b43db5e4e133c8b7308c233f036517be1e2ae01cb068790",
+  ".travis.yml": "4f353dff912de6ccc1ad952e51bf6e9ebfe7c927e6b7cf60601e460a118afe96",
+  "commit-msg-hook.js": "b4857719136b30d75f3f0b4346d4b8b5487937b9f17f4fe9531ab89da55e3aa5",
+  "commitplease.js": "4d2c136f2534c45176cb8f7faf5875bed25ba1a43d3782362897817207c06d03",
+  "index.js": "0e12993fd91b63d3793cc63fa10d9978ad1769a6b700dddbaee5b1baf4d79d83",
+  "install.js": "8dde7e4da924e6757bc325f6c36b434e89266191d9d6defa41ae5cedff6d68a9",
+  "prepare-commit-msg-hook.js": "9a240367c294fa07d0ce5af0e218bd5a209d5183023b62c252014dcf4b2566d2",
+  "README.md": "37424ea05ef2e31969af9f146162a0debf764e0ad949c201bb6fca278385df4d",
+  "test.js": "232cccb430f590684beb63660b72cc133c81bf415ae9d388d30033063f8898ce",
+  "uninstall.js": "80dda2d735222b25ebdf082a5175c00cb1d4693b926ceacce4ef8e7e39a0afbc",
+  "lib/defaults.js": "7df9241f3d7aac0599e31d4947075431cad05cf2522ffa500f61f861c7eee1b6",
+  "lib/sanitize.js": "5e1378f253fc5d0255665403e3fb827ee66a5340be9d3c7ba44196c67df00c1e",
+  "lib/styles/angular.js": "edcce45fb840ea9819b1560d96f2ef4a59f4af0a62ef4eb03ada054e921257c3",
+  "lib/styles/jquery.js": "d104475fc0571da285a4462f9caed0e35cf6b08eaf0c7f73d77078e546a8b6ce",
+  "lib/utils/limits.js": "03c54079a23109f46c3dfedc2e9c2d1f75ba5e874ac03ab6bcd85d7f2484d763",
+  "lib/utils/tickets.js": "952b8801534235ff48dfb4b5c1fd91308f81b2a2d88ca93b864a281f63faf85b",
+  "lib/validate.js": "4b14cb7c5b9c7dba3711237283c45f9266b07f1ba165b319effe70c018390e4e"
+}
