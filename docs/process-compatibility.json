@@ -1429,5 +1429,24 @@
       "ports/eslint-config-jquery/3.0.2/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/grunt-git-authors":   {
+    "version": "3.2.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 12/12、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 12/12。未验证其他小版本。",
+    "main": true,
+    "main_note": "Grunt 任务插件在 Electron-OH 主进程内由 grunt 加载（按包名与 tasks 目录两种入口），调用随包提供的私有 HNP git：按首次贡献/贡献次数排序、.mailmap 归一、priorAuthors、dir pathspec、错误码契约、AUTHORS.txt 与 package.json 回填以及 authors/update-authors/update-contributors 三个任务均通过；Electron-OH 34/37/40 与独立 Node 24.13.0 均 12/12、两次冷启动。Electron-OH 40 上套件使用异步 child_process.spawn（该引擎同步回收子进程会卡死）；库自身经 spawnback 本就异步启动 git。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "Grunt 构建任务插件，依赖 Node 文件系统、Grunt 运行环境和外部 git 可执行文件，在主进程或构建阶段使用；普通沙箱渲染页面不直接加载。",
+    "evidence": [
+      "ports/grunt-git-authors/3.2.0/electron-oh/release-evidence.json",
+      "ports/grunt-git-authors/3.2.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-24"
   }
 }
