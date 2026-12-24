@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "grunt-git-authors",
+    "version": "3.2.0",
+    "url": "https://registry.npmjs.org/grunt-git-authors/-/grunt-git-authors-3.2.0.tgz",
+    "sha256": "1ffd06b67cc28108f0d562cdfb02aff50ae1eb4d48417a9f4c65cc79bf869ed7",
+    "integrity": "sha512-uDJGPKoO7H93wUnnDPsNIdIrfhifyhQln2tG1ulH25ceFeKuKTrTKYytzTUuxeaspss2t66amQlgaqUS9yo+2w==",
+    "note": "Registry npm tarball grunt-git-authors@3.2.0. Every candidate file except package/package.json is byte-identical to the baseline; the candidate is produced by rebasing the baseline tarball (no npm pack step)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/grunt-git-authors",
+    "version": "3.2.0-electron-oh.0",
+    "archiveUrl": null,
+    "sha256": "6ba3b6f614257780e27e958c50c3214661ce0ee28babfbb1559d9d7dbe90ffc7",
+    "integrity": "sha512-4UZsYUTJI5SraxiO56YNfCVYDuGGa2FcyQjmTwH9dFFe30ncjTVCukNlgG9A8awlCue+8ax4GrvZ1J+iSdlXAg==",
+    "note": "Frozen candidate bytes verified on node-24 (12/12 x2), electron34 (12/12 x2), electron37 (12/12 x2), electron40 (12/12 x2)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/grunt-git-authors/3.2.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "upstreamName": "grunt-git-authors"
+}
