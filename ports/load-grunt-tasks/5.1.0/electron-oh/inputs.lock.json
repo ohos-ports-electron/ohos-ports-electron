@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "load-grunt-tasks",
+    "version": "5.1.0",
+    "url": "https://registry.npmjs.org/load-grunt-tasks/-/load-grunt-tasks-5.1.0.tgz",
+    "sha256": "2717dad22ac9429ca43e1f5a48968d6f5f3524dc243f3934c6aa02471d6f364c",
+    "integrity": "sha512-oNj0Jlka1TsfDe+9He0kcA1cRln+TMoTsEByW7ij6kyktNLxBKJtslCFEvFrLC2Dj0S19IWJh3fOCIjLby2Xrg==",
+    "note": "Registry tarball; every candidate file except package.json is byte-identical to the baseline."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/load-grunt-tasks",
+    "version": "5.1.0-electron-oh.0",
+    "sha256": "d74d5828eff85b998967f15fa4fb144d5f34824d0f8006ba9c2e001bca5c57e8",
+    "integrity": "sha512-ihRlvX9AUCzz79zFHWBsOiegxReMTRqzjrDE50RjfErwhZB/DbIGUP8Ati8puUGWF5NITKvxGL0+zgXyOPNFFg==",
+    "archiveUrl": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/load-grunt-tasks/5.1.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

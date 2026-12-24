@@ -1,0 +1,6 @@
+{
+  "sourceHash": "not-applicable-zero-source-patch",
+  "generated": [],
+  "patches": [],
+  "note": "No source patch; index.js, license and readme.md are byte-identical to upstream load-grunt-tasks@5.1.0; only package.json identity/metadata differ."
+}
