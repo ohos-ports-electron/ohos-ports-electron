@@ -1,0 +1,6 @@
+{
+  "sourceHash": "not-applicable-zero-source-patch",
+  "generated": [],
+  "patches": [],
+  "note": "No source patch; tasks/bowercopy.js and package metadata files are byte-identical to upstream grunt-bowercopy@1.2.5; only package.json identity/metadata and README carrier differ."
+}

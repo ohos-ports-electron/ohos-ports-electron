@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "grunt-bowercopy",
+    "version": "1.2.5",
+    "url": "https://registry.npmjs.org/grunt-bowercopy/-/grunt-bowercopy-1.2.5.tgz",
+    "sha256": "cd179241972c3cc0076b54d3d26a17d592b029467c96fdac91aedbc199dcb244",
+    "integrity": "sha512-add3pqWmE5vt2o+TkgV4hr6jQLCZRtupuGXgDGDzfQAzka+EGMPsjGmVC8wUYhoAC+6j46zUIc3cv4dMmXC3zA==",
+    "note": "Registry tarball; candidate tasks/bowercopy.js and most files are byte-identical to the baseline; only package.json identity and README differ."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/grunt-bowercopy",
+    "version": "1.2.5-electron-oh.0",
+    "sha256": "aabd2655048bcbc7c9b6df975d25b83b4cbf83015473b77c262b3ca3510eec1f",
+    "integrity": "sha512-AxAzzaUZ6Uco8DYOTT9KeVKsRDnBrSAHJv65kP1rKJqvzpS21HvnSCySOT1O5CS/TLJfXJz50uYIRHQTIbj53A==",
+    "archiveUrl": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/grunt-bowercopy/1.2.5"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

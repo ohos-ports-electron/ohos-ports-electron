@@ -1,0 +1,15 @@
+{
+  ".bowerrc": "d25a7f6d4cd3c170d76c6dce865e735c145533c78bb0725569cdef75df0603d7",
+  ".editorconfig": "f13795ac4831a4b820401aa16cb8cdea5faaf0b208c86effabdcd5f41716d4e7",
+  ".jshintrc": "41e23456e13fe8d9d27ae784e3f9aa7adc87af2074dc9326c07acfc129964422",
+  ".travis.yml": "a7652ce6a3cc5ce3850603470aa35f878a8e7fa72784fdda21f7c9f5955649ab",
+  "CONTRIBUTING.md": "002fba6a089eebb3b4c0fda3d5be891a4b8266dca921b35b0b7cb618fb96a170",
+  "Gruntfile.js": "411aafddc043040c1bd4e2ad2ed5f400db1e6db23c0abed8f326b324d17257a8",
+  "README.md": "948e64ec4d2b772b5e60cc5693c861bff43955f388a329f56450e35648a59fab",
+  "bower.json": "1a84a5edb54cfa6cd0779a2588d81d40cd6d270f771ae366e9bdee705e443beb",
+  "package.json": "9a83ba81b4e0b449b7d67a16e6241ab04415b1240be1dbd38abca37c0d858249",
+  "tasks/bowercopy.js": "974961e995248ae399d9f605d65ebc5b2a177a100f1e27e6298a5813038ed39e",
+  "test/bowercopy_test.js": "6d420c48b19d9bc3ad987779ba30798afc9f1bd2bb3fb0519931b25a24ab7498",
+  "test/golden_files/jquery.ui.core.js": "6da0c67cbc7ca7b9feeffbb8c8f112d054f9138df801ea2c73548a853f45b284",
+  "test/golden_files/jquery.ui.widget.js": "43256a605f2ad966962d8a11789a2a925c5cd61342364b3d79fb38b973c385d6"
+}

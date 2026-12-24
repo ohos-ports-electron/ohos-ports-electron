@@ -1,0 +1,56 @@
+{
+  "name": "@ohos-ports-electron/grunt-bowercopy",
+  "version": "1.2.5-electron-oh.0",
+  "description": "Scrupulously manage file locations for bower dependencies. (Electron-OH / OpenHarmony port)",
+  "homepage": "https://github.com/timmywil/grunt-bowercopy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/grunt-bowercopy/1.2.5"
+  },
+  "bugs": "https://github.com/timmywil/grunt-bowercopy/issues",
+  "author": {
+    "name": "Timmy Willison",
+    "email": "timmywillisn@gmail.com",
+    "url": "http://timmywillison.com"
+  },
+  "keywords": [
+    "gruntplugin",
+    "bowercopy",
+    "bower",
+    "copy"
+  ],
+  "engines": {
+    "node": ">= 0.10.0"
+  },
+  "licenses": [
+    {
+      "type": "MIT"
+    }
+  ],
+  "dependencies": {
+    "bower": "^1.3.5",
+    "glob": "^7.1.6",
+    "lodash": "^4.17.15"
+  },
+  "devDependencies": {
+    "grunt": "^1.0.4",
+    "grunt-bump": "^0.8.0",
+    "grunt-contrib-clean": "^2.0.0",
+    "grunt-contrib-jshint": "^2.1.0",
+    "grunt-contrib-nodeunit": "^2.0.0",
+    "grunt-contrib-watch": "^1.1.0",
+    "grunt-jsonlint": "^2.0.0",
+    "load-grunt-tasks": "^5.1.0"
+  },
+  "resolutions": {
+    "diff": ">=3.5.0"
+  },
+  "scripts": {
+    "test": "grunt test"
+  },
+  "openharmony": {
+    "upstream": "grunt-bowercopy@1.2.5",
+    "adaptation": "Pure-JS zero-patch port. tasks/bowercopy.js, metadata files and tests are byte-identical to the upstream npm tarball; only npm identity/metadata differ."
+  }
+}
