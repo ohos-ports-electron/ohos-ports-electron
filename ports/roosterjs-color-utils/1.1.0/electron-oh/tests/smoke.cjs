@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const pkg = require(path.join(process.cwd(), 'node_modules', '@ohos-ports-electron', 'roosterjs-color-utils'));
+assert.equal(pkg.getDarkColor('#51a7f9'), 'rgb(0, 118, 194)');
+assert.equal(pkg.getDarkColor('#333333', 50), 'rgb(225, 225, 225)');
+assert.equal(pkg.getDarkColor('#333333'), 'rgb(207, 207, 207)');
+assert.equal(pkg.getDarkColor('rgba(51,51,51,0.5)'), 'rgba(207, 207, 207, 0.5)');
+assert.equal(pkg.getDarkColor('not-a-color'), 'not-a-color');
+assert.equal(pkg.getDarkColor(''), 'rgb(255, 255, 255)');
+assert.equal(require(path.join(process.cwd(), 'node_modules', '@ohos-ports-electron', 'roosterjs-color-utils', 'package.json')).version, '1.1.0-electron-oh.0');
+console.log(JSON.stringify({ status: 'passed', node: process.versions.node, cases: ['dark-default', 'dark-custom', 'alpha', 'invalid-fallback', 'empty', 'package-version'] }));
