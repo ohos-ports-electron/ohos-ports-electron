@@ -1467,5 +1467,62 @@
       "ports/commitplease/3.2.0/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-24"
+  },
+  "@ohos-ports-electron/roosterjs-color-utils": {
+    "version": "1.1.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 5/5、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 5/5。未验证其他小版本。",
+    "main": true,
+    "main_note": "纯 JavaScript 颜色工具库（tsc 从上游 roosterjs 子包重建 CJS/ESM）；getDarkColor 的默认基色、自定义基色、rgba 透明度保留、非法颜色回退和空输入等 5 个场景在 Electron-OH 主进程与独立 Node 24.13.0 通过；Electron-OH 34/37/40 与独立 Node 均 5/5、两次冷启动。",
+    "renderer": true,
+    "renderer_status": "preliminary",
+    "renderer_note": "初步源码评估：纯 JS 颜色计算，依赖 color/tslib 均为纯 JS，无 Node 文件或子进程依赖；本轮仅在 Electron 主进程与独立 Node 验证，未单独做沙箱渲染页真机验收。",
+    "evidence": [
+      "ports/roosterjs-color-utils/1.1.0/electron-oh/release-evidence.json",
+      "ports/roosterjs-color-utils/1.1.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-24"
+  },
+  "@ohos-ports-electron/load-grunt-tasks": {
+    "version": "5.1.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 6/6、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 6/6。未验证其他小版本。Electron-OH 40 上套件使用异步 child_process.spawn（该引擎同步回收子进程会卡死）。",
+    "main": true,
+    "main_note": "Grunt 任务装载库，在 Electron-OH 主进程内通过真实 grunt CLI 加载（默认 glob、自定义与 ! 模式、scope、config/requireResolution、缺失 package.json 处理等 6 条场景）；Electron-OH 34/37/40 与独立 Node 24.13.0 均 6/6、两次冷启动。Electron-OH 40 上套件使用异步 child_process.spawn（该引擎同步回收子进程会卡死）；库本身纯 JS。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "Grunt 任务加载器，依赖 Node 文件系统、模块解析与 Grunt 运行环境，在主进程或构建阶段使用；普通沙箱渲染页面不直接加载。",
+    "evidence": [
+      "ports/load-grunt-tasks/5.1.0/electron-oh/release-evidence.json",
+      "ports/load-grunt-tasks/5.1.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-24"
+  },
+  "@ohos-ports-electron/grunt-bowercopy": {
+    "version": "1.2.5-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 12/12、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 12/12。未验证其他小版本。Electron-OH 40 上套件使用异步 child_process.spawn（该引擎同步回收子进程会卡死）。",
+    "main": true,
+    "main_note": "Grunt 多任务插件，在 Electron-OH 主进程内通过真实 grunt CLI 验证任务注册与选项校验、files/目录/glob/:main 复制、默认路径推断、缺失源警告、runBower 关闭直接复制、本地 bower install、报告与 clean 等 12 条场景；Electron-OH 34/37/40 与独立 Node 24.13.0 均 12/12、两次冷启动。Electron-OH 40 上套件使用异步 child_process.spawn（该引擎同步回收子进程会卡死）；库本身纯 JS。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "Grunt 构建任务插件，依赖 Node 文件系统、Grunt 运行环境和 bower CLI，在主进程或构建阶段使用；普通沙箱渲染页面不直接加载。",
+    "evidence": [
+      "ports/grunt-bowercopy/1.2.5/electron-oh/release-evidence.json",
+      "ports/grunt-bowercopy/1.2.5/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-24"
   }
 }
