@@ -1,0 +1,113 @@
+diff --git a/commit-msg-hook.js b/commit-msg-hook.js
+index 9fdab3b..09c8923 100644
+--- a/commit-msg-hook.js
++++ b/commit-msg-hook.js
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env node
+ 
+-var commitplease = require('commitplease')
++var commitplease = require('@ohos-ports-electron/commitplease')
+ 
+ var options = commitplease.getOptions()
+ 
+diff --git a/commitplease.js b/commitplease.js
+index 5657fea..45324f7 100644
+--- a/commitplease.js
++++ b/commitplease.js
+@@ -1,3 +1,3 @@
+ #!/usr/bin/env node
+ 
+-require('commitplease')()
++require('@ohos-ports-electron/commitplease')()
+diff --git a/index.js b/index.js
+index a104a3f..590c401 100644
+--- a/index.js
++++ b/index.js
+@@ -34,8 +34,16 @@ function getProjectPath () {
+   // path can both be relative or absolute, so add extra path.resolve()
+ 
+   // During npm install, npm will inject a path that ends with
+-  // commitplease/node_modules/.bin into process.env.PATH
++  // <package>/node_modules/.bin into process.env.PATH
+   var p = sliceEnvPath(
++    path.join('node_modules', '@ohos-ports-electron', 'commitplease', 'node_modules', '.bin')
++  )
++
++  if (p !== undefined) {
++    return path.resolve(p)
++  }
++
++  p = sliceEnvPath(
+     path.join('node_modules', 'commitplease', 'node_modules', '.bin')
+   )
+ 
+diff --git a/install.js b/install.js
+index 2c4534a..6c6914c 100644
+--- a/install.js
++++ b/install.js
+@@ -8,7 +8,7 @@ var options = require('./index.js').getOptions()
+ var pkgPath = path.join(options.projectPath, 'package.json')
+ var pkg = fs.existsSync(pkgPath) && require(pkgPath)
+ 
+-if (pkg && pkg.name && pkg.name === 'commitplease') {
++if (pkg && pkg.name && (pkg.name === 'commitplease' || pkg.name === '@ohos-ports-electron/commitplease')) {
+   console.log('commitplease: self-install detected, skipping hooks')
+   process.exit(0)
+ }
+@@ -41,7 +41,7 @@ function xmkdirSync (path, mode) {
+ var git = path.join(options.projectPath, '.git')
+ 
+ var dstHooksPath = path.join(options.projectPath, '.git', 'hooks')
+-var srcHooksPath = path.join(options.projectPath, 'node_modules', 'commitplease')
++var srcHooksPath = __dirname
+ 
+ xmkdirSync(git, parseInt('755', 8))
+ xmkdirSync(dstHooksPath, parseInt('755', 8))
+diff --git a/prepare-commit-msg-hook.js b/prepare-commit-msg-hook.js
+index 28c8493..f16f7b1 100644
+--- a/prepare-commit-msg-hook.js
++++ b/prepare-commit-msg-hook.js
+@@ -2,7 +2,7 @@
+ 
+ var fs = require('fs')
+ 
+-var options = require('commitplease').getOptions()
++var options = require('@ohos-ports-electron/commitplease').getOptions()
+ 
+ var oldMessagePath = options.oldMessagePath
+ var oldMessageSeconds = options.oldMessageSeconds
+diff --git a/uninstall.js b/uninstall.js
+index 2978761..8976323 100644
+--- a/uninstall.js
++++ b/uninstall.js
+@@ -1,13 +1,14 @@
+ var fs = require('fs')
+ var path = require('path')
+ 
+-var hooks = path.join(process.cwd(), '..', '..', '.git', 'hooks')
++var packageRoot = path.resolve(__dirname, '..', '..', '..')
++var hooks = path.join(packageRoot, '.git', 'hooks')
+ 
+ var dstCommitHook = path.join(hooks, 'commit-msg')
+-var srcCommitHook = path.relative(hooks, 'commit-msg-hook.js')
++var srcCommitHook = path.join(__dirname, 'commit-msg-hook.js')
+ 
+ var dstPrepareHook = path.join(hooks, 'prepare-commit-msg')
+-var srcPrepareHook = path.relative(hooks, 'prepare-commit-msg-hook.js')
++var srcPrepareHook = path.join(__dirname, 'prepare-commit-msg-hook.js')
+ 
+ var dstHooks = [dstCommitHook, dstPrepareHook]
+ var srcHooks = [srcCommitHook, srcPrepareHook]
+@@ -30,10 +31,10 @@ for (var i = 0; i < dstHooks.length; ++i) {
+ }
+ 
+ try {
+-  var options = require('commitplease').getOptions()
++  var options = require('@ohos-ports-electron/commitplease').getOptions()
+ 
+   var oldMessagePath = path.join(
+-    process.cwd(), '..', '..', options.oldMessagePath
++    packageRoot, options.oldMessagePath
+   )
+ 
+   fs.unlinkSync(oldMessagePath)

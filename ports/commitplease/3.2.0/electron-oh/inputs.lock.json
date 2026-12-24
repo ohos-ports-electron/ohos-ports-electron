@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "commitplease",
+    "version": "3.2.0",
+    "url": "https://registry.npmjs.org/commitplease/-/commitplease-3.2.0.tgz",
+    "sha256": "702f3af0abc118caffe9eabaeb9774201edc82ebf6fb0b0a20be482f62065f64",
+    "integrity": "sha512-4Ddj/b8HSaY8fOtjeygqti2ACqHtd+wnnDXqD/5BKDqqmbhALo4vzlBOUGhu/qULy/97fQg1n3tyuFcF69SV3Q==",
+    "note": "Registry npm tarball commitplease@3.2.0. Every candidate file except package/package.json is byte-identical to the baseline; the candidate is produced by rebasing the baseline tarball (no npm pack step)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/commitplease",
+    "version": "3.2.0-electron-oh.0",
+    "archiveUrl": null,
+    "sha256": "0fa3af5a6d9068fd63ff464d63c04d23906f66eb9f95e5c2ea105723e0c11c33",
+    "integrity": "sha512-oAVOvMLHcncwhe4BemMV6Kc2l6qN0BmRG+/54emQXUjw9JRJMd21QJGvOkyZEiVUp2X964DN3Ex6svdYEtVU1A==",
+    "note": "Frozen candidate bytes verified on node-24 (5/5 x2), electron34 (5/5 x2), electron37 (5/5 x2), electron40 (5/5 x2)."
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-scoped-package-adaptation.patch",
+      "sha256": "f4cd5c665783ff53678fa3ffdca2230350b684e68e0466e3a54b24d1aefa823b"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/commitplease/3.2.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ],
+  "upstreamName": "commitplease"
+}

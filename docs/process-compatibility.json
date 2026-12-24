@@ -1448,5 +1448,24 @@
       "ports/grunt-git-authors/3.2.0/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-24"
+  },
+  "@ohos-ports-electron/commitplease":   {
+    "version": "3.2.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 5/5、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 5/5。未验证其他小版本。",
+    "main": true,
+    "main_note": "在 Electron-OH 主进程内加载该包并驱动真实 CLI/钩子子进程（随包私有 HNP 内的 DevNode node 24.13.0 与 harmonybrew git 2.56.1）：单文件提交信息校验（拒绝/旧消息留存/合规放行）、提交区间校验、.npmrc 与 Angular/jQuery 风格切换、commit-msg 与 prepare-commit-msg 钩子的安装、执行、nohook 跳过与卸载、帮助与工单格式 5 条端到端场景通过；Electron-OH 34/37/40 与独立 Node 24.13.0 均 5/5、两次冷启动。Electron-OH 40 上套件使用异步 child_process.spawn（该引擎同步回收子进程会卡死）。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "命令行工具兼 git 钩子（同时提供可编程入口），依赖外部 git 与 Node 运行时；在主进程或命令行使用，普通沙箱渲染页面不直接加载。",
+    "evidence": [
+      "ports/commitplease/3.2.0/electron-oh/release-evidence.json",
+      "ports/commitplease/3.2.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-24"
   }
 }
