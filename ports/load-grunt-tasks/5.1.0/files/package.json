@@ -1,0 +1,55 @@
+{
+  "name": "@ohos-ports-electron/load-grunt-tasks",
+  "version": "5.1.0-electron-oh.0",
+  "description": "Load multiple grunt tasks using globbing patterns (Electron-OH / OpenHarmony port)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/load-grunt-tasks/5.1.0"
+  },
+  "author": {
+    "name": "Sindre Sorhus",
+    "email": "sindresorhus@gmail.com",
+    "url": "sindresorhus.com"
+  },
+  "engines": {
+    "node": ">=8"
+  },
+  "scripts": {
+    "test": "xo && grunt"
+  },
+  "files": [
+    "index.js"
+  ],
+  "keywords": [
+    "dependencies",
+    "glob",
+    "grunt",
+    "load",
+    "match",
+    "matchdep",
+    "pattern",
+    "require",
+    "tasks"
+  ],
+  "dependencies": {
+    "arrify": "^2.0.1",
+    "multimatch": "^4.0.0",
+    "pkg-up": "^3.1.0",
+    "resolve-pkg": "^2.0.0"
+  },
+  "devDependencies": {
+    "grunt": "^1.0.1",
+    "grunt-cli": "^1.2.0",
+    "grunt-svgmin": "^6.0.0",
+    "xo": "^0.24.0"
+  },
+  "peerDependencies": {
+    "grunt": ">=1"
+  },
+  "openharmony": {
+    "upstream": "load-grunt-tasks@5.1.0",
+    "adaptation": "Pure-JS zero-patch port. index.js, license and readme are byte-identical to the upstream npm tarball; only npm identity/metadata differ."
+  }
+}

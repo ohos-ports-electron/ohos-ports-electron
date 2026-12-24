@@ -1,0 +1,27 @@
+{
+  "name": "@ohos-ports-electron/roosterjs-color-utils",
+  "version": "1.1.0-electron-oh.0",
+  "description": "Color utilities for roosterjs (Electron-OH / OpenHarmony port)",
+  "dependencies": {
+    "tslib": "^2.3.1",
+    "color": "^3.0.0"
+  },
+  "main": "./lib/index.js",
+  "module": "./lib-mjs/index.js",
+  "typings": "./lib/index.d.ts",
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib",
+    "lib-mjs"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/roosterjs-color-utils/1.1.0"
+  },
+  "openharmony": {
+    "upstream": "roosterjs-color-utils@1.1.0",
+    "adaptation": "Pure-JS zero-source-patch port. Built from upstream roosterjs monorepo source with tsc (CJS lib/ + ESM lib-mjs/); republished under the @ohos-ports-electron scope."
+  }
+}

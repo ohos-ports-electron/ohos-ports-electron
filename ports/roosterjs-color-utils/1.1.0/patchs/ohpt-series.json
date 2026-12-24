@@ -1,0 +1,6 @@
+{
+  "sourceHash": "not-applicable-zero-source-patch",
+  "generated": [],
+  "patches": [],
+  "note": "No source patch; the portfolio candidate is the tsc rebuild of source/packages/roosterjs-color-utils (CJS lib/ + ESM lib-mjs/). The delivered files/ tree is the frozen package content that CI repacks verbatim."
+}

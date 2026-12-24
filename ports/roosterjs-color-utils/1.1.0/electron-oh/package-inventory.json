@@ -1,0 +1,13 @@
+{
+  "LICENSE": "25f1f5f35f8885f53f14da2d2d65cde45536071771a015dd2b7682af73d64bac",
+  "README.md": "268210611bc4b05b042ca460aac44caa4722cb1c471741fdcfe5443e7b670ea9",
+  "lib/index.d.ts": "62f2138d5df1065599b82aee0a06c0926342709b5050f4f13d0e87b86bab48ce",
+  "lib/index.js": "88ad6df8395345dc70eaa8888d5269ba3579c35739886458960350598cd52db8",
+  "lib/utils/getDarkColor.d.ts": "76ca2901aa5f3a262213dd209b6bf4fc0d37c46eac0e5b0e3d2a3ed6b93f6a23",
+  "lib/utils/getDarkColor.js": "7a5a9e101214804458c9ac59fbcc62672a3f28a4d254ca169cfa3fe4b71908b7",
+  "lib-mjs/index.d.ts": "62f2138d5df1065599b82aee0a06c0926342709b5050f4f13d0e87b86bab48ce",
+  "lib-mjs/index.js": "62f2138d5df1065599b82aee0a06c0926342709b5050f4f13d0e87b86bab48ce",
+  "lib-mjs/utils/getDarkColor.d.ts": "76ca2901aa5f3a262213dd209b6bf4fc0d37c46eac0e5b0e3d2a3ed6b93f6a23",
+  "lib-mjs/utils/getDarkColor.js": "79ec9d213da97b9f65814e96db3e42564435dcc42b7b186c9bb5f92b69cc1e8e",
+  "package.json": "1f359f46f6de89f749cd24b3280bd566b74c8b081b66a210c1ceab0c674b8b9c"
+}

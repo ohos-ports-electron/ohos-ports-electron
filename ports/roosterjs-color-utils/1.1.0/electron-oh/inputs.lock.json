@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "roosterjs-color-utils",
+    "version": "1.1.0",
+    "url": "https://registry.npmjs.org/roosterjs-color-utils/-/roosterjs-color-utils-1.1.0.tgz",
+    "sha256": "432058f7bdafe0a7800b0647f24ffab9a0c085d981e04dd8945a486770588a5d",
+    "integrity": "sha512-AdfGX/LSM+wiX6FovBjJLSHDqurIzXfEPCx95aIpEQ/VAvyOAHG9bja4K9aeNX/RpreuQ3kcSaJS0QzxQeFcCw==",
+    "note": "Registry tarball. Candidate is a tsc rebuild of the upstream monorepo subpackage; functional implementation matches source/packages/roosterjs-color-utils."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/roosterjs-color-utils",
+    "version": "1.1.0-electron-oh.0",
+    "sha256": "1bd6e6ded5520d1978996ec6f9d19ffe5b5fcfc26631ac91e1ea7beea19ddde3",
+    "integrity": "sha512-bIHJNqkrZ1+8ZJ31aRYBqrhEMVUA+x0tUhi3cJ9nZHOP1PmoVhhLseIczqgcTh0TZa4Dr8JrJwOmoEJ0stOxzA==",
+    "archiveUrl": null
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/roosterjs-color-utils/1.1.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
