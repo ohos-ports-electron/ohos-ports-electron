@@ -1410,5 +1410,24 @@
       "ports/node-jsencrypt/1.0.0/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-23"
+  },
+  "@ohos-ports-electron/eslint-config-jquery": {
+    "version": "3.0.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "同一冻结候选在 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 上完成设备验证：每个目标 50/50、两次冷启动；独立 OpenHarmony Node 24.13.0 同样 50/50。未验证其他小版本。",
+    "main": true,
+    "main_note": "ESLint 共享配置，在 Electron-OH 主进程内由 ESLint 8.5.0 通过 extends 按包名加载，也可以直接使用包内的 rules；导出的 46 条规则全部为 error 级别，加载后的诊断结果、报错信息和命令行退出码等 50 个用例通过。Electron-OH 34/37/40 与独立 Node 24.13.0 均 50/50、两次冷启动。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "ESLint 共享配置，需要 Node 环境中的 ESLint 加载；普通沙箱渲染页面不直接加载。未在渲染进程验证。",
+    "evidence": [
+      "ports/eslint-config-jquery/3.0.2/electron-oh/release-evidence.json",
+      "ports/eslint-config-jquery/3.0.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-23"
   }
 }
