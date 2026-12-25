@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "upstreamName": "@univerjs/design",
   "baseline": {
     "name": "@univerjs/design",
     "version": "0.25.2",
