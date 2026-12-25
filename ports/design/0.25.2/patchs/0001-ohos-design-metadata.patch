@@ -1,0 +1,46 @@
+diff --git a/package.json b/package.json
+index ed9da70..a4a3c80 100644
+--- a/package.json
++++ b/package.json
+@@ -1,21 +1,22 @@
+ {
+-  "name": "@univerjs/design",
+-  "version": "0.25.2",
++  "name": "@ohos-ports-electron/design",
++  "version": "0.25.2-electron-oh.0",
+   "private": false,
+-  "description": "Shared React design components, styles, and locale resources for Univer UI packages.",
++  "description": "Shared React design components, styles, and locale resources for Univer UI packages (Electron-OH / OpenHarmony port).",
+   "author": "DreamNum Co., Ltd. <developer@univer.ai>",
+   "license": "Apache-2.0",
+   "funding": {
+     "type": "opencollective",
+     "url": "https://opencollective.com/univer"
+   },
+-  "homepage": "https://univer.ai",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/design/0.25.2",
+   "repository": {
+     "type": "git",
+-    "url": "https://github.com/dream-num/univer"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/design/0.25.2"
+   },
+   "bugs": {
+-    "url": "https://github.com/dream-num/univer/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "keywords": [
+     "univer",
+@@ -94,5 +95,9 @@
+     "build:types": "tsc -p tsconfig.node.json",
+     "build": "pnpm run build:bundle && pnpm run build:types"
+   },
+-  "module": "./lib/es/index.js"
+-}
+\ No newline at end of file
++  "module": "./lib/es/index.js",
++  "openharmony": {
++    "upstream": "@univerjs/design@0.25.2",
++    "adaptation": "Zero-patch pure-runtime port. Upstream lib/ bytes ship unchanged; only npm identity/metadata (name, version, description, repository, homepage, bugs, openharmony note, README) differ."
++  }
++}

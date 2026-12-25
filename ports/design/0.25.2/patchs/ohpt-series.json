@@ -1,0 +1,18 @@
+{
+  "sourceHash": "fb3ce64ed35116dc25766690c2c41c28a7a5cbe7bc03b72b8b6dfa6c5728852c",
+  "generated": [],
+  "inputs": [],
+  "inputHash": "494e426557b8d503d1c517f4a341aa77bdf37a8b7d78fe70a3fdb4239fcccce8",
+  "base": "npm:@univerjs/design@0.25.2",
+  "files": [
+    "patchs/0001-ohos-design-metadata.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-design-metadata.patch",
+      "name": "design-metadata",
+      "purpose": "Release identity and metadata only: name @ohos-ports-electron/design, version 0.25.2-electron-oh.0, description port suffix, repository/homepage/bugs to ohos-ports-electron, openharmony provenance note. No functional JavaScript/type/CSS byte changes.",
+      "sha256": "494e426557b8d503d1c517f4a341aa77bdf37a8b7d78fe70a3fdb4239fcccce8"
+    }
+  ]
+}
