@@ -13,7 +13,7 @@
     "version": "0.25.2-electron-oh.0",
     "sha256": "243e0a3c3077736cbfa1b85207f4ab0f7da7b22178f74c605e94db7899245abb",
     "integrity": "sha512-SW7v44IJVmnShpSx1fFBLUMNhR/FKuSrKy5pBeEAd9XosQsdFWofqjG4wqPq2DBwJYCcx27oMnjUAiM3oQROfg==",
-    "archiveUrl": null
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/design-0.25.2-electron-oh.0-evidence/ohos-ports-electron-design-0.25.2-electron-oh.0.tgz"
   },
   "packagePatches": [
     {

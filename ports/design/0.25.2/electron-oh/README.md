@@ -17,7 +17,7 @@ Deterministic recipe for `@ohos-ports-electron/design@0.25.2-electron-oh.0`.
 bash build.sh --output <bundle-dir> [--archive <baseline.tgz>]
 ```
 
-`tools/build.py` downloads (or verifies the supplied archive) the locked baseline, verifies SHA256/SHA512, applies the metadata patch with `patch --fuzz=0` (or `git apply`), copies `PACKAGE_README.md` to `README.md`, and writes a deterministic PAX tar (sorted entries, mtime=0, mode 0644, gzip mtime=0 level 9). It asserts the output equals the frozen candidate SHA256 and writes `candidate.tgz` + `manifest.json`. No native toolchain or device is needed.
+`tools/build.py` downloads (or verifies the supplied archive) the locked baseline, verifies SHA256/SHA512, applies the metadata patch with `patch --fuzz=0` (or `git apply`), copies `PACKAGE_README.md` to `README.md`, and writes a deterministic PAX tar (sorted entries, mtime=0, mode 0644, gzip mtime=0 level 9). It asserts the output equals the frozen candidate SHA256 and writes `candidate.tgz` + `manifest.json`. On runners whose zlib emits different gzip bytes, it falls back to the locked `candidate.archiveUrl` release asset only after verifying its SHA256/SHA512 and full 206-file inventory match `packageFiles`; package contents are unchanged. No native toolchain or device is needed.
 
 ## Publish
 

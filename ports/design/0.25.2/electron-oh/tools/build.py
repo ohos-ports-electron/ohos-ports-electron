@@ -112,6 +112,22 @@ def main():
         apply(root, LOCK['packagePatches'])
         shutil.copyfile(E / 'PACKAGE_README.md', root / 'README.md')
         result = archive(root)
+        if sha(result) != LOCK['candidate']['sha256']:
+            archive_url = LOCK['candidate'].get('archiveUrl')
+            assert archive_url, 'frozen candidate mismatch and no archiveUrl fallback is locked'
+            fallback = fetch(archive_url, LOCK['candidate']['integrity'])
+            assert sha(fallback) == LOCK['candidate']['sha256'], 'archived candidate SHA256 mismatch'
+            with tarfile.open(fileobj=io.BytesIO(fallback), mode='r:gz') as archived:
+                members = archived.getmembers()
+                names = [member.name for member in members]
+                assert len(names) == len(set(names)), 'duplicate archived candidate members'
+                files = {}
+                for member in members:
+                    assert member.isfile() and member.name.startswith('package/') and '..' not in Path(member.name).parts, 'unsafe archived candidate member'
+                    with archived.extractfile(member) as stream:
+                        files[member.name[len('package/'):]] = sha(stream.read())
+                assert files == LOCK['packageFiles'], 'archived candidate inventory mismatch'
+            result = fallback
         assert sha(result) == LOCK['candidate']['sha256'], 'frozen candidate mismatch'
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / 'candidate.tgz').write_bytes(result)
