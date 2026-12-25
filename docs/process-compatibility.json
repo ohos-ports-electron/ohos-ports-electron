@@ -1524,5 +1524,24 @@
       "ports/grunt-bowercopy/1.2.5/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-24"
+  },
+  "@ohos-ports-electron/design": {
+    "version": "0.25.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每个目标两次冷启动；Electron 34 主进程 ESM 使用字节一致的 esm-node20 类型标记副本，其余目标直接加载发布导出。",
+    "main": true,
+    "main_note": "CASE-06..08 在独立 DevNode-OH 24.13.0 与 Electron-OH 34/37/40 主进程通过（3/3 x2 与 8/8 x2）：包身份与 206 文件清单、69 项 ESM 导出、CJS locale 子路径、clsx/样式工具、树工具、19 个 locale、45 个组件类型与 18 组件 ReactDOMServer SSR。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "CASE-01..05 在真实 Electron-OH Chromium 渲染进程通过（8/8 x2）：ConfigProvider/Panel/FormLayout/Separator/ResizeObserver、表单控件、日期/颜色、对话框/菜单/浮层/消息/画廊、树/选择器/分页/拖拽与 19 个 locale。",
+    "evidence": [
+      "ports/design/0.25.2/electron-oh/release-evidence.json",
+      "ports/design/0.25.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-25"
   }
 }
