@@ -106,19 +106,29 @@ def guard(env=None):
 
 
 def catalog_row():
-    raw = get(CATALOG, attempts=10, delay=10)
-    assert raw is not None, 'website catalog is not reachable'
     found = None
-    for line in raw.decode('utf-8').splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        row = json.loads(line)
-        if row.get('name') == NAME:
-            found = row
-            break
-    assert found is not None, 'website catalog has no row for the package yet'
-    return found
+    last = None
+    for attempt in range(12):
+        try:
+            raw = get(CATALOG, attempts=3, delay=5)
+            if raw is not None:
+                for line in raw.decode('utf-8').splitlines():
+                    line = line.strip()
+                    if not line:
+                        continue
+                    row = json.loads(line)
+                    if row.get('name') == NAME:
+                        found = row
+                        break
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            last = error
+        if found is not None:
+            return found
+        if attempt < 11:
+            time.sleep(10)
+    if last is not None:
+        raise last
+    raise AssertionError('website catalog has no row for the package yet')
 
 
 def verify_published(expect_tags=True):
