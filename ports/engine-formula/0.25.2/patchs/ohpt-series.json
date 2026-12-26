@@ -1,0 +1,25 @@
+{
+  "sourceHash": "2936ce4dd934d86522a55b912b956d9ff553406b4b670c08f10385077f053b27",
+  "generated": [],
+  "inputs": [],
+  "inputHash": "9b758ba9b67f42dfe71ba294097708a16ed0573f32dbadeb681e86ad00532c1e",
+  "base": "npm:@univerjs/engine-formula@0.25.2",
+  "files": [
+    "patchs/0001-ohos-engine-formula-metadata.patch",
+    "patchs/0002-ohos-engine-formula-identity-runtime.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-engine-formula-metadata.patch",
+      "name": "engine-formula-metadata",
+      "purpose": "Release identity and metadata only: name @ohos-ports-electron/engine-formula, version 0.25.2-electron-oh.0, description port suffix, repository/homepage/bugs to ohos-ports-electron, openharmony provenance note. No runtime JavaScript/type bytes changed.",
+      "sha256": "9b758ba9b67f42dfe71ba294097708a16ed0573f32dbadeb681e86ad00532c1e"
+    },
+    {
+      "file": "patchs/0002-ohos-engine-formula-identity-runtime.patch",
+      "name": "engine-formula-identity-runtime",
+      "purpose": "Mandatory identity rewrites for the republished package: resolve internal self-imports of @univerjs/engine-formula in lib/{,es/,cjs/,umd/}facade.js and lib/types/facade/f-formula.d.ts to @ohos-ports-electron/engine-formula; update the inlined package name used by UniverFormulaEnginePlugin.packageName (version remains upstream 0.25.2 so core plugin compatibility check matches). No engine logic or bundled function code is changed.",
+      "sha256": "157d9367b2374b8b65505574e23301ba789fafa8495dbce60d4df56c76bf401d"
+    }
+  ]
+}
