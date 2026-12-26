@@ -1,0 +1,18 @@
+{
+  "sourceHash": "5f62af25a4b1ef333a0c3f6a178ff018ee3e08e02c4df66569fbba817e776864",
+  "generated": [],
+  "inputs": [],
+  "inputHash": "873b06e64bfb2da84af49198ce68e9bfa71e3ba74a156e6ed23c17872582acfd",
+  "base": "npm:gsof-system-token@0.2.6",
+  "files": [
+    "patchs/0001-ohos-gsof-system-token-metadata.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-gsof-system-token-metadata.patch",
+      "name": "gsof-system-token-metadata",
+      "purpose": "Release identity and metadata only: name @ohos-ports-electron/gsof-system-token, version 0.2.6-electron-oh.0, description port suffix, repository/homepage/bugs to ohos-ports-electron, openharmony provenance note. No functional JavaScript/d.ts/map/src/test byte changes.",
+      "sha256": "873b06e64bfb2da84af49198ce68e9bfa71e3ba74a156e6ed23c17872582acfd"
+    }
+  ]
+}

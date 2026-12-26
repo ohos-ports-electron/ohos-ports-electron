@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "package": "@ohos-ports-electron/gsof-system-token",
+  "version": "0.2.6-electron-oh.0",
+  "candidateSha256": "00acbc41b8a90e2417e6d4995a91117507b57b130d81089f38ed64ed5c883b74",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109",
+    "arch": "aarch64"
+  },
+  "targets": {
+    "node-24": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff",
+      "note": "DevNode-OH Node 24.13.0, private HNP, --jitless with libsyscall_fallback.so; six behavior cases covering env precedence, persisted token, UUID v4 fallback, custom token reuse, cache and fault tolerance."
+    },
+    "electron34": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b",
+      "note": "Electron-OH v34.8.6-release (Node 20.18.1, Chrome 132.0.6834.161); six cases in Electron main process, platform=openharmony."
+    },
+    "electron37": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541",
+      "note": "Electron-OH 37.2.0 (Node 22.17.0, Chrome 138.0.7204.45); reference Electron target, six cases in Electron main process, platform=openharmony."
+    },
+    "electron40": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f",
+      "note": "Electron-OH v40.0.1-release (Node 24.11.1, Chrome 144.0.7559.76); six cases in Electron main process, platform=ohos (the generic ohpt-agent consistency check flags host_platform_mismatch for this engine while per-case result lines and summary are 6/6 on both cold starts)."
+    }
+  },
+  "reports": "Full signed HAPs, raw device logs, per-case reports, dependency locks and handoff.json remain in the single-library project (E:\\p, .local/ws-*); handoff.json binds each report/HAP by SHA256. Baseline is recorded not-run because all 10 non-metadata package files are byte-identical to the published baseline and only package metadata/README differ."
+}
