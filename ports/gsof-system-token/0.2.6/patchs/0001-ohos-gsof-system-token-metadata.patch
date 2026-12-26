@@ -1,0 +1,38 @@
+diff --git a/package.json b/package.json
+index a0cdeb2..d39b59f 100644
+--- a/package.json
++++ b/package.json
+@@ -1,12 +1,17 @@
+ {
+-    "name": "gsof-system-token",
+-    "version": "0.2.6",
+-    "description": "get the a system hardware unique uuid",
++    "name": "@ohos-ports-electron/gsof-system-token",
++    "version": "0.2.6-electron-oh.0",
++    "description": "get the a system hardware unique uuid (Electron-OH / OpenHarmony port)",
+     "main": "lib/index.js",
+     "types": "lib/index.d.ts",
+     "repository": {
+         "type": "git",
+-        "url": "https://github.com/gaoshang212/gsof-system-token.git"
++        "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++        "directory": "ports/gsof-system-token/0.2.6"
++    },
++    "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/gsof-system-token/0.2.6",
++    "bugs": {
++        "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+     },
+     "scripts": {
+         "test": "node test/test.js"
+@@ -26,5 +31,9 @@
+     "dependencies": {
+         "gsof-simple-file-async": "^0.2.9",
+         "uuid": "^3.1.0"
++    },
++    "openharmony": {
++        "upstream": "gsof-system-token@0.2.6",
++        "adaptation": "Zero-patch pure-JavaScript port: upstream lib/ bytes ship unchanged (CRLF preserved); only npm identity/metadata and README differ. On process.platform=openharmony the default fallback persists UUID v4 in ~/.token/customtoken and ~/.token/token; no native addon or JIT/WASM requirement."
+     }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,108 @@
+name: gsof-system-token build and npm publish
+
+on:
+  pull_request:
+    paths:
+      - 'ports/gsof-system-token/**'
+      - '.github/workflows/gsof-system-token-electron-oh.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ports/gsof-system-token/**'
+      - '.github/workflows/gsof-system-token-electron-oh.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: gsof-system-token-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+env:
+  PORT: ports/gsof-system-token/0.2.6
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download locked baseline npm tarball
+        run: |
+          curl -fsSL "$BASELINE_URL" -o "$RUNNER_TEMP/baseline.tgz"
+          echo "$BASELINE_SHA  $RUNNER_TEMP/baseline.tgz" | sha256sum -c -
+        env:
+          BASELINE_URL: https://registry.npmjs.org/gsof-system-token/-/gsof-system-token-0.2.6.tgz
+          BASELINE_SHA: 0a0cafa26beee44b680ff87df87623ca3c1713c6c02726a85c927e4999953c42
+      - name: Build frozen candidate and run channel/contract checks
+        run: |
+          bash "$PORT/build.sh" --output "$RUNNER_TEMP/bundle" --archive "$RUNNER_TEMP/baseline.tgz"
+          python3 "$PORT/electron-oh/tools/release.py" verify --bundle "$RUNNER_TEMP/bundle"
+          python3 "$PORT/electron-oh/tests/release-contract.py"
+          python3 "$PORT/electron-oh/tests/test_release_channel.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gsof-system-token-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+          if-no-files-found: error
+          retention-days: 30
+
+  compatibility:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20.18.1', '22.17.0', '24.11.1', '24.13.0']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gsof-system-token-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+      - name: Install the frozen candidate and run host smoke
+        run: |
+          mkdir -p "$RUNNER_TEMP/host"
+          cd "$RUNNER_TEMP/host"
+          npm init -y >/dev/null
+          npm install "$RUNNER_TEMP/bundle/candidate.tgz" --no-audit --no-fund
+          node "$GITHUB_WORKSPACE/$PORT/electron-oh/tests/smoke.cjs"
+
+  publish:
+    needs: [build, compatibility]
+    if: >-
+      github.repository == 'ohos-ports-electron/ohos-ports-electron' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.20.0'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --global npm@12.2.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: gsof-system-token-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/bundle
+      - name: Verify frozen bytes, latest/beta tags and website catalog (publish if absent)
+        env:
+          ENABLE_ELECTRON_OH_PUBLISH: '1'
+          ELECTRON_OH_BUNDLE: ${{ runner.temp }}/bundle
+          GITHUB_ENVIRONMENT: npm-publish
+        run: bash "$PORT/publish.sh"

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "gsof-system-token",
+  "baseline": {
+    "name": "gsof-system-token",
+    "version": "0.2.6",
+    "url": "https://registry.npmjs.org/gsof-system-token/-/gsof-system-token-0.2.6.tgz",
+    "sha256": "0a0cafa26beee44b680ff87df87623ca3c1713c6c02726a85c927e4999953c42",
+    "integrity": "sha512-BViF2e6gZcVX1Mpyfx/ikmWwSpQC0+MWkcX72Rj5uxjmiSbRqq8GKyf4cIFalezKg1tAfn5X+K0OATExBLGHTw==",
+    "note": "Registry npm tarball gsof-system-token@0.2.6. All candidate non-metadata files (lib/index.js, lib/index.d.ts, lib/index.js.map, lib/dmidecode.exe, src/index.ts, test/*, tsconfig*.json) are byte-identical to this baseline; only package.json identity/metadata and README.md differ."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/gsof-system-token",
+    "version": "0.2.6-electron-oh.0",
+    "sha256": "00acbc41b8a90e2417e6d4995a91117507b57b130d81089f38ed64ed5c883b74",
+    "integrity": "sha512-7aeO8b6sKV+CPoW38ZnPedJsOgqQWsK3fuIhqUPcdcfCxhNDc1IzBVrj4ic9dTMAOmTlD6Dd9y/Ii6kRyyVXGg==",
+    "archiveUrl": "https://github.com/ohos-ports-electron/ohos-ports-electron/releases/download/gsof-system-token-0.2.6-electron-oh.0-evidence/ohos-ports-electron-gsof-system-token-0.2.6-electron-oh.0.tgz"
+  },
+  "packagePatches": [
+    {
+      "path": "patchs/0001-ohos-gsof-system-token-metadata.patch",
+      "sha256": "873b06e64bfb2da84af49198ce68e9bfa71e3ba74a156e6ed23c17872582acfd",
+      "appliesTo": "package.json"
+    }
+  ],
+  "packageFiles": {
+    "lib/dmidecode.exe": "2f90851d87d6fab45d9721d0c18518ceb60f6619513d06354cdba8bb23dd59d3",
+    "lib/index.d.ts": "b8ecee1c81876a0dba8859ebd7d325f8fceb3746b53114cd3592f2c3fb1ec13e",
+    "lib/index.js": "ff842f0a3c9a877817a693f29860cb6d9f32dd1d8c197dade5617a3cc50f383f",
+    "lib/index.js.map": "55253258cbef57a5cedc0e7ba42c703d97d5633d6142ee60f2bf3c3254a5bfe6",
+    "package.json": "890e5a3563be62b8cd7f280cf3f6eb0084bdfca97ef79bdf879401f1d54324f5",
+    "README.md": "ac6f10fdc2d0775649faed4594e53e839198b1ba938745ac0fce3871f2868a34",
+    "src/index.ts": "57b4f903988329a279b5d222e9758275724d59299836dc57bfdd792586115c64",
+    "test/test.js": "cc872fdf33e55636bf21b2bccdebd9edd2350530693ed1e2949dff174b476a5e",
+    "test/test.js.map": "d259bad59e164651125dfaf15acce855b75a6af260715e1fa1995ed33ba954c0",
+    "test/test.ts": "5302106c07d0ba2926773f233e862d53b59023f72f85dc334f7a54ffb69c7b3d",
+    "tsconfig.json": "3991d66ac8ca5b5b6cc6c97e73dc7fd6901837a11eb2cedf231db7f2fa2b248f",
+    "tsconfig.test.json": "9bd450e5982cc7389dc42402c5de05db4148af9c3df3206d87e11726238de27f"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/gsof-system-token/0.2.6"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

@@ -1562,5 +1562,24 @@
       "ports/engine-formula/0.25.2/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-26"
+  },
+  "@ohos-ports-electron/gsof-system-token": {
+    "version": "0.2.6-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动 6/6 通过（不依赖 DOM、原生模块、JIT 或 WASM）；纯 JS 主进程验证，Electron-OH 40 上报 platform=ohos，其余目标为 openharmony。",
+    "main": true,
+    "main_note": "CASE-01..06 在独立 DevNode-OH 24.13.0 与 Electron-OH 34/37/40 主进程通过（6/6 x2）：SYSTEMTOKEN 环境变量优先级、~/.token/token 持久化与 36 字符截断、OpenHarmony 默认分支生成 UUID v4 并写入 ~/.token/customtoken 与 ~/.token/token、已有/全 NUL/超长自定义令牌处理、进程内 _token 缓存与文件改写隔离、~/.token 被普通文件或目录占用时的容错（无 unhandledRejection 且不破坏占位状态）。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "本库为无 DOM 依赖的 Node.js 工具库，未在渲染进程单独执行断言；Electron 验证均在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/gsof-system-token/0.2.6/electron-oh/release-evidence.json",
+      "ports/gsof-system-token/0.2.6/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-26"
   }
 }
