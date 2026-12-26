@@ -84,6 +84,7 @@ on:
       - 'exit-hook build and npm publish'
       - 'node-jsencrypt build and npm publish'
       - 'design build and npm publish'
+      - 'engine-formula build and npm publish'
       - 'grunt-git-authors build and npm publish'
       - 'commitplease build and npm publish'
       - 'roosterjs-color-utils build and npm publish'

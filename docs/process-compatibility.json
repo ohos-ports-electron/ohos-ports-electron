@@ -1543,5 +1543,24 @@
       "ports/design/0.25.2/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-25"
+  },
+  "@ohos-ports-electron/engine-formula": {
+    "version": "0.25.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动、6/6 通过（92 检查点）；Electron 34 主进程 ESM 使用字节一致的 esm-node20 类型标记副本，其余目标直接加载发布导出。",
+    "main": true,
+    "main_note": "公式词法/语法解析/AST/解释器/引用工具、依赖图与重算、12 个函数族（511 函数实现清单）、自定义/异步函数、定义名称/超级表/超链接/其他公式/特性计算及 Facade FFormula API 在独立 Node 24.13.0 与 Electron-OH 34/37/40 主进程均 6/6 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行公式计算断言；本库为纯 JS 公式引擎（无 DOM 依赖），Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/engine-formula/0.25.2/electron-oh/release-evidence.json",
+      "ports/engine-formula/0.25.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-26"
   }
 }
