@@ -443,6 +443,25 @@
     ],
     "reviewed_at": "2026-11-10"
   },
+  "@ohos-ports-electron/ping": {
+    "version": "0.4.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已在 Electron-OH v34.8.6-release（node 20.18.1）、37.2.0（node 22.17.0）与 v40.0.1-release（node 24.11.1），以及独立 DevNode-OH 24.13.0 真机验收；每目标 CASE-01..CASE-10 共 10 条、两次冷启动全部通过。Electron-OH 40 上报 platform=ohos，34/37 与独立 Node 为 openharmony，补丁同时放行这两个值。",
+    "main": true,
+    "main_note": "CASE-01..CASE-10 在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 通过：Promise 与回调探测、可达/不可达/超时/错误契约、IPv6、min_reply/packetSize/deadline/sourceAddr/extra/numeric 参数映射与结构化解析；主进程真实 spawn 私有 HNP 内 aarch64-ohos iputils ping/ping6（LD_PRELOAD 垫片处理 setuid 与回环 bind）。",
+    "renderer": false,
+    "renderer_status": "not-applicable",
+    "renderer_note": "依赖 Node os 与 child_process spawn 外部 ping/ping6；普通沙箱渲染进程不初始化 Node 子进程能力，应通过受限 IPC 委托主进程探测并回传结构化结果。",
+    "evidence": [
+      "ports/ping/0.4.0/electron-oh/release-evidence.json",
+      "ports/ping/0.4.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-28"
+  },
   "@ohos-ports-electron/prebuild-install": {
     "version": "7.1.3-electron-oh.0",
     "electron": [
