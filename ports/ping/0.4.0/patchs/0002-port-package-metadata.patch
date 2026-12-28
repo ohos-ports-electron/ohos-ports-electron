@@ -1,0 +1,24 @@
+diff --git a/package.json b/package.json
+index 1a50650..9d60c9d 100644
+--- a/package.json
++++ b/package.json
+@@ -20,14 +20,14 @@
+     "BlessJah <blessjah@jacekowski.org>",
+     "jritsema"
+   ],
+-  "name": "ping",
+-  "description": "a simple wrapper for ping",
+-  "version": "0.4.0",
+-  "homepage": "http://github.com/danielzzz/node-ping",
++  "name": "@ohos-ports-electron/ping",
++  "description": "a simple wrapper for ping (Electron-OH / OpenHarmony port)",
++  "version": "0.4.0-electron-oh.0",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron",
+   "license": "MIT",
+   "repository": {
+     "type": "git",
+-    "url": "git://github.com/danielzzz/node-ping.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git"
+   },
+   "engines": {
+     "node": ">=4.0.0"

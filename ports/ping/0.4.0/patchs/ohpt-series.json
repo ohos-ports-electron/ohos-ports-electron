@@ -1,0 +1,25 @@
+{
+  "sourceHash": "907557ae06591b3bc5e9fe223b01c4c9df27adaa5ec14d64a60f186cbec6f307",
+  "generated": [],
+  "inputs": [],
+  "inputHash": "9329866be96366973a9e96ccbf1d3118b9e1689b5c599b957f4bf094e6bf4162",
+  "base": "npm:ping@0.4.0",
+  "files": [
+    "patchs/0001-ohos-builder-factory-add-openharmony-to-linux-platform-family.patch",
+    "patchs/0002-port-package-metadata.patch"
+  ],
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-builder-factory-add-openharmony-to-linux-platform-family.patch",
+      "name": "ping-linux-platform-family",
+      "purpose": "Add openharmony and ohos to lib/builder/factory.js isLinux so DevNode-OH and Electron-OH 34/37/40 reuse the Linux builder and LinuxParser; original platform lists and behaviour preserved.",
+      "sha256": "9329866be96366973a9e96ccbf1d3118b9e1689b5c599b957f4bf094e6bf4162"
+    },
+    {
+      "file": "patchs/0002-port-package-metadata.patch",
+      "name": "ping-metadata",
+      "purpose": "Release identity only: name @ohos-ports-electron/ping, version 0.4.0-electron-oh.0, description suffix, repository/homepage to the port; removes upstream devDependencies/grunt test script. No functional JS changes.",
+      "sha256": "60b4ca1cb993efedec85453b70ddeaa82a1f4386a898b49fd7fdcd2e5f26f6bb"
+    }
+  ]
+}
