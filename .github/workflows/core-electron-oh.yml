@@ -36,7 +36,7 @@ jobs:
           curl -fsSL "$BASELINE_URL" -o "$RUNNER_TEMP/baseline.tgz"
           echo "$BASELINE_SHA  $RUNNER_TEMP/baseline.tgz" | sha256sum -c -
         env:
-          BASELINE_URL: https://registry.npmjs.org/core/-/core-0.25.2.tgz
+          BASELINE_URL: https://registry.npmjs.org/@univerjs/core/-/core-0.25.2.tgz
           BASELINE_SHA: 89ce68c4e07449a9952311ce7b9a122961380faf2fae1c38c6b70b2f10bc4112
       - name: Build candidate once and verify inventory/channel contract
         run: |
