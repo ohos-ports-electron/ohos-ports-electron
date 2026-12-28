@@ -1298,7 +1298,7 @@
     ],
     "reviewed_at": "2026-12-22"
   },
-  "@ohos-ports-electron/xlsx":   {
+  "@ohos-ports-electron/xlsx": {
     "version": "0.20.3-electron-oh.0",
     "electron": [
       "34",
@@ -1411,7 +1411,7 @@
     ],
     "reviewed_at": "2026-12-23"
   },
-  "@ohos-ports-electron/node-jsencrypt":   {
+  "@ohos-ports-electron/node-jsencrypt": {
     "version": "1.0.0-electron-oh.0",
     "electron": [
       "34",
@@ -1449,7 +1449,7 @@
     ],
     "reviewed_at": "2026-12-23"
   },
-  "@ohos-ports-electron/grunt-git-authors":   {
+  "@ohos-ports-electron/grunt-git-authors": {
     "version": "3.2.0-electron-oh.0",
     "electron": [
       "34",
@@ -1468,7 +1468,7 @@
     ],
     "reviewed_at": "2026-12-24"
   },
-  "@ohos-ports-electron/commitplease":   {
+  "@ohos-ports-electron/commitplease": {
     "version": "3.2.0-electron-oh.0",
     "electron": [
       "34",
@@ -1600,5 +1600,24 @@
       "ports/gsof-system-token/0.2.6/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-26"
+  },
+  "@ohos-ports-electron/sentry-electron": {
+    "version": "8.5.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release，每目标两次冷启动通过（electron34 32/32 x2、electron37 32/32 x2、electron40 32/32 x2）。",
+    "main": true,
+    "main_note": "主进程 init 与 scope API、事件/消息捕获与 Electron 运行时上下文、Electron 与网络面包屑、子进程退出事件、Classic IPC 与自定义协议渲染通道、preload 注入、utility 进程捕获、Electron net 上传与离线队列、会话生命周期、截图与启动追踪全部 32 条阶段 3 用例在 Electron-OH 34/37/40 主进程均通过、两次冷启动；/native 入口在未随包可选原生依赖时按文档降级为模块缺失（CASE-32）。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "真实 Chromium 渲染进程加载由候选 esm/renderer 入口打包的单文件 bundle：init、captureException、scope/tag/user 同步、结构化日志与指标、用户反馈往返与 eventLoopBlockIntegration（ANR）；断言由主进程通过回环采集端点收到的 envelope 与 executeJavaScript 返回值判定（CASE-12/13/14/16–20/27/30），Electron-OH 34/37/40 各两次冷启动通过。",
+    "evidence": [
+      "ports/sentry-electron/8.5.0/electron-oh/release-evidence.json",
+      "ports/sentry-electron/8.5.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-28"
   }
 }

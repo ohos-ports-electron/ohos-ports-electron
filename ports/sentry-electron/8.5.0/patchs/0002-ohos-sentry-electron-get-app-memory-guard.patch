@@ -1,0 +1,54 @@
+diff --git a/esm/main/integrations/electron-context.js b/esm/main/integrations/electron-context.js
+index 2a62635..751a422 100644
+--- a/esm/main/integrations/electron-context.js
++++ b/esm/main/integrations/electron-context.js
+@@ -4,6 +4,22 @@ import { getDefaultEnvironment, getDefaultReleaseName } from '../context.js';
+ import { mergeEvents } from '../merge.js';
+ 
+ function getAppMemory() {
++    // HarmonyOS returns process metrics shaped by its own process model; the list
++    // can be empty and the metric fields can be absent, which makes the original
++    // expression throw while the event is being prepared. Keep the original
++    // expression for every other platform.
++    if (process.platform === 'openharmony' || process.platform === 'ohos') {
++        try {
++            const metrics = app.getAppMetrics();
++            if (!Array.isArray(metrics)) {
++                return 0;
++            }
++            return metrics.reduce((acc, metric) => acc + (Number(metric.memory?.workingSetSize) || 0) * 1024, 0);
++        }
++        catch {
++            return 0;
++        }
++    }
+     return app.getAppMetrics().reduce((acc, metric) => acc + metric.memory.workingSetSize * 1024, 0);
+ }
+ const electronContextIntegration = defineIntegration(() => {
+diff --git a/main/integrations/electron-context.js b/main/integrations/electron-context.js
+index ebf49b7..ecb6e40 100644
+--- a/main/integrations/electron-context.js
++++ b/main/integrations/electron-context.js
+@@ -4,6 +4,22 @@ const context = require('../context.js');
+ const merge = require('../merge.js');
+ 
+ function getAppMemory() {
++    // HarmonyOS returns process metrics shaped by its own process model; the list
++    // can be empty and the metric fields can be absent, which makes the original
++    // expression throw while the event is being prepared. Keep the original
++    // expression for every other platform.
++    if (process.platform === 'openharmony' || process.platform === 'ohos') {
++        try {
++            const metrics = electron.app.getAppMetrics();
++            if (!Array.isArray(metrics)) {
++                return 0;
++            }
++            return metrics.reduce((acc, metric) => acc + (Number(metric.memory?.workingSetSize) || 0) * 1024, 0);
++        }
++        catch {
++            return 0;
++        }
++    }
+     return electron.app.getAppMetrics().reduce((acc, metric) => acc + metric.memory.workingSetSize * 1024, 0);
+ }
+ const electronContextIntegration = core.defineIntegration(() => {

@@ -1,0 +1,42 @@
+diff --git a/package.json b/package.json
+index 39ff902..dde5021 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+-  "name": "@sentry/electron",
+-  "description": "Official Sentry SDK for Electron",
+-  "version": "8.5.0",
++  "name": "@ohos-ports-electron/sentry-electron",
++  "description": "Official Sentry SDK for Electron (Electron-OH / OpenHarmony port)",
++  "version": "8.5.0-electron-oh.0",
+   "main": "./index.js",
+   "module": "./esm/main/index.js",
+   "browser": "./esm/renderer/index.js",
+@@ -74,7 +74,11 @@
+       }
+     }
+   },
+-  "repository": "https://github.com/getsentry/sentry-electron.git",
++  "repository": {
++    "type": "git",
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/sentry-electron/8.5.0"
++  },
+   "author": "Sentry",
+   "contributors": [
+     "Tim Fish"
+@@ -149,5 +153,13 @@
+   "volta": {
+     "node": "22.23.4",
+     "yarn": "1.22.22"
++  },
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/sentry-electron/8.5.0",
++  "bugs": {
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
++  },
++  "openharmony": {
++    "upstream": "@sentry/electron@8.5.0",
++    "adaptation": "Electron-only port with the four audited OpenHarmony guards the reference adaptation proved, transcribed from its source patches onto the published CommonJS and ESM builds as literal rewrites (`0002` to `0005`, two files each): `getAppMemory` tolerates empty, partial or failing `app.getAppMetrics()` results; `setPreload` falls back to `getPreloads`/`setPreloads` when the session has no `registerPreloadScript`; the renderer event-loop-block integration merges the `enable-features` switch instead of overwriting it; `childProcessIntegration.setup` forwards the abnormal exit of `utilityProcess.fork` children through the same message and breadcrumb generation point. Each guard is a platform-gated branch that keeps the upstream expression for every other platform; the reference gates on `openharmony` only and the port widens the gate to `openharmony` or `ohos` because Electron-OH 40 reports `process.platform === \"ohos\"` while 34 and 37 report `openharmony`. The optional peer dependency `@sentry/node-native` (the SDK's only native component, a separate npm package that is not part of the published tarball) is neither vendored nor cross-compiled, exactly as in the reference: the `/native` entry stays exported and raises a module-not-found error for it. Every other file is byte-identical; only package.json identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differs."
+   }
+ }
