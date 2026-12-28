@@ -1,0 +1,30 @@
+{
+    "name": "@ohos-ports-electron/lodash",
+    "version": "4.18.1-electron-oh.0",
+    "description": "Lodash modular utilities. (Electron-OH / OpenHarmony port)",
+    "keywords": "modules, stdlib, util",
+    "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/lodash/4.18.1",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+        "directory": "ports/lodash/4.18.1"
+    },
+    "icon": "https://lodash.com/icon.svg",
+    "license": "MIT",
+    "main": "lodash.js",
+    "author": "John-David Dalton <john.david.dalton@gmail.com>",
+    "contributors": [
+        "John-David Dalton <john.david.dalton@gmail.com>",
+        "Mathias Bynens <mathias@qiwi.be>"
+    ],
+    "scripts": {
+        "test": "echo \"See https://travis-ci.org/lodash-archive/lodash-cli for testing details.\""
+    },
+    "bugs": {
+        "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+    },
+    "openharmony": {
+        "upstream": "lodash@4.18.1",
+        "adaptation": "Zero-patch pure-runtime port. Upstream files ship unchanged; only npm identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differ."
+    }
+}

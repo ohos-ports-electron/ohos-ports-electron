@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "lodash",
+    "version": "4.18.1",
+    "url": "https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz",
+    "sha256": "696942c2a488c9d7428e9ca5f12ccf03b52de01dcdbfe4d4751d392f0491ae16",
+    "integrity": "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==",
+    "note": "Registry tarball. All published files are kept byte-identical in the candidate; only package.json identity/metadata is rewritten."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/lodash",
+    "version": "4.18.1-electron-oh.0",
+    "sha256": "6e2405148fa759f4f8dd11d197ae2fb4f9f3186c84f7861299d365249704bbaa",
+    "integrity": "sha512-jTjB8ScGCJon3g8XmhCh8HzHzkjWW6Ur/FxZeVKYnEvdOwQPOmsiHrMTsEiWz7ptxF2f5PexXoFwXZsCr8mQZw==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/lodash/4.18.1"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
