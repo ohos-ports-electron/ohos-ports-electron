@@ -1,0 +1,46 @@
+diff --git a/package.json b/package.json
+index 1888bf8..9d0943e 100644
+--- a/package.json
++++ b/package.json
+@@ -1,21 +1,22 @@
+ {
+-  "name": "@univerjs/sheets",
+-  "version": "0.25.2",
++  "name": "@ohos-ports-electron/sheets",
++  "version": "0.25.2-electron-oh.0",
+   "private": false,
+-  "description": "Core spreadsheet model and business logic for Univer Sheets.",
++  "description": "Core spreadsheet model and business logic for Univer Sheets. (Electron-OH / OpenHarmony port)",
+   "author": "DreamNum Co., Ltd. <developer@univer.ai>",
+   "license": "Apache-2.0",
+   "funding": {
+     "type": "opencollective",
+     "url": "https://opencollective.com/univer"
+   },
+-  "homepage": "https://univer.ai",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/sheets/0.25.2",
+   "repository": {
+     "type": "git",
+-    "url": "https://github.com/dream-num/univer"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/sheets/0.25.2"
+   },
+   "bugs": {
+-    "url": "https://github.com/dream-num/univer/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "keywords": [
+     "univer",
+@@ -89,5 +90,9 @@
+     "build:types": "tsc -p tsconfig.node.json",
+     "build": "pnpm run build:bundle && pnpm run build:types"
+   },
+-  "module": "./lib/es/index.js"
+-}
+\ No newline at end of file
++  "module": "./lib/es/index.js",
++  "openharmony": {
++    "upstream": "@univerjs/sheets@0.25.2",
++    "adaptation": "Pure-runtime port with the one audited source change the reference adaptation proved (`0001-ohos-get-url-host-guard`): `FWorkbook.getUrl()` returns an empty string when the host has no `location` global instead of throwing a ReferenceError; with a `location` it still returns `location.href`. It is applied to the published ESM, CommonJS and UMD facade builds as a literal rewrite together with the mandatory identity rewrites (`0002-ohos-sheets-identity-get-url-guard.patch`): the facade entries import/require the package by its port name (Node package self-reference follows `package.json#name`), the inlined `UniverSheetsPlugin.packageName` is the port name in the three index builds and the eleven facade declaration files import from it; the inlined plugin `version` stays `0.25.2` because the plugin service compares it with sibling packages. Every other file is byte-identical; only package.json identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differs. The runtime dependencies (`@univerjs/core`, `@univerjs/engine-formula`, `@univerjs/engine-render`, `@univerjs/protocol`, `@univerjs/rpc`, all 0.25.2) stay regular npm dependencies under their upstream names, exactly as upstream `@univerjs/sheets` declares them, and the `rxjs` (>=7.0.0) peer dependency is installed from the registry; nothing is vendored."
++  }
++}
