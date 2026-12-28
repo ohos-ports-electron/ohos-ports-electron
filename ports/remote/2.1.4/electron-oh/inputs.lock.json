@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@electron/remote",
+    "version": "2.1.4",
+    "url": "https://registry.npmjs.org/@electron/remote/-/remote-2.1.4.tgz",
+    "sha256": "8c6e07b6c0b43494faaa39240e2d9c845e252af6d019e25217056a40bf12a497",
+    "integrity": "sha512-5NMDIu9VYoikv5isuGHnuB6Hm3IKWasEvbDxgPYs8yrCICxLiOaucocFz9tYQEokyrqZce6avBFXj0SXuowSiw==",
+    "note": "Registry tarball (28 files: `main/` 2, `renderer/` 2, `dist/src/common` 8, `dist/src/main` 6, `dist/src/renderer` 6, `index.d.ts`, `LICENSE`, `README.md`, `package.json`; CommonJS output of the upstream `tsc` prepack build, no native binary, no runtime dependencies; `electron >= 13.0.0` is a peer dependency supplied by the Electron-OH runtime). Every published file is kept byte-identical in the candidate; only `package.json` (identity/metadata) differs. The reference's only source patch (0001-ohos-package-build-entry) adds a build entry and is not transcribed because the candidate is the published build."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/remote",
+    "version": "2.1.4-electron-oh.0",
+    "sha256": "08a37526a64b992c31be012e868fbcbdc49384a365dd5cd3557707a1977a03bf",
+    "integrity": "sha512-PCMYa/Y8l5db1ClvPO5re/tyzcua5Ui+sxcL3OpNzfPf2MOLUGIrr9yrdAaXTLymGOXAXl59YzQ0Fj7aEYXsqQ==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/remote/2.1.4"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
