@@ -1298,7 +1298,7 @@
     ],
     "reviewed_at": "2026-12-22"
   },
-  "@ohos-ports-electron/xlsx":   {
+  "@ohos-ports-electron/xlsx": {
     "version": "0.20.3-electron-oh.0",
     "electron": [
       "34",
@@ -1411,7 +1411,7 @@
     ],
     "reviewed_at": "2026-12-23"
   },
-  "@ohos-ports-electron/node-jsencrypt":   {
+  "@ohos-ports-electron/node-jsencrypt": {
     "version": "1.0.0-electron-oh.0",
     "electron": [
       "34",
@@ -1449,7 +1449,7 @@
     ],
     "reviewed_at": "2026-12-23"
   },
-  "@ohos-ports-electron/grunt-git-authors":   {
+  "@ohos-ports-electron/grunt-git-authors": {
     "version": "3.2.0-electron-oh.0",
     "electron": [
       "34",
@@ -1468,7 +1468,7 @@
     ],
     "reviewed_at": "2026-12-24"
   },
-  "@ohos-ports-electron/commitplease":   {
+  "@ohos-ports-electron/commitplease": {
     "version": "3.2.0-electron-oh.0",
     "electron": [
       "34",
@@ -1600,5 +1600,24 @@
       "ports/gsof-system-token/0.2.6/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-26"
+  },
+  "@ohos-ports-electron/qrcode": {
+    "version": "1.5.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "QR code generator with PNG/SVG/UTF-8/terminal renderers, canvas output and the qrcode CLI (entry lib/index.js, bin/qrcode). 全部 10 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/qrcode/1.5.4/electron-oh/release-evidence.json",
+      "ports/qrcode/1.5.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-28"
   }
 }

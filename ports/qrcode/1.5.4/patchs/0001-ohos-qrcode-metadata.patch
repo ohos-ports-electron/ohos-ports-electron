@@ -1,0 +1,47 @@
+diff --git a/package.json b/package.json
+index 6c9ab00..82ee585 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+-  "name": "qrcode",
+-  "description": "QRCode / 2d Barcode api with both server side and client side support using canvas",
+-  "version": "1.5.4",
++  "name": "@ohos-ports-electron/qrcode",
++  "description": "QRCode / 2d Barcode api with both server side and client side support using canvas (Electron-OH / OpenHarmony port)",
++  "version": "1.5.4-electron-oh.0",
+   "author": "Ryan Day <soldair@gmail.com>",
+   "contributors": [
+     "Vincenzo Greco <greco.vincenzo@gmail.com>",
+@@ -24,7 +24,7 @@
+     "lib",
+     "helper"
+   ],
+-  "homepage": "http://github.com/soldair/node-qrcode",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/qrcode/1.5.4",
+   "license": "MIT",
+   "scripts": {
+     "lint": "standard",
+@@ -62,7 +62,8 @@
+   },
+   "repository": {
+     "type": "git",
+-    "url": "git://github.com/soldair/node-qrcode.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/qrcode/1.5.4"
+   },
+   "engines": {
+     "node": ">=10.13.0"
+@@ -73,5 +74,12 @@
+       "examples/vendors/",
+       "lib/core/regex.js"
+     ]
++  },
++  "bugs": {
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
++  },
++  "openharmony": {
++    "upstream": "qrcode@1.5.4",
++    "adaptation": "Zero-patch pure-runtime port. Upstream files (lib, helper, bin/qrcode) ship unchanged; only npm identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differ. The runtime dependencies dijkstrajs, pngjs and yargs stay regular npm dependencies installed from the registry."
+   }
+ }
