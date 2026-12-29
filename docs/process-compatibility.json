@@ -1638,5 +1638,24 @@
       "ports/qrcode/1.5.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/grunt-compare-size": {
+    "version": "0.4.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "Grunt plugin that measures file sizes, compares them with saved size records and manages those records (entry tasks/compare-size.js, launcher bin/grunt-compare-size). 全部 10 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/grunt-compare-size/0.4.2/electron-oh/release-evidence.json",
+      "ports/grunt-compare-size/0.4.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
   }
 }

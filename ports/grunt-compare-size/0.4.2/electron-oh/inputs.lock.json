@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "grunt-compare-size",
+    "version": "0.4.2",
+    "url": "https://registry.npmjs.org/grunt-compare-size/-/grunt-compare-size-0.4.2.tgz",
+    "sha256": "d8057adbc067cb2f6ad0b17493ca291a19995399f446a42a35b9a4c7f5d052b1",
+    "integrity": "sha512-UmKe62X06CMke+OeGeesuJHKWdm1FEZZ1XdwW6ZWf7uKjlfvccKYchsqPlVPCFnSe0e2dBhi/Pbcpfdt+t5QDA==",
+    "note": "Registry tarball. All published files are kept byte-identical in the candidate; only package.json identity/metadata is rewritten."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/grunt-compare-size",
+    "version": "0.4.2-electron-oh.0",
+    "sha256": "007f485dca263e358a676be9c78d3ce0ad460a8a516ee4a94a2837d4d58ed4df",
+    "integrity": "sha512-Ji8yT3UlGaLtLcgEs78oZCJmvadGGXGs5PvjMw9H5iYk8KKIkUT2ZAyS7evC1uyW8wzW1x185LMVOpcJwtb36Q==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/grunt-compare-size/0.4.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
