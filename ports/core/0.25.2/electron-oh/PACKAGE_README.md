@@ -1,0 +1,5 @@
+# core
+
+Univer core runtime and data model library: Univer instance, dependency injection, plugin lifecycle, command system with undo/redo, document and worksheet data models, services and the Facade API (entries lib/es/index.js, lib/cjs/index.js and the /facade subpath).
+
+This Electron-OH/OpenHarmony port republishes upstream `@univerjs/core@0.25.2` as `@ohos-ports-electron/core`. It runs on independent OpenHarmony Node and on the Node runtime embedded in Electron-OH 34/37/40: Univer instance creation, configuration and disposal, import-time compatibility shims, plugin registration with dependency topology and lifecycle, unit instance management, command execution with undo/redo stacks, document and worksheet data models, JSONX/TextX editing, styles, config/locale/theme/permission/log services, the Facade API (FUniver, FBlob, FUtil, FEnum, FEventName), the platform tools with OpenHarmony/ArkWeb detection and navigator guards, and the DOM-free fallbacks for image caching, animation-frame waiting and Blob object URLs.

@@ -1601,6 +1601,120 @@
     ],
     "reviewed_at": "2026-12-26"
   },
+  "@ohos-ports-electron/lodash": {
+    "version": "4.18.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 31/31 x2、electron34 31/31 x2、electron37 31/31 x2、electron40 31/31 x2）。",
+    "main": true,
+    "main_note": "Lodash modular utilities (single-file UMD build, entry lodash.js). 全部 31 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/lodash/4.18.1/electron-oh/release-evidence.json",
+      "ports/lodash/4.18.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-28"
+  },
+  "@ohos-ports-electron/qrcode": {
+    "version": "1.5.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "QR code generator with PNG/SVG/UTF-8/terminal renderers, canvas output and the qrcode CLI (entry lib/index.js, bin/qrcode). 全部 10 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/qrcode/1.5.4/electron-oh/release-evidence.json",
+      "ports/qrcode/1.5.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/grunt-compare-size": {
+    "version": "0.4.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "Grunt plugin that measures file sizes, compares them with saved size records and manages those records (entry tasks/compare-size.js, launcher bin/grunt-compare-size). 全部 10 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/grunt-compare-size/0.4.2/electron-oh/release-evidence.json",
+      "ports/grunt-compare-size/0.4.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/grunt-eslint": {
+    "version": "27.0.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 13/13 x2、electron34 13/13 x2、electron37 13/13 x2、electron40 13/13 x2）。",
+    "main": true,
+    "main_note": "Grunt plugin that validates files with ESLint: the `eslint` multi-task with report formats, outputFile, fix, quiet/silent, maxWarnings and failOnError (entry tasks/eslint.js). 全部 13 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/grunt-eslint/27.0.0/electron-oh/release-evidence.json",
+      "ports/grunt-eslint/27.0.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/core": {
+    "version": "0.25.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 12/12 x2、electron34 12/12 x2、electron37 12/12 x2、electron40 12/12 x2）。",
+    "main": true,
+    "main_note": "Univer core runtime and data model library: Univer instance, dependency injection, plugin lifecycle, command system with undo/redo, document and worksheet data models, services and the Facade API (entries lib/es/index.js, lib/cjs/index.js and the /facade subpath). 全部 12 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/core/0.25.2/electron-oh/release-evidence.json",
+      "ports/core/0.25.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/sheets": {
+    "version": "0.25.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "Univer Sheets core spreadsheet model and business logic: the UniverSheetsPlugin, worksheet data model, commands, mutations, styles, permissions, selection, interceptors, the lazy execution scheduler and the Facade API (FUniver.createWorkbook, FWorkbook, FWorksheet, FRange; entries lib/es/index.js, lib/cjs/index.js and the /facade and /locale/* subpaths). 全部 10 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/sheets/0.25.2/electron-oh/release-evidence.json",
+      "ports/sheets/0.25.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
+  },
   "@ohos-ports-electron/sentry-electron": {
     "version": "8.5.0-electron-oh.0",
     "electron": [
@@ -1618,6 +1732,6 @@
       "ports/sentry-electron/8.5.0/electron-oh/release-evidence.json",
       "ports/sentry-electron/8.5.0/electron-oh/PACKAGE_README.md"
     ],
-    "reviewed_at": "2026-12-28"
+    "reviewed_at": "2026-12-29"
   }
 }
