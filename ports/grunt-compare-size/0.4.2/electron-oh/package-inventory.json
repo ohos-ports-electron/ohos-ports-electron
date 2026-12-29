@@ -1,0 +1,12 @@
+{
+  ".jshintrc": "d0e9dea78855c75ed4369f3d4851990d15c105b98c52f1715ae5ced156cbbf7c",
+  ".npmignore": "ca1838cde9e4cfb493f3ea87a08bf973a9d6102aac688fc8828107d5586042aa",
+  ".sizecache.json": "2d618173ee69ea0608af213dbe1cdaa6261ce564e5165e052053f060ed621497",
+  "bin/grunt-compare-size": "19ae01df6b3388e8baed79f77c91c3bb1052f84296a58d97391d2da8ae4e9a0f",
+  "Gruntfile.js": "cacba1685e9a347b0f572bc550404eaadfc0ebabeaf0ab412c6edae0d3d9f55c",
+  "LICENSE-MIT": "706c3c696f28ae3c460f06e828281a14f880fbf73ac6fdb4ad01ffcb2cf17343",
+  "package.json": "8ef4c38f3a6808f2caef7aa90ed1e24a2288b0c5ae059399403f33ad84660aa7",
+  "README.md": "d348791aca205c793c9d7309e95c489bc488f7471ecae2c93da2dda37b1d3662",
+  "tasks/compare-size.js": "4d30527f126b7578b0bb7b6177424c2833d2731eaa1923d58cc5c092c4828521",
+  "test/compare-size.js": "c10b163e47d113fb4f2562418420badc4cc5bac2ab9cbc58b3da3745e0ba11fe"
+}

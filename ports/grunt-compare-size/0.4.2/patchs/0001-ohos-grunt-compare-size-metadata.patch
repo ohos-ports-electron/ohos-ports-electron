@@ -1,0 +1,41 @@
+diff --git a/package.json b/package.json
+index 710940e..70ad7d9 100644
+--- a/package.json
++++ b/package.json
+@@ -1,18 +1,19 @@
+ {
+-  "name": "grunt-compare-size",
+-  "description": "Compare file sizes on this branch to master",
+-  "version": "0.4.2",
+-  "homepage": "https://github.com/rwldrn/grunt-compare-size",
++  "name": "@ohos-ports-electron/grunt-compare-size",
++  "description": "Compare file sizes on this branch to master (Electron-OH / OpenHarmony port)",
++  "version": "0.4.2-electron-oh.0",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/grunt-compare-size/0.4.2",
+   "author": {
+     "name": "Rick Waldron <waldron.rick@gmail.com>",
+     "email": "waldron.rick@gmail.com"
+   },
+   "repository": {
+     "type": "git",
+-    "url": "git://github.com/rwldrn/grunt-compare-size.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/grunt-compare-size/0.4.2"
+   },
+   "bugs": {
+-    "url": "https://github.com/rwldrn/grunt-compare-size/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "license": "MIT",
+   "main": "Gruntfile.js",
+@@ -39,5 +40,9 @@
+   },
+   "keywords": [
+     "gruntplugin"
+-  ]
++  ],
++  "openharmony": {
++    "upstream": "grunt-compare-size@0.4.2",
++    "adaptation": "Zero-patch pure-runtime port. Upstream files ship unchanged; only npm identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differ. `lodash` stays a regular npm dependency installed from the registry and `grunt` (>=0.4.0) stays a peer dependency supplied by the consuming project; neither is vendored into the candidate."
++  }
+ }

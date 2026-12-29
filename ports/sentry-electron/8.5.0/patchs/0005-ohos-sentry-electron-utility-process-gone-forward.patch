@@ -1,0 +1,132 @@
+diff --git a/esm/main/integrations/child-process.js b/esm/main/integrations/child-process.js
+index 889ee41..2c01b90 100644
+--- a/esm/main/integrations/child-process.js
++++ b/esm/main/integrations/child-process.js
+@@ -1,6 +1,6 @@
+ import { defineIntegration, captureMessage, addBreadcrumb } from '@sentry/core';
+ import { childProcessIntegration as childProcessIntegration$1, logger } from '@sentry/node';
+-import { app } from 'electron';
++import { app, utilityProcess } from 'electron';
+ import { EXIT_REASONS } from '../electron-normalize.js';
+ 
+ const DEFAULT_OPTIONS = {
+@@ -73,7 +73,57 @@ const childProcessIntegration = defineIntegration((userOptions = {}) => {
+                         }
+                     }
+                 });
+-                app.on('render-process-gone', (_, contents, details) => {
++                // HarmonyOS: Electron-OH does not emit `app` 'child-process-gone' for
++        // utilityProcess children, so report their abnormal exit here through
++        // the same message and breadcrumb generation used by the platform
++        // handler above.
++        if (process.platform === 'openharmony' || process.platform === 'ohos') {
++            utilityProcess.fork = new Proxy(utilityProcess.fork, {
++                apply: (target, thisArg, args) => {
++                    const child = target.apply(thisArg, args);
++                    const serviceName = args[2]?.serviceName;
++                    child.on('exit', (code) => {
++                        if (!code) {
++                            return;
++                        }
++                        const reason = 'abnormal-exit';
++                        const type = 'Utility';
++                        const { message, level, log, messageFmt } = getMessageAndSeverity(reason, type);
++                        const details = {
++                            type,
++                            reason,
++                            exitCode: code,
++                            serviceName,
++                            name: 'Node Utility Process',
++                        };
++                        // Capture message first
++                        if (events.includes(reason)) {
++                            captureMessage(message, { level, tags: { 'event.process': type } });
++                        }
++                        // And then add breadcrumbs for subsequent events
++                        if (breadcrumbs.includes(reason)) {
++                            addBreadcrumb({
++                                type: 'process',
++                                category: 'child-process',
++                                message,
++                                level,
++                                data: details,
++                            });
++                            if (logs) {
++                                log(messageFmt, {
++                                    'sentry.origin': 'auto.electron.child-process',
++                                    exitCode: details.exitCode,
++                                    name: details.name,
++                                    serviceName: details.serviceName,
++                                });
++                            }
++                        }
++                    });
++                    return child;
++                },
++            });
++        }
++        app.on('render-process-gone', (_, contents, details) => {
+                     const { reason } = details;
+                     const name = clientOptions?.getRendererName?.(contents) || 'renderer';
+                     const { message, level, log, messageFmt } = getMessageAndSeverity(details.reason, name);
+diff --git a/main/integrations/child-process.js b/main/integrations/child-process.js
+index c90a9bb..b382992 100644
+--- a/main/integrations/child-process.js
++++ b/main/integrations/child-process.js
+@@ -73,6 +73,56 @@ const childProcessIntegration = core.defineIntegration((userOptions = {}) => {
+                         }
+                     }
+                 });
++                // HarmonyOS: Electron-OH does not emit `app` 'child-process-gone' for
++                // utilityProcess children, so report their abnormal exit here through
++                // the same message and breadcrumb generation used by the platform
++                // handler above.
++                if (process.platform === 'openharmony' || process.platform === 'ohos') {
++                    electron.utilityProcess.fork = new Proxy(electron.utilityProcess.fork, {
++                        apply: (target, thisArg, args) => {
++                            const child = target.apply(thisArg, args);
++                            const serviceName = args[2]?.serviceName;
++                            child.on('exit', (code) => {
++                                if (!code) {
++                                    return;
++                                }
++                                const reason = 'abnormal-exit';
++                                const type = 'Utility';
++                                const { message, level, log, messageFmt } = getMessageAndSeverity(reason, type);
++                                const details = {
++                                    type,
++                                    reason,
++                                    exitCode: code,
++                                    serviceName,
++                                    name: 'Node Utility Process',
++                                };
++                                // Capture message first
++                                if (events.includes(reason)) {
++                                    core.captureMessage(message, { level, tags: { 'event.process': type } });
++                                }
++                                // And then add breadcrumbs for subsequent events
++                                if (breadcrumbs.includes(reason)) {
++                                    core.addBreadcrumb({
++                                        type: 'process',
++                                        category: 'child-process',
++                                        message,
++                                        level,
++                                        data: details,
++                                    });
++                                    if (logs) {
++                                        log(messageFmt, {
++                                            'sentry.origin': 'auto.electron.child-process',
++                                            exitCode: details.exitCode,
++                                            name: details.name,
++                                            serviceName: details.serviceName,
++                                        });
++                                    }
++                                }
++                            });
++                            return child;
++                        },
++                    });
++                }
+                 electron.app.on('render-process-gone', (_, contents, details) => {
+                     const { reason } = details;
+                     const name = clientOptions?.getRendererName?.(contents) || 'renderer';
