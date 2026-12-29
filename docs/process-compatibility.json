@@ -1676,5 +1676,24 @@
       "ports/grunt-eslint/27.0.0/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/core": {
+    "version": "0.25.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 12/12 x2、electron34 12/12 x2、electron37 12/12 x2、electron40 12/12 x2）。",
+    "main": true,
+    "main_note": "Univer core runtime and data model library: Univer instance, dependency injection, plugin lifecycle, command system with undo/redo, document and worksheet data models, services and the Facade API (entries lib/es/index.js, lib/cjs/index.js and the /facade subpath). 全部 12 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0均通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/core/0.25.2/electron-oh/release-evidence.json",
+      "ports/core/0.25.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
   }
 }
