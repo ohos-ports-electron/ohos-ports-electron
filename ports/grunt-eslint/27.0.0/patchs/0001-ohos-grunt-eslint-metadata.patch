@@ -1,0 +1,101 @@
+diff --git a/package.json b/package.json
+index b8115f6..7697fd2 100644
+--- a/package.json
++++ b/package.json
+@@ -1,43 +1,55 @@
+ {
+-	"name": "grunt-eslint",
+-	"version": "27.0.0",
+-	"description": "Validate files with ESLint",
+-	"license": "MIT",
+-	"repository": "sindresorhus/grunt-eslint",
+-	"funding": "https://github.com/sponsors/sindresorhus",
+-	"author": {
+-		"name": "Sindre Sorhus",
+-		"email": "sindresorhus@gmail.com",
+-		"url": "https://sindresorhus.com"
+-	},
+-	"sideEffects": false,
+-	"engines": {
+-		"node": ">=22"
+-	},
+-	"scripts": {
+-		"test": "grunt"
+-	},
+-	"files": [
+-		"tasks"
+-	],
+-	"keywords": [
+-		"gruntplugin",
+-		"eslint",
+-		"lint",
+-		"validate",
+-		"report"
+-	],
+-	"dependencies": {
+-		"chalk": "^6.0.0",
+-		"eslint": "^10.9.1"
+-	},
+-	"devDependencies": {
+-		"@eslint/js": "^10.0.1",
+-		"grunt": "^1.6.3",
+-		"grunt-cli": "^1.5.0",
+-		"grunt-shell": "^4.0.0"
+-	},
+-	"peerDependencies": {
+-		"grunt": ">=1"
+-	}
++  "name": "@ohos-ports-electron/grunt-eslint",
++  "version": "27.0.0-electron-oh.0",
++  "description": "Validate files with ESLint (Electron-OH / OpenHarmony port)",
++  "license": "MIT",
++  "repository": {
++    "type": "git",
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/grunt-eslint/27.0.0"
++  },
++  "funding": "https://github.com/sponsors/sindresorhus",
++  "author": {
++    "name": "Sindre Sorhus",
++    "email": "sindresorhus@gmail.com",
++    "url": "https://sindresorhus.com"
++  },
++  "sideEffects": false,
++  "engines": {
++    "node": ">=22"
++  },
++  "scripts": {
++    "test": "grunt"
++  },
++  "files": [
++    "tasks"
++  ],
++  "keywords": [
++    "gruntplugin",
++    "eslint",
++    "lint",
++    "validate",
++    "report"
++  ],
++  "dependencies": {
++    "chalk": "^6.0.0",
++    "eslint": "^10.9.1"
++  },
++  "devDependencies": {
++    "@eslint/js": "^10.0.1",
++    "grunt": "^1.6.3",
++    "grunt-cli": "^1.5.0",
++    "grunt-shell": "^4.0.0"
++  },
++  "peerDependencies": {
++    "grunt": ">=1"
++  },
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/grunt-eslint/27.0.0",
++  "bugs": {
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
++  },
++  "openharmony": {
++    "upstream": "grunt-eslint@27.0.0",
++    "adaptation": "Pure-runtime port with one audited source change in `tasks/eslint.js`, the chalk ESM interop fix the reference adaptation proved (`0001-ohos-chalk-esm-interop`): chalk@6 is ESM-only and `require('chalk')` on OpenHarmony hosts returns the module namespace, so the task's `chalk.magenta(...)` call would throw. The port loads chalk lazily in that branch with a dynamic `import('chalk')` and uses its default export, which works on hosts without `require(esm)` (Node 20.18.1 embedded in Electron-OH 34) as well as on hosts where `require('chalk')` only yields the module namespace. All other files ship unchanged; only npm identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differ. `chalk` and `eslint` stay regular npm dependencies and `grunt` (>=1) a peer dependency installed from the registry; nothing is vendored."
++  }
+ }

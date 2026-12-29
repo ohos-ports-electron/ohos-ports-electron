@@ -1,0 +1,20 @@
+diff --git a/tasks/eslint.js b/tasks/eslint.js
+index 5a2d303..1bced55 100644
+--- a/tasks/eslint.js
++++ b/tasks/eslint.js
+@@ -1,5 +1,4 @@
+ 'use strict';
+-const chalk = require('chalk');
+ const {ESLint} = require('eslint');
+ const {defineConfig} = require('eslint/config');
+ 
+@@ -28,6 +27,9 @@ module.exports = grunt => {
+ 				});
+ 
+ 				if (this.filesSrc.length === 0) {
++					// chalk@6 is ESM-only: load it through a dynamic import, which works with or without require(esm)
++					// and always exposes the default export.
++					const {default: chalk} = await import('chalk');
+ 					grunt.log.writeln(chalk.magenta('Could not find any files to validate'));
+ 					done(true);
+ 					return;
