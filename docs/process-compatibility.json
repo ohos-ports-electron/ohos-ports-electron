@@ -1752,5 +1752,24 @@
       "ports/engine-render/0.25.2/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/ui": {
+    "version": "0.25.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release，每目标两次冷启动通过（electron34 7/7 x2、electron37 7/7 x2、electron40 7/7 x2）。",
+    "main": false,
+    "main_note": "主进程只驱动用例并汇总渲染进程返回的检查点；库是 React DOM/UI 层，引导与各服务直接依赖 window/document，不适用于无 DOM 的主进程或独立 Node（Electron-only，参考 01-scan.json node_library.runtime_mode=electron-only）。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "库的全部业务断言在 Electron-OH Chromium 渲染进程内执行：suite.cjs 经 ctx.inContext('renderer') 加载由冻结候选包 @ohos-ports-electron/ui（lib/es/index.js、facade 与 19 个 locale 入口及其依赖闭包）用 esbuild 打出的 ohos-cases.bundle.mjs，在真实 DOM 上挂载桌面/移动工作台并验证菜单与 Ribbon、快捷键、对话框/确认/消息/通知、上下文菜单、侧边栏、Zen 区、画布弹层与浮动 DOM、剪贴板、主题/存储/文件/字体服务、组件与 hooks、HTML 转换工具与 Facade；Electron-OH 34/37/40 各两次冷启动 7/7 通过。",
+    "evidence": [
+      "ports/ui/0.25.2/electron-oh/release-evidence.json",
+      "ports/ui/0.25.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-29"
   }
 }
