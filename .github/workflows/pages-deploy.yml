@@ -92,6 +92,11 @@ on:
       - 'load-grunt-tasks build and npm publish'
       - 'grunt-bowercopy build and npm publish'
       - 'ping build and npm publish'
+      - 'lodash build and npm publish'
+      - 'qrcode build and npm publish'
+      - 'grunt-compare-size build and npm publish'
+      - 'grunt-eslint build and npm publish'
+      - 'core build and npm publish'
       - 'sheets build and npm publish'
     types: [completed]
   schedule:
