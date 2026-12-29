@@ -1,0 +1,46 @@
+diff --git a/package.json b/package.json
+index 0b55cf1..3f1806e 100644
+--- a/package.json
++++ b/package.json
+@@ -1,21 +1,22 @@
+ {
+-  "name": "@univerjs/docs-ui",
+-  "version": "0.25.2",
++  "name": "@ohos-ports-electron/docs-ui",
++  "version": "0.25.2-electron-oh.0",
+   "private": false,
+-  "description": "Editor UI layer for Univer Docs.",
++  "description": "Editor UI layer for Univer Docs. (Electron-OH / OpenHarmony port)",
+   "author": "DreamNum Co., Ltd. <developer@univer.ai>",
+   "license": "Apache-2.0",
+   "funding": {
+     "type": "opencollective",
+     "url": "https://opencollective.com/univer"
+   },
+-  "homepage": "https://univer.ai",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/docs-ui/0.25.2",
+   "repository": {
+     "type": "git",
+-    "url": "https://github.com/dream-num/univer"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/docs-ui/0.25.2"
+   },
+   "bugs": {
+-    "url": "https://github.com/dream-num/univer/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "keywords": [
+     "univer",
+@@ -97,5 +98,9 @@
+     "build:types": "tsc -p tsconfig.node.json",
+     "build": "pnpm run build:bundle && pnpm run build:types"
+   },
+-  "module": "./lib/es/index.js"
+-}
+\ No newline at end of file
++  "module": "./lib/es/index.js",
++  "openharmony": {
++    "upstream": "@univerjs/docs-ui@0.25.2",
++    "adaptation": "Electron-only, zero-patch port: the reference adaptation proved that the library needs no source change on Electron-OH (its only patch adds the HarmonyOS build entry and the type-declaration config of the monorepo workspace, which serve a rebuild only, so nothing is transcribed onto the published build), so every published file is kept byte-identical except `package.json` (identity/metadata) and the mandatory identity rewrites (`0002-ohos-docs-ui-identity.patch`): the facade entries import/require the package by its port name in the ESM, CommonJS and UMD builds (Node package self-reference follows `package.json#name`) and the inlined `UniverDocsUIPlugin.packageName` is the port name in the four index builds; the inlined plugin `version` stays `0.25.2` because the plugin service compares it with sibling packages. The library is the React-based document editor UI layer of Univer (the entry imports the global stylesheet, the selection render service creates a hidden contentEditable input container and listens to DOM events, the rich-text editor is a React component, and the selection and clipboard rendering use HTMLCanvasElement), so it runs in the Electron-OH Chromium renderer process and has no standalone Node usage. The runtime dependencies (`@univerjs/core`, `@univerjs/docs`, `@univerjs/engine-render`, `@univerjs/ui`, `@univerjs/drawing`, `@univerjs/design`, `@univerjs/icons`) keep their upstream names and stay regular npm dependencies installed from the registry; the `react` and `rxjs` (>=7.0.0) peer dependencies are installed by npm; nothing is vendored."
++  }
++}
