@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('node:assert/strict');
+const _ = require(require('node:path').join(process.cwd(), 'node_modules', '@ohos-ports-electron', 'lodash'));
+assert.equal(typeof _, 'function');
+assert.equal(_.VERSION, '4.18.1');
+assert.deepEqual(_.chunk([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
+assert.deepEqual(_.difference([2, 1], [2, 3]), [1]);
+assert.deepEqual(_.groupBy([6.1, 4.2, 6.3], Math.floor), { 4: [4.2], 6: [6.1, 6.3] });
+assert.deepEqual(_.merge({ a: [{ b: [1] }] }, { a: [{ c: [2] }] }), { a: [{ b: [1], c: [2] }] });
+assert.equal(_.camelCase('Foo Bar'), 'fooBar');
+assert.equal(_.template('hello <%= user %>!')({ user: 'fred' }), 'hello fred!');
+assert.deepEqual(_.keys({ x: 1, y: 2 }), ['x', 'y']);
+console.log(JSON.stringify({ status: 'passed', node: process.versions.node, version: _.VERSION, cases: ['version', 'chunk', 'difference', 'groupBy', 'merge', 'camelCase', 'template', 'keys'] }));
