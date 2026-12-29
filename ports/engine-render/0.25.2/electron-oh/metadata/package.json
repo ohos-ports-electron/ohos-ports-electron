@@ -1,0 +1,87 @@
+{
+  "name": "@ohos-ports-electron/engine-render",
+  "version": "0.25.2-electron-oh.0",
+  "private": false,
+  "description": "Canvas rendering engine for Univer documents, sheets, and slides. (Electron-OH / OpenHarmony port)",
+  "author": "DreamNum Co., Ltd. <developer@univer.ai>",
+  "license": "Apache-2.0",
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/univer"
+  },
+  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/engine-render/0.25.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/engine-render/0.25.2"
+  },
+  "bugs": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+  },
+  "keywords": [
+    "univer",
+    "render-engine",
+    "canvas",
+    "layout",
+    "graphics"
+  ],
+  "exports": {
+    ".": {
+      "import": "./lib/es/index.js",
+      "require": "./lib/cjs/index.js",
+      "types": "./lib/types/index.d.ts"
+    },
+    "./*": {
+      "import": "./lib/es/*",
+      "require": "./lib/cjs/*",
+      "types": "./lib/types/index.d.ts"
+    },
+    "./lib/*": "./lib/*"
+  },
+  "main": "./lib/es/index.js",
+  "types": "./lib/types/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "directories": {
+    "lib": "lib"
+  },
+  "files": [
+    "lib"
+  ],
+  "peerDependencies": {
+    "rxjs": ">=7.0.0"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.4",
+    "@floating-ui/utils": "^0.2.10",
+    "cjk-regex": "^3.4.0",
+    "franc-min": "^6.2.0",
+    "opentype.js": "^2.0.0",
+    "@univerjs/core": "0.25.2"
+  },
+  "devDependencies": {
+    "@types/opentype.js": "^1.3.9",
+    "jest-canvas-mock": "^2.5.2",
+    "rollup-plugin-polyfill-node": "^0.13.0",
+    "rxjs": "^7.8.2",
+    "tsdown": "^0.22.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7",
+    "@univerjs-infra/shared": "0.25.2"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "build:bundle": "univer-cli build --config tsdown.override.mts",
+    "build:types": "tsc -p tsconfig.node.json",
+    "build": "pnpm run build:bundle && pnpm run build:types"
+  },
+  "module": "./lib/es/index.js",
+  "openharmony": {
+    "upstream": "@univerjs/engine-render@0.25.2",
+    "adaptation": "Electron-only, zero-patch port: the reference adaptation proved that the library needs no source change on Electron-OH (its two patches only add the HarmonyOS build entry and align the publishConfig exports of the monorepo workspace, which the published tarball already carries), so every published file is kept byte-identical except `package.json` (identity/metadata) and the mandatory identity rewrite (`0002-ohos-engine-render-identity.patch`): the inlined `UniverRenderEnginePlugin.packageName` is the port name in the ESM, CommonJS and UMD builds; the inlined plugin `version` stays `0.25.2` because the plugin service compares it with sibling packages. Every public entry needs the browser DOM and Canvas 2D at construction (`document.createElement('canvas')`, `getContext('2d')`, `navigator`, `window.matchMedia`, `ResizeObserver`, `requestAnimationFrame`), so the library runs in the Electron-OH Chromium renderer process and has no standalone Node usage. The runtime dependencies (`@floating-ui/dom`, `@floating-ui/utils`, `cjk-regex`, `franc-min`, `opentype.js`, `@univerjs/core` 0.25.2) and the `rxjs` (>=7.0.0) peer dependency stay regular npm dependencies installed from the registry; nothing is vendored."
+  }
+}
