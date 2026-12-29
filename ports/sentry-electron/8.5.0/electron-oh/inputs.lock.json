@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@sentry/electron",
+    "version": "8.5.0",
+    "url": "https://registry.npmjs.org/@sentry/electron/-/electron-8.5.0.tgz",
+    "sha256": "b00efb72ba27f9d82ccfe384054eb1f1acdca2f982d265b2069f50b5bc1ded38",
+    "integrity": "sha512-j8htdDQ2dpdiabp1N/MrkGr+UKHEAHdJjcHOuzmc9PD16CTD40VitpeASsIaFv69NTSCAYe2paHrD6pn8//yng==",
+    "note": "Registry tarball (517 files, no native binary: the only native component is the optional peer `@sentry/node-native`, a separate npm package). Every published file is kept byte-identical in the candidate except `package.json` (identity/metadata) and the four main-process modules that carry the audited OpenHarmony guards, each in its CommonJS and ESM build (eight files, see `patchs/`). Source maps are untouched."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/sentry-electron",
+    "version": "8.5.0-electron-oh.0",
+    "sha256": "934b585946a231fa8b82f5f0a270d47230f758cc7ff4143461489946080c8ab9",
+    "integrity": "sha512-+b7ub/RzYj/Y6frIHJhGZu26SNaGQoQ96ijoHX6ElHzqXncjexjGCOdnDghZOd048sbUm5aCssq8Y0VXkLXt7Q==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/sentry-electron/8.5.0"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

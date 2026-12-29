@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@univerjs/engine-render",
+    "version": "0.25.2",
+    "url": "https://registry.npmjs.org/@univerjs/engine-render/-/engine-render-0.25.2.tgz",
+    "sha256": "8051397e9a2367f7dd98cb2bba58b20bc350661799df130e62bf07567ad2a148",
+    "integrity": "sha512-lbfxi1NR7Otgib1gzqsQJh2OoP/M87FBs8u934Hq5PxT4hQ2pk/LUZGBAN847u3HFyrpRsp2Z1bYgFf32mQvHA==",
+    "note": "Registry tarball. Every published file is kept byte-identical in the candidate except `package.json` (identity/metadata) and the three index builds that carry the identity rewrite (see `patchs/`). The reference build-entry and publish-exports patches are not needed: the candidate is the published build, not a rebuild."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/engine-render",
+    "version": "0.25.2-electron-oh.0",
+    "sha256": "b5e35db3921ff4644a35186ea4a21f5f17e5e3c7e966e90b3a89971a748f8db7",
+    "integrity": "sha512-cF5RwAUap2G/QJ9FcXg20CKUClfjhQI5V/U/D44xYc/QE6PANAQrvHb6EUFvwbq08Za3wazltdj++XYVg2KSrw==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/engine-render/0.25.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

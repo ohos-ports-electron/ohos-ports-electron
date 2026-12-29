@@ -1,0 +1,5 @@
+# engine-render
+
+Univer Canvas rendering engine: Canvas 2D render contexts, the Engine with Scene/Layer/Viewport scene graph, transforms and picking, Rect/Circle/Path/Image/Text/RichText shapes, document layout (line breaking, hyphenation, shaping, skeleton), spreadsheet and slide rendering, input events and the render manager plugin (entries lib/es/index.js, lib/cjs/index.js, lib/umd/index.js).
+
+This Electron-OH/OpenHarmony port republishes upstream `@univerjs/engine-render@0.25.2` as `@ohos-ports-electron/engine-render`. It runs in the Chromium renderer process of Electron-OH 34/37/40 only; every public entry needs the browser DOM and Canvas 2D, so the package has no standalone Node usage: engine mount and resize, scene graph with layers and viewports, shape primitives and hit testing, text measurement and font caches, document data-stream parsing and view models, document skeletons, spreadsheet skeleton and component rendering, slide page navigation and thumbnails, input event dispatch, the render loop, and the UniverRenderEnginePlugin on a real Univer instance.

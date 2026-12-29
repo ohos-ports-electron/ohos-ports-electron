@@ -1,0 +1,46 @@
+diff --git a/package.json b/package.json
+index 4e8ab09..598bd9e 100644
+--- a/package.json
++++ b/package.json
+@@ -1,21 +1,22 @@
+ {
+-  "name": "@univerjs/core",
+-  "version": "0.25.2",
++  "name": "@ohos-ports-electron/core",
++  "version": "0.25.2-electron-oh.0",
+   "private": false,
+-  "description": "Core runtime, data models, command system, dependency injection, and Facade APIs for Univer.",
++  "description": "Core runtime, data models, command system, dependency injection, and Facade APIs for Univer. (Electron-OH / OpenHarmony port)",
+   "author": "DreamNum Co., Ltd. <developer@univer.ai>",
+   "license": "Apache-2.0",
+   "funding": {
+     "type": "opencollective",
+     "url": "https://opencollective.com/univer"
+   },
+-  "homepage": "https://univer.ai",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/core/0.25.2",
+   "repository": {
+     "type": "git",
+-    "url": "https://github.com/dream-num/univer"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/core/0.25.2"
+   },
+   "bugs": {
+-    "url": "https://github.com/dream-num/univer/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "keywords": [
+     "univer",
+@@ -92,5 +93,9 @@
+     "build:types": "tsc -p tsconfig.node.json",
+     "build": "pnpm run build:bundle && pnpm run build:types"
+   },
+-  "module": "./lib/es/index.js"
+-}
+\ No newline at end of file
++  "module": "./lib/es/index.js",
++  "openharmony": {
++    "upstream": "@univerjs/core@0.25.2",
++    "adaptation": "Pure-runtime port with the four audited DOM-boundary guards the reference adaptation proved, applied to the published bundles as literal rewrites (`0002-ohos-core-identity-runtime-guards.patch`): `ImageCacheMap.getImage` returns null when the host has no DOM `Image`; `Tools.getSystemType`/`getBrowserType`/`isTablet`/`isIPhone` return their Unknown/false results when `navigator` is missing and recognise OpenHarmony (platform or UA) and the ArkWeb browser before Chrome/Safari; `delayAnimationFrame` falls back to a 16 ms timer when `requestAnimationFrame` is missing; `codeToBlob` falls back from `window.URL` to the global `URL.createObjectURL` or an empty string. The same patch carries the mandatory identity rewrites: the facade entries import/require the package by its port name (Node package self-reference follows `package.json#name`), the inlined `Plugin.packageName` is the port name and the ten facade declaration files import from it; the inlined plugin `version` stays `0.25.2` because the plugin service compares it with sibling packages. Every other file is byte-identical; only package.json identity/metadata (name, version, description, repository, homepage, bugs, openharmony note) differs. The runtime dependencies (`@wendellhu/redi`, `async-lock`, `fast-diff`, `kdbush`, `lodash-es`, `nanoid`, `numfmt`, `ot-json1`, `rbush`, `@univerjs/protocol`, `@univerjs/themes`) and the `rxjs` (>=7.0.0) peer dependency stay regular npm dependencies installed from the registry; nothing is vendored."
++  }
++}
