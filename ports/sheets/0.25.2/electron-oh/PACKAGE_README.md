@@ -1,0 +1,5 @@
+# sheets
+
+Univer Sheets core spreadsheet model and business logic: the UniverSheetsPlugin, worksheet data model, commands, mutations, styles, permissions, selection, interceptors, the lazy execution scheduler and the Facade API (FUniver.createWorkbook, FWorkbook, FWorksheet, FRange; entries lib/es/index.js, lib/cjs/index.js and the /facade and /locale/* subpaths).
+
+This Electron-OH/OpenHarmony port republishes upstream `@univerjs/sheets@0.25.2` as `@ohos-ports-electron/sheets`. It runs on independent OpenHarmony Node and on the Node runtime embedded in Electron-OH 34/37/40: Univer instance creation with the formula engine and sheets plugins, workbook creation/restore/snapshot/dispose, worksheet management (insert, duplicate, delete, reorder, rename, hide, freeze), cell and range values, styles, number formats, row/column and merged-cell structure operations, formulas and rich text, permissions and protection rules, autofill and defined names, selections, workbook/command events, cell edit interceptors, the lazy mutation scheduler, locales, and the FWorkbook.getUrl host guard that returns an empty string on hosts without a `location` global.

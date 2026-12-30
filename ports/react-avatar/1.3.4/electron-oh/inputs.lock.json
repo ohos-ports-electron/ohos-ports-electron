@@ -1,4 +1,5 @@
 {
+  "upstreamName": "@radix-ui/react-avatar",
   "schemaVersion": 1,
   "baseline": {
     "name": "@radix-ui/react-avatar",

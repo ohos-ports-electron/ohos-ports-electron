@@ -1,0 +1,46 @@
+diff --git a/package.json b/package.json
+index d475983..cb9044a 100644
+--- a/package.json
++++ b/package.json
+@@ -1,21 +1,22 @@
+ {
+-  "name": "@univerjs/engine-render",
+-  "version": "0.25.2",
++  "name": "@ohos-ports-electron/engine-render",
++  "version": "0.25.2-electron-oh.0",
+   "private": false,
+-  "description": "Canvas rendering engine for Univer documents, sheets, and slides.",
++  "description": "Canvas rendering engine for Univer documents, sheets, and slides. (Electron-OH / OpenHarmony port)",
+   "author": "DreamNum Co., Ltd. <developer@univer.ai>",
+   "license": "Apache-2.0",
+   "funding": {
+     "type": "opencollective",
+     "url": "https://opencollective.com/univer"
+   },
+-  "homepage": "https://univer.ai",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/engine-render/0.25.2",
+   "repository": {
+     "type": "git",
+-    "url": "https://github.com/dream-num/univer"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/engine-render/0.25.2"
+   },
+   "bugs": {
+-    "url": "https://github.com/dream-num/univer/issues"
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+   },
+   "keywords": [
+     "univer",
+@@ -78,5 +79,9 @@
+     "build:types": "tsc -p tsconfig.node.json",
+     "build": "pnpm run build:bundle && pnpm run build:types"
+   },
+-  "module": "./lib/es/index.js"
+-}
+\ No newline at end of file
++  "module": "./lib/es/index.js",
++  "openharmony": {
++    "upstream": "@univerjs/engine-render@0.25.2",
++    "adaptation": "Electron-only, zero-patch port: the reference adaptation proved that the library needs no source change on Electron-OH (its two patches only add the HarmonyOS build entry and align the publishConfig exports of the monorepo workspace, which the published tarball already carries), so every published file is kept byte-identical except `package.json` (identity/metadata) and the mandatory identity rewrite (`0002-ohos-engine-render-identity.patch`): the inlined `UniverRenderEnginePlugin.packageName` is the port name in the ESM, CommonJS and UMD builds; the inlined plugin `version` stays `0.25.2` because the plugin service compares it with sibling packages. Every public entry needs the browser DOM and Canvas 2D at construction (`document.createElement('canvas')`, `getContext('2d')`, `navigator`, `window.matchMedia`, `ResizeObserver`, `requestAnimationFrame`), so the library runs in the Electron-OH Chromium renderer process and has no standalone Node usage. The runtime dependencies (`@floating-ui/dom`, `@floating-ui/utils`, `cjk-regex`, `franc-min`, `opentype.js`, `@univerjs/core` 0.25.2) and the `rxjs` (>=7.0.0) peer dependency stay regular npm dependencies installed from the registry; nothing is vendored."
++  }
++}

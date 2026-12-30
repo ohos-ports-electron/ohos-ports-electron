@@ -1,4 +1,5 @@
 {
+  "upstreamName": "@tiptap/extension-placeholder",
   "schemaVersion": 1,
   "baseline": {
     "name": "@tiptap/extension-placeholder",

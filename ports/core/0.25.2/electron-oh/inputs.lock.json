@@ -1,0 +1,30 @@
+{
+  "upstreamName": "@univerjs/core",
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@univerjs/core",
+    "version": "0.25.2",
+    "url": "https://registry.npmjs.org/@univerjs/core/-/core-0.25.2.tgz",
+    "sha256": "89ce68c4e07449a9952311ce7b9a122961380faf2fae1c38c6b70b2f10bc4112",
+    "integrity": "sha512-x7DZDB2ckx9toK83tjSLUbNvW1VXm7C2C4bR/7jPVGnlG52WAHImcwRNjqeNAcjAhepv6RooMPhGNq7cwQQoEw==",
+    "note": "Registry tarball. Every published file is kept byte-identical in the candidate except `package.json` (identity/metadata) and the 18 `lib/` files that carry the identity rewrites and the four DOM-boundary guards (see `patchs/`)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/core",
+    "version": "0.25.2-electron-oh.0",
+    "sha256": "9b3622223c8f6ff48235af52b38cac86b440d67056c5b87eea4cf3d7bfea6e4d",
+    "integrity": "sha512-2vZb/olr5v7LjQxOqJ5jayBdUGdTiIGuebrMYpG2aLIBkRHVDaxdSpqZ7namA4rIOFM0YJUgZXuoCIto6y9aGw==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/core/0.25.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

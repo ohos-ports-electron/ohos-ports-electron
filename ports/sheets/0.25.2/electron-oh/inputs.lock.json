@@ -1,0 +1,30 @@
+{
+  "upstreamName": "@univerjs/sheets",
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@univerjs/sheets",
+    "version": "0.25.2",
+    "url": "https://registry.npmjs.org/@univerjs/sheets/-/sheets-0.25.2.tgz",
+    "sha256": "5f3f972b3e581e37e85b0422eff22da877349d1d10a43cf9a031f5370f8a9bf1",
+    "integrity": "sha512-3D6hgC3ASF2s3vfn/3pvxyj3gEAqqQIVKLCrzudLUKub/zY7eSr+o+CiGDDWQoj8FsRqH0cYJDPlhGCn+CghAA==",
+    "note": "Registry tarball. Every published file is kept byte-identical in the candidate except `package.json` (identity/metadata) and the 19 `lib/` files that carry the identity rewrites and the FWorkbook.getUrl host guard (see `patchs/`)."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/sheets",
+    "version": "0.25.2-electron-oh.0",
+    "sha256": "2a62e51286ec0b9198626ad94f2729c454b08765476983e3c59e62b781aebf67",
+    "integrity": "sha512-LlITer3YiHbU68T54RMXVuQAul5iEzkTDEUhvUSyLb6vgbs154gb/YggShXECmoRi8m2rwfkx46pSu2M/e4TYw==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/sheets/0.25.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

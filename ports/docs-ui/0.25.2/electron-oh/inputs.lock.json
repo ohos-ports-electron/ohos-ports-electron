@@ -1,0 +1,30 @@
+{
+  "upstreamName": "@univerjs/docs-ui",
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "@univerjs/docs-ui",
+    "version": "0.25.2",
+    "url": "https://registry.npmjs.org/@univerjs/docs-ui/-/docs-ui-0.25.2.tgz",
+    "sha256": "73daa2b34c0769711564dd6efe30304213dab33f3f82628d18d8e6d1525e3153",
+    "integrity": "sha512-z83OESskbwExKtE/Fw19tWy6UR7u8lW20/g+GDt/kNZKlTwi6F7RXvAAxl5Fo7On4rBLYcerLYCCxTjG0joJtg==",
+    "note": "Registry tarball. Every published file is kept byte-identical in the candidate except `package.json` (identity/metadata) and the 8 `lib/` files that carry the identity rewrites (see `patchs/`). The reference build-entry patch is not needed: the candidate is the published build, not a rebuild."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/docs-ui",
+    "version": "0.25.2-electron-oh.0",
+    "sha256": "a603a72557f864d66709611d5c424e81f8ed6e084e358c5466b604870c9e1a3c",
+    "integrity": "sha512-eBTwkSPCa/dvMGDbL7X040SzdfiqyOym3JfgzWsazPUFmljD6VFni8mZSc9SmjsZBl6bAMsS1VcBgTALUqtO8Q==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/docs-ui/0.25.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

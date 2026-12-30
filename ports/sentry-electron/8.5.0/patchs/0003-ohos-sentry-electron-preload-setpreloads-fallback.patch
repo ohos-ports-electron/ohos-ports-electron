@@ -1,0 +1,42 @@
+diff --git a/esm/main/electron-normalize.js b/esm/main/electron-normalize.js
+index b388390..f3ea429 100644
+--- a/esm/main/electron-normalize.js
++++ b/esm/main/electron-normalize.js
+@@ -35,6 +35,16 @@ function registerProtocol(protocol, scheme, callback) {
+  * Adds a preload script to the session.
+  */
+ function setPreload(sesh, path) {
++    if ((process.platform === 'openharmony' || process.platform === 'ohos') && typeof sesh.registerPreloadScript !== 'function') {
++        // registerPreloadScript is Electron 35+; HarmonyOS Electron exposes the
++        // classic getPreloads/setPreloads pair instead. Capability check first, the
++        // original call stays the primary path below.
++        const existing = typeof sesh.getPreloads === 'function' ? sesh.getPreloads() : [];
++        if (!existing.includes(path)) {
++            sesh.setPreloads([...existing, path]);
++        }
++        return;
++    }
+     sesh.registerPreloadScript({ type: 'frame', filePath: path });
+ }
+ 
+diff --git a/main/electron-normalize.js b/main/electron-normalize.js
+index bd0685b..0a1ca88 100644
+--- a/main/electron-normalize.js
++++ b/main/electron-normalize.js
+@@ -35,6 +35,16 @@ function registerProtocol(protocol, scheme, callback) {
+  * Adds a preload script to the session.
+  */
+ function setPreload(sesh, path) {
++    if ((process.platform === 'openharmony' || process.platform === 'ohos') && typeof sesh.registerPreloadScript !== 'function') {
++        // registerPreloadScript is Electron 35+; HarmonyOS Electron exposes the
++        // classic getPreloads/setPreloads pair instead. Capability check first, the
++        // original call stays the primary path below.
++        const existing = typeof sesh.getPreloads === 'function' ? sesh.getPreloads() : [];
++        if (!existing.includes(path)) {
++            sesh.setPreloads([...existing, path]);
++        }
++        return;
++    }
+     sesh.registerPreloadScript({ type: 'frame', filePath: path });
+ }
+ 

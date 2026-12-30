@@ -1,0 +1,54 @@
+diff --git a/esm/main/integrations/renderer-anr.js b/esm/main/integrations/renderer-anr.js
+index aa9b7ea..2a60fce 100644
+--- a/esm/main/integrations/renderer-anr.js
++++ b/esm/main/integrations/renderer-anr.js
+@@ -185,7 +185,21 @@ const rendererEventLoopBlockIntegration = defineIntegration((options = {}) => {
+         name: INTEGRATION_NAME,
+         setup: (client) => {
+             clientOptions = client.getOptions();
+-            app.commandLine.appendSwitch('enable-features', 'DocumentPolicyIncludeJSCallStacksInCrashReports');
++            if (process.platform === 'openharmony' || process.platform === 'ohos') {
++                // HarmonyOS: the web engine pre-configures enable-features with
++                // UseOzonePlatform; a plain appendSwitch replaces the whole switch
++                // and leaves the renderer without its Ozone platform. Merge instead
++                // and keep the upstream call for every other platform.
++                const feature = 'DocumentPolicyIncludeJSCallStacksInCrashReports';
++                const current = app.commandLine.getSwitchValue('enable-features');
++                const features = current ? current.split(',') : [];
++                if (!features.includes(feature)) {
++                    app.commandLine.appendSwitch('enable-features', [...features, feature].filter(Boolean).join(','));
++                }
++            }
++            else {
++                app.commandLine.appendSwitch('enable-features', 'DocumentPolicyIncludeJSCallStacksInCrashReports');
++            }
+             if (options.captureNativeStacktrace) {
+                 app.on('ready', () => {
+                     clientOptions
+diff --git a/main/integrations/renderer-anr.js b/main/integrations/renderer-anr.js
+index 97a4d79..99ba3c0 100644
+--- a/main/integrations/renderer-anr.js
++++ b/main/integrations/renderer-anr.js
+@@ -185,7 +185,21 @@ const rendererEventLoopBlockIntegration = core.defineIntegration((options = {})
+         name: INTEGRATION_NAME,
+         setup: (client) => {
+             clientOptions = client.getOptions();
+-            electron.app.commandLine.appendSwitch('enable-features', 'DocumentPolicyIncludeJSCallStacksInCrashReports');
++            if (process.platform === 'openharmony' || process.platform === 'ohos') {
++                // HarmonyOS: the web engine pre-configures enable-features with
++                // UseOzonePlatform; a plain appendSwitch replaces the whole switch
++                // and leaves the renderer without its Ozone platform. Merge instead
++                // and keep the upstream call for every other platform.
++                const feature = 'DocumentPolicyIncludeJSCallStacksInCrashReports';
++                const current = electron.app.commandLine.getSwitchValue('enable-features');
++                const features = current ? current.split(',') : [];
++                if (!features.includes(feature)) {
++                    electron.app.commandLine.appendSwitch('enable-features', [...features, feature].filter(Boolean).join(','));
++                }
++            }
++            else {
++                electron.app.commandLine.appendSwitch('enable-features', 'DocumentPolicyIncludeJSCallStacksInCrashReports');
++            }
+             if (options.captureNativeStacktrace) {
+                 electron.app.on('ready', () => {
+                     clientOptions
