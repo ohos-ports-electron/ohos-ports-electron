@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "upstreamName": "@electron/remote",
   "baseline": {
     "name": "@electron/remote",
     "version": "2.1.4",
