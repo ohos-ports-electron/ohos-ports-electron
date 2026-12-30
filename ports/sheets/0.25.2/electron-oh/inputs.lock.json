@@ -1,4 +1,5 @@
 {
+  "upstreamName": "@univerjs/sheets",
   "schemaVersion": 1,
   "baseline": {
     "name": "@univerjs/sheets",

@@ -1,4 +1,5 @@
 {
+  "upstreamName": "@vscode/windows-registry",
   "schemaVersion": 1,
   "baseline": {
     "name": "@vscode/windows-registry",
