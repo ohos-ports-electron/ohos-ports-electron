@@ -1,4 +1,5 @@
 {
+  "upstreamName": "@univerjs/ui",
   "schemaVersion": 1,
   "baseline": {
     "name": "@univerjs/ui",

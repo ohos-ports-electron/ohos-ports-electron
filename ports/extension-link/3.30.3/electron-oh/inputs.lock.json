@@ -1,4 +1,5 @@
 {
+  "upstreamName": "@tiptap/extension-link",
   "schemaVersion": 1,
   "baseline": {
     "name": "@tiptap/extension-link",
