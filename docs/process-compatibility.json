@@ -1790,5 +1790,24 @@
       "ports/docs-ui/0.25.2/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-29"
+  },
+  "@ohos-ports-electron/remote": {
+    "version": "2.1.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release，每目标两次冷启动通过（electron34 5/5 x2、electron37 5/5 x2、electron40 5/5 x2）。",
+    "main": true,
+    "main_note": "主进程 initialize/isInitialized/enable、REMOTE_BROWSER_* 同步 IPC 处理、远程对象注册与释放、sendToFrame 回调通道（含 senderId 缺失容错）、remote-* 过滤事件与异常回传：全部 5 条阶段 3 用例在 Electron-OH 34/37/40 主进程均通过、两次冷启动。",
+    "renderer": true,
+    "renderer_status": "verified",
+    "renderer_note": "真实 Chromium 渲染进程（BrowserWindow，nodeIntegration 开启，fixture preload 把应用 node_modules 加入渲染进程模块路径）加载 @ohos-ports-electron/remote 渲染入口：remote.require/getBuiltin/getGlobal/getCurrentWindow/getCurrentWebContents、远程成员读写、函数与构造调用、回调、Promise 往返与拒绝归属、remote-* 过滤事件与错误重抛；断言由主进程通过 executeJavaScript 返回值判定（CASE-01~05），Electron-OH 34/37/40 各两次冷启动通过。",
+    "evidence": [
+      "ports/remote/2.1.4/electron-oh/release-evidence.json",
+      "ports/remote/2.1.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-30"
   }
 }

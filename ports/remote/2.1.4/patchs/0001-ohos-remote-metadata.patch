@@ -1,0 +1,35 @@
+diff --git a/package.json b/package.json
+index 50fece1..e4cee93 100644
+--- a/package.json
++++ b/package.json
+@@ -1,11 +1,12 @@
+ {
+-  "name": "@electron/remote",
+-  "version": "2.1.4",
++  "name": "@ohos-ports-electron/remote",
++  "version": "2.1.4-electron-oh.0",
+   "main": "renderer/index.js",
+   "license": "MIT",
+   "repository": {
+     "type": "git",
+-    "url": "git+https://github.com/electron/remote.git"
++    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
++    "directory": "ports/remote/2.1.4"
+   },
+   "peerDependencies": {
+     "electron": ">= 13.0.0"
+@@ -49,5 +50,14 @@
+     "electron": {
+       "built": true
+     }
++  },
++  "description": "@electron/remote (Electron-OH / OpenHarmony port)",
++  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/remote/2.1.4",
++  "bugs": {
++    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
++  },
++  "openharmony": {
++    "upstream": "@electron/remote@2.1.4",
++    "adaptation": "Electron-only port with zero runtime patches: the reference adaptation workspace is the same source as the published 2.1.4 (reference commit 4c3d221 is two dependabot-only commits ahead of the v2.1.4 tag and its own tsc build output is byte-identical to the published files) and it needed no library change; its single source patch only adds a HarmonyOS build entry for the upstream `tsc` prepack build that the published tarball already is. The sendToFrame senderId tolerance it verified on Electron-OH 37.2.0 is upstream code (`hasSenderId` in the renderer message handler) and is kept unchanged. Every published file is byte-identical to upstream `@electron/remote@2.1.4`; only `package.json` (identity/metadata: name, version, description, repository, homepage, bugs, openharmony note) differs, and the literal messages that name `@electron/remote` are upstream text."
+   }
+ }

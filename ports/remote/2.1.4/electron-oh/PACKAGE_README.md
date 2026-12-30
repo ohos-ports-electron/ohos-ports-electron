@@ -1,0 +1,5 @@
+# remote
+
+Electron main/renderer remote object bridge (@electron/remote)
+
+This Electron-OH/OpenHarmony port republishes upstream `@electron/remote@2.1.4` as `@ohos-ports-electron/remote`. It runs on the Node runtime embedded in Electron-OH 34/37/40 only: every entry needs the Electron runtime (`electron` built-in modules, ipcMain/ipcRenderer/sendToFrame, process.type/contextId and the v8_util/features bindings), so the package has no standalone Node usage. Covered on every target: main-process initialize/isInitialized/enable; renderer-side remote module loading, member/function/constructor access, the current window and webContents, globals and the main-process object; value serialization (Buffer, TypedArray, Date, RegExp, NaN/Infinity, circular references); renderer callbacks through the sendToFrame channel and the stale-listener cleanup with its wrong-context warning; Promise round trips with renderer-owned rejections; and the remote-* filter events (custom return values, blocked access, disabled WebContents).
