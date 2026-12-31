@@ -1810,6 +1810,101 @@
     ],
     "reviewed_at": "2026-12-30"
   },
+  "@ohos-ports-electron/cron": {
+    "version": "2.4.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 5/5 x2、electron34 5/5 x2、electron37 5/5 x2、electron40 5/5 x2）。",
+    "main": true,
+    "main_note": "Cron 表达式解析与校验、下次执行时间/时区/UTC 偏移、Asia/Amman 夏令时转换、CronJob 生命周期（onTick/onComplete/context/setTime/unrefTimeout/runOnInit/一次性任务）及命令型 child_process.spawn 回调在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 5/5 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/cron/2.4.4/electron-oh/release-evidence.json",
+      "ports/cron/2.4.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
+  "@ohos-ports-electron/formdata-node": {
+    "version": "4.4.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "FormData 字段管理（append/get/getAll/has/set/delete、副本隔离、迭代顺序、forEach thisArg）、Blob/File 值包装与重命名、FormData instanceof/toStringTag/util.inspect 与 entries 构造弃用告警、非法参数契约错误、Blob 分片/slice/arrayBuffer/web-streams-polyfill 64KiB 流分块、Blob/File 鸭子类型与外部 Blob 分片、File 元数据与构造规则、fileFromPath/fileFromPathSync 磁盘读取与 FormData 存储、NotReadableError/ENOENT 失败契约，以及公共导出/exports 映射/browser 条件入口在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 10/10 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/formdata-node/4.4.1/electron-oh/release-evidence.json",
+      "ports/formdata-node/4.4.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
+  "@ohos-ports-electron/auto-launch": {
+    "version": "5.0.6-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 9/9 x2、electron34 9/9 x2、electron37 9/9 x2、electron40 9/9 x2）。",
+    "main": true,
+    "main_note": "构造参数归一与错误校验、NW.js/Electron 自动路径识别、平台分派、enable/isEnabled/disable 文件式桌面条目完整生命周期、隐藏启动 --hidden、enable/disable 文件系统错误传播、isEnabled 回退，以及 OpenHarmony 平台分派（写入与删除 <HOME>/.config/autostart/<appName>.desktop，具体目录由宿主 HOME 指定）：全部 9 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均通过、两次冷启动。OpenHarmony 行为是复用库已有的文件式桌面条目后端，不是 OpenHarmony 系统级登录项或重启自启 API，未声明系统重启自启。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/auto-launch/5.0.6/electron-oh/release-evidence.json",
+      "ports/auto-launch/5.0.6/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
+  "@ohos-ports-electron/base64-img": {
+    "version": "1.0.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 9/9 x2、electron34 9/9 x2、electron37 9/9 x2、electron40 9/9 x2）。",
+    "main": true,
+    "main_note": "纯 JS 零功能补丁：base64-img.js 与上游 base64-img@1.0.4 字节一致，仅 package.json 身份/元数据改写。阶段 3 九条用例覆盖 PNG 转 data URI 同步/异步（CASE-01）、扩展名到 MIME 映射（CASE-02）、缺失文件 ENOENT（CASE-03）、PNG/SVG data URI 写回文件与重编码（CASE-04）、嵌套目录自动创建与 MIME 到扩展名映射（CASE-05）、非法 data URI 拒绝（CASE-06）、目标路径被普通文件占用失败（CASE-07）、受控 127.0.0.1 HTTP 服务的 requestBase64（CASE-08）、连接拒绝错误传播（CASE-09）；在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 9/9 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/base64-img/1.0.4/electron-oh/release-evidence.json",
+      "ports/base64-img/1.0.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
+  "@ohos-ports-electron/jsonwebtoken": {
+    "version": "9.0.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 6/6 x2、electron34 6/6 x2、electron37 6/6 x2、electron40 6/6 x2，每次 319 条断言）。",
+    "main": true,
+    "main_note": "纯 JS 零功能补丁：index.js、decode.js、sign.js、verify.js 与 lib/*.js 和上游 jsonwebtoken@9.0.2 字节一致，仅 package.json 身份/元数据改写。六条用例覆盖 HS256/384/512 签发/校验/解码与算法白名单及错密钥/篡改签名拒绝（CASE-01）、RSA/EC/RSA-PSS 非对称签发/校验与密钥长度/类型校验（CASE-02）、exp/nbf/maxAge/clockTolerance/audience/issuer/subject/jwtid/nonce 与字符串/Buffer 载荷（CASE-03）、异步签发/校验回调与取密钥回调错误（CASE-04）、无效密钥/载荷/选项/畸形令牌与 none 算法（CASE-05）、decode 行为、非 JSON 载荷与错误类继承（CASE-06）；在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 6/6 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/jsonwebtoken/9.0.2/electron-oh/release-evidence.json",
+      "ports/jsonwebtoken/9.0.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
   "@ohos-ports-electron/blocked-at": {
     "version": "1.2.0-electron-oh.0",
     "electron": [

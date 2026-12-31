@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "package": "@ohos-ports-electron/jsonwebtoken",
+  "version": "9.0.2-electron-oh.0",
+  "candidateSha256": "a4d9abb1d6a38f5f14d51d34443d4eceb24dfc78ffb1cb26818709daee5bb3d5",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109",
+    "model": "HAD-W32"
+  },
+  "targets": {
+    "node-24": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "checks": "319 assertion checks/run",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff"
+    },
+    "electron34": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "checks": "319 assertion checks/run",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b"
+    },
+    "electron37": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "checks": "319 assertion checks/run",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541"
+    },
+    "electron40": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "checks": "319 assertion checks/run",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f"
+    }
+  },
+  "reports": "Full signed HAPs, raw device logs, per-case reports, dependency locks and handoff.json remain in the single-library project (E:\\q\\jsonwebtoken, .local/ws-*); handoff.json binds each report and HAP by SHA256. Baseline is recorded not-run because the candidate runtime JavaScript is byte-identical to the published jsonwebtoken@9.0.2 tarball and only package identity/metadata differs (package.json), so runtime behaviour is unchanged; recorded not-run rather than falsely passed. Runtime dependencies buffer-equal-constant-time 1.0.1, ecdsa-sig-formatter 1.0.11, jwa 1.4.2, jws 3.2.3, lodash.includes 4.3.0, lodash.isboolean 3.0.3, lodash.isinteger 4.0.4, lodash.isnumber 3.0.3, lodash.isplainobject 4.0.6, lodash.isstring 4.0.1, lodash.once 4.1.1, ms 2.1.3, safe-buffer 5.2.1 and semver 7.8.6 resolve under node_modules/@ohos-ports-electron/jsonwebtoken in the device payload and are installed from the registry as regular dependencies. Electron-OH 34/37/40 bundle a BoringSSL-based Node whose process.versions.openssl reports 0.0.0, so crypto.generateKeyPairSync('rsa-pss', ...) raises UNSUPPORTED_ALGORITHM there; the device suite uses a static PKCS#8 RSA-PSS-2048 fixture with RSA-2048 fallback for PS256 coverage (test-method adjustment only; library source unchanged). Electron-OH 40 reports platform=ohos while 34/37 report openharmony; all six cases and 319 assertion checks passed on both cold starts for every target."
+}
