@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "cron",
+    "version": "2.4.4",
+    "url": "https://registry.npmjs.org/cron/-/cron-2.4.4.tgz",
+    "sha256": "0d9dd104aa3037c4ab51c04eb9b77e7eb3a8bacbb3a6ab52727c7af5f889e7f3",
+    "integrity": "sha512-MHlPImXJj3K7x7lyUHjtKEOl69CSlTOWxS89jiFgNkzXfvhVjhMz/nc7/EIfN9vgooZp8XTtXJ1FREdmbyXOiQ==",
+    "note": "Registry tarball (9 files: lib/cron.js, lib/job.js, lib/time.js, types/index.d.ts, types/index.test-d.ts, CHANGELOG.md, LICENSE, README.md, package.json). Every published file is kept byte-identical in the candidate; only package.json identity/metadata is rewritten. Runtime dependencies luxon ~3.3.0 and @types/luxon ~3.3.0 stay regular npm dependencies installed from the registry."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/cron",
+    "version": "2.4.4-electron-oh.0",
+    "sha256": "3df92c4b4d83c08305366d9f4ef40c2b18eaa955c55856b3f4257c1bef30e4c2",
+    "integrity": "sha512-x7pdylJtyQuTpRqTZyGNQ8zeTH+a9yHDj0TC/kuTHaPdcYzHCLoIfytKWxODHp/qLM33W1ZCELY6eHk9OTqelA==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (two cold starts each)."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/cron/2.4.4"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
