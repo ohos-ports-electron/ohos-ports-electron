@@ -1810,6 +1810,44 @@
     ],
     "reviewed_at": "2026-12-30"
   },
+  "@ohos-ports-electron/cron": {
+    "version": "2.4.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 5/5 x2、electron34 5/5 x2、electron37 5/5 x2、electron40 5/5 x2）。",
+    "main": true,
+    "main_note": "Cron 表达式解析与校验、下次执行时间/时区/UTC 偏移、Asia/Amman 夏令时转换、CronJob 生命周期（onTick/onComplete/context/setTime/unrefTimeout/runOnInit/一次性任务）及命令型 child_process.spawn 回调在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 5/5 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/cron/2.4.4/electron-oh/release-evidence.json",
+      "ports/cron/2.4.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
+  "@ohos-ports-electron/formdata-node": {
+    "version": "4.4.1-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 10/10 x2、electron34 10/10 x2、electron37 10/10 x2、electron40 10/10 x2）。",
+    "main": true,
+    "main_note": "FormData 字段管理（append/get/getAll/has/set/delete、副本隔离、迭代顺序、forEach thisArg）、Blob/File 值包装与重命名、FormData instanceof/toStringTag/util.inspect 与 entries 构造弃用告警、非法参数契约错误、Blob 分片/slice/arrayBuffer/web-streams-polyfill 64KiB 流分块、Blob/File 鸭子类型与外部 Blob 分片、File 元数据与构造规则、fileFromPath/fileFromPathSync 磁盘读取与 FormData 存储、NotReadableError/ENOENT 失败契约，以及公共导出/exports 映射/browser 条件入口在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 10/10 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/formdata-node/4.4.1/electron-oh/release-evidence.json",
+      "ports/formdata-node/4.4.1/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
+  },
   "@ohos-ports-electron/auto-launch": {
     "version": "5.0.6-electron-oh.0",
     "electron": [

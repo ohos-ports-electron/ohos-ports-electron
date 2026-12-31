@@ -104,6 +104,8 @@ on:
       - 'docs-ui build and npm publish'
       - 'remote build and npm publish'
       - 'auto-launch build and npm publish'
+      - 'formdata-node build and npm publish'
+      - 'cron build and npm publish'
     types: [completed]
   schedule:
     # 姣忓ぉ鍖椾含鏃堕棿鍑屾櫒 2:17锛圲TC 18:17锛夛紝瀹為檯杩愯鏃堕棿鐢?GitHub 璋冨害銆?
