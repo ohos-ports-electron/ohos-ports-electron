@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "name": "auto-launch",
+    "version": "5.0.6",
+    "url": "https://registry.npmjs.org/auto-launch/-/auto-launch-5.0.6.tgz",
+    "sha256": "a56666743cc09a3d32a00226609c641ba06e48fabe8fa0c0b9f180f34fa9e56b",
+    "integrity": "sha512-OgxiAm4q9EBf9EeXdPBiVNENaWE3jUZofwrhAkWjHDYGezu1k3FRZHU8V2FBxGuSJOHzKmTJEd0G7L7/0xDGFA==",
+    "note": "Registry tarball (8 files: dist/*.js, LICENSE.md, README.md, package.json). dist/AutoLaunchLinux.js, AutoLaunchMac.js, AutoLaunchWindows.js, fileBasedUtilities.js, LICENSE.md and README.md are delivered byte-identical; dist/index.js carries the OpenHarmony dispatch patch; package.json identity/metadata are rewritten."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/auto-launch",
+    "version": "5.0.6-electron-oh.0",
+    "sha256": "942dc1ce7752b95377e4569aba7490e910362ae93e41dc685eb7120155be2caa",
+    "integrity": "sha512-TiuUKLtygl/h6ZpFHts7Vi7oZyOBIa7S3/PaJBc82UIDZNny1NrfY17yoYPQslTHqFs4v3xOrbCg0iO+BtiMuA==",
+    "archiveUrl": null
+  },
+  "dependencies": {
+    "applescript": {
+      "version": "1.0.0",
+      "range": "^1.0.0",
+      "sha256": "114a9ee96f4cd85436b25f091a780cb9bdb6d51d8a5238fbd8c277a3d99d5652",
+      "native": false
+    },
+    "mkdirp": {
+      "version": "0.5.1",
+      "range": "^0.5.1",
+      "sha256": "77b52870e8dedc68e1e7afcdadba34d3da6debe4f3aae36453ba151f1638bf24",
+      "native": false
+    },
+    "path-is-absolute": {
+      "version": "1.0.1",
+      "range": "^1.0.0",
+      "sha256": "6e6d709f1a56942514e4e2c2709b30c7b1ffa46fbed70e714904a3d63b01f75c",
+      "native": false
+    },
+    "untildify": {
+      "version": "3.0.2",
+      "range": "^3.0.2",
+      "sha256": "328bdd527acd6b1c6c74721af760363b4503962bf42fd5f147f5caf4407aac13",
+      "native": false
+    },
+    "winreg": {
+      "version": "1.2.4",
+      "range": "1.2.4",
+      "sha256": "1c8af844408de44fb85b59758c3d73b25e9f6feeed17070e3f9599e84a0e0078",
+      "native": false
+    },
+    "minimist": {
+      "version": "0.0.8",
+      "parent": "mkdirp",
+      "sha256": "7953afa208b921faf59c1fa5693764ca2be03e261ef91c88717ef20c8c474a33",
+      "native": false
+    }
+  },
+  "patches": [
+    {
+      "file": "patchs/0001-ohos-platform-dispatch.patch",
+      "sha256": "90c03151118c9cc4b14f8ccd4edb2b1f5b0f910a710b38d9983195c82ee730cf",
+      "target": "dist/index.js",
+      "purpose": "OpenHarmony platform dispatch to AutoLaunchLinux file-based desktop entry backend and OHPT_APP_PATH fallback for Electron/NW.js path detection (same semantics as reference source patch 0001-ohos-platform-dispatch.patch)"
+    }
+  ],
+  "readmeSha256": "5a3d4b1f82dc2472fd57d76ed2ac7789e661a32b46deb79af4fe1737b6be657c",
+  "sourceFiles": {
+    "dist/AutoLaunchLinux.js": "1309704c4d07c9785def0c1f874ccadfe23b77552c4ce1862fe5ae159a145c43",
+    "dist/AutoLaunchMac.js": "3b220003e14aca63cf6f720f8e646b32b8dea6fc6ffce719d37e35d0ecdfdf53",
+    "dist/AutoLaunchWindows.js": "73617c01348c10dd894a59c6b3301d60e6ccec4bc9d21a8602324a09562c1545",
+    "dist/fileBasedUtilities.js": "a649ef6c2787fc2eb03e29e9ba6f7c6f245a2b15bdc8699df8ed555dd0cab8be",
+    "dist/index.js": "3c472464fb5c86ca06cafe6e619c25aefb60461b55b5b7d952f51b07b1b8d648",
+    "LICENSE.md": "ec7cf95931ad67fb5647400a85d3cd819b0ae1fc72735660794b369436ef64eb",
+    "package.json": "3d999baa1e185325c0d0ad9cf53a7dcbd4d143fc4ba4fa55ef522922cb2362cc",
+    "README.md": "5a3d4b1f82dc2472fd57d76ed2ac7789e661a32b46deb79af4fe1737b6be657c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/auto-launch/5.0.6"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}

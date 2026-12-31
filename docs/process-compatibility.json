@@ -1809,5 +1809,24 @@
       "ports/remote/2.1.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-30"
+  },
+  "@ohos-ports-electron/auto-launch": {
+    "version": "5.0.6-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 9/9 x2、electron34 9/9 x2、electron37 9/9 x2、electron40 9/9 x2）。",
+    "main": true,
+    "main_note": "构造参数归一与错误校验、NW.js/Electron 自动路径识别、平台分派、enable/isEnabled/disable 文件式桌面条目完整生命周期、隐藏启动 --hidden、enable/disable 文件系统错误传播、isEnabled 回退，以及 OpenHarmony 平台分派（写入与删除 <HOME>/.config/autostart/<appName>.desktop，具体目录由宿主 HOME 指定）：全部 9 条阶段 3 用例在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均通过、两次冷启动。OpenHarmony 行为是复用库已有的文件式桌面条目后端，不是 OpenHarmony 系统级登录项或重启自启 API，未声明系统重启自启。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/auto-launch/5.0.6/electron-oh/release-evidence.json",
+      "ports/auto-launch/5.0.6/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
   }
 }

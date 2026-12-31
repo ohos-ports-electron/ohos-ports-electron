@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "package": "@ohos-ports-electron/auto-launch",
+  "version": "5.0.6-electron-oh.0",
+  "candidateSha256": "942dc1ce7752b95377e4569aba7490e910362ae93e41dc685eb7120155be2caa",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109"
+  },
+  "targets": {
+    "node-24": {
+      "baseline": "failed",
+      "baselineCases": "2/9 x2",
+      "candidate": "passed",
+      "cases": "9/9 x2",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff"
+    },
+    "electron34": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "9/9 x2",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b"
+    },
+    "electron37": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "9/9 x2",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541"
+    },
+    "electron40": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "9/9 x2",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f"
+    }
+  },
+  "reports": "Full signed HAPs, raw device logs, reports and handoff remain in the single-library project (E:\\q\\auto-launch, .local/ws-*); handoff.json binds each report and HAP by SHA256. Baseline node-24 (DevNode-OH 24.13.0) failed on the unmodified upstream package: dist/index.js throws 'Unsupported platform' on process.platform=openharmony, 2/9 passing (CASE-01, CASE-03) in both cold starts. Electron-OH 34/37/40 baselines are recorded not-run because the same unpatched dist lacks the OpenHarmony branch. OpenHarmony behaviour is file-based desktop entry management (<HOME>/.config/autostart/<appName>.desktop), not an OS-level login-item API; no reboot autostart is claimed."
+}
