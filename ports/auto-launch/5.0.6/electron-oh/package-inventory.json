@@ -1,0 +1,10 @@
+{
+  "dist/AutoLaunchLinux.js": "1309704c4d07c9785def0c1f874ccadfe23b77552c4ce1862fe5ae159a145c43",
+  "dist/AutoLaunchMac.js": "3b220003e14aca63cf6f720f8e646b32b8dea6fc6ffce719d37e35d0ecdfdf53",
+  "dist/AutoLaunchWindows.js": "73617c01348c10dd894a59c6b3301d60e6ccec4bc9d21a8602324a09562c1545",
+  "dist/fileBasedUtilities.js": "a649ef6c2787fc2eb03e29e9ba6f7c6f245a2b15bdc8699df8ed555dd0cab8be",
+  "dist/index.js": "3c472464fb5c86ca06cafe6e619c25aefb60461b55b5b7d952f51b07b1b8d648",
+  "package.json": "3d999baa1e185325c0d0ad9cf53a7dcbd4d143fc4ba4fa55ef522922cb2362cc",
+  "LICENSE.md": "ec7cf95931ad67fb5647400a85d3cd819b0ae1fc72735660794b369436ef64eb",
+  "README.md": "5a3d4b1f82dc2472fd57d76ed2ac7789e661a32b46deb79af4fe1737b6be657c"
+}
