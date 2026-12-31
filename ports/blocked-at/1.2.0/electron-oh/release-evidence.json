@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "ready",
+  "package": "@ohos-ports-electron/blocked-at",
+  "version": "1.2.0-electron-oh.0",
+  "candidateSha256": "524cfaa2b827bc647a558bc7f7c1f1cd7ec80f596715487084609a6bc14ada46",
+  "device": {
+    "id": "A85E9AB10C8FA8BF26E0CA06B4110242C993871816F89DC5B9E14B790A54C3ED",
+    "system": "OpenHarmony-7.0.0.109",
+    "model": "HAD-W32"
+  },
+  "targets": {
+    "node-24": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engine": "DevNode-OH node v24.13.0",
+      "engineSha256": "52c780bdaeb3309dd81036e6fa276453bf7a889afd7657751031d97eeef025ff"
+    },
+    "electron34": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engine": "Electron-OH v34.8.6-release",
+      "engineSha256": "4451d48acd6ce1b0cd3d8956aea39511d430a087d001a7b2f6db067336b21e1b"
+    },
+    "electron37": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engine": "Electron-OH 37.2.0",
+      "engineSha256": "8f865ffdd4eacea87da938f1676ffbb653fc1746120bbb43e06bb46b40576541"
+    },
+    "electron40": {
+      "baseline": "not-run",
+      "candidate": "passed",
+      "cases": "6/6 x2",
+      "engine": "Electron-OH v40.0.1-release",
+      "engineSha256": "961fb4719a17eb56821bc7505762d538ca49d60a3f03efba80ebafa9ca78d63f"
+    }
+  },
+  "reports": "Full signed HAPs, raw device logs, per-case reports, dependency locks and handoff.json remain in the single-library project (E:\\q\\blocked-at, .local/ws-*); handoff.json binds each report and HAP by SHA256. Baseline is recorded not-run because the candidate runtime JavaScript is byte-identical to the published blocked-at@1.2.0 tarball and only package identity/metadata differs (package.json), so runtime behaviour is unchanged; recorded not-run rather than falsely passed. The candidate has no runtime dependencies (Node core async_hooks, process.hrtime, Error.captureStackTrace and process._rawDebug only). Six cases per cold start cover default options/clean stack/details+stop (CASE-01), custom threshold (CASE-02), trimFalsePositives with nested AsyncResource (CASE-03), resourcesCap retention/fallback (CASE-04), stop() lifecycle (CASE-05), and options.debug lifecycle/stack output (CASE-06; device-node uses a real child process while Electron-OH uses the documented in-process fresh-load equivalent with stdout/_rawDebug tee because process.execPath is /system/bin/appspawn there). Electron-OH 40 reports platform=ohos while node-24/electron34/electron37 report openharmony; all six cases passed on both cold starts for every target."
+}
