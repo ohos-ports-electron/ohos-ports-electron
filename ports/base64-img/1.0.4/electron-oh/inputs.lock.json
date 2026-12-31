@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "base64-img",
+  "baseline": {
+    "name": "base64-img",
+    "version": "1.0.4",
+    "url": "https://registry.npmjs.org/base64-img/-/base64-img-1.0.4.tgz",
+    "sha256": "5826d33d87140f00478a7084adbd9abaa265c4b4843b7f929d00e1db44371d39",
+    "integrity": "sha512-5RVat9C4bkht6kf4nrQy5gDhiLPs6Iq2sptiR8C6DV0yQ+oeo+oydDFEUgbBAW2yTwQNkthtOlAPG50gjUHaTA==",
+    "note": "Registry tarball (8 files). Every delivered JS/test/README file is byte-identical to upstream base64-img@1.0.4; only package.json identity/metadata is rewritten from electron-oh/metadata/package.json. .npmignore stays in the baseline but is not packed."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/base64-img",
+    "version": "1.0.4-electron-oh.0",
+    "sha256": "24695d10aeeb4cf1ceacbe252d449b4abffbd1a69ad6a7c7208464b073f25304",
+    "integrity": "sha512-qR0+yITCoJFczonY5+wdpd80DDFJzt/7IqpMsjWthaVojIvN/QMETvIrxzr3+L1lPU/1aLEh+APxdW/JIigC0g==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (nine cases, two cold starts each)."
+  },
+  "dependencies": {
+    "ajax-request": {
+      "declaredRange": "^1.2.0",
+      "resolved": "1.2.3"
+    },
+    "file-system": {
+      "declaredRange": "^2.1.0",
+      "resolved": "2.2.2"
+    },
+    "file-match": {
+      "declaredRange": "^1.0.1",
+      "resolved": "1.0.2"
+    },
+    "utils-extend": {
+      "declaredRange": "^1.0.4",
+      "resolved": "1.0.8"
+    }
+  },
+  "patches": [],
+  "readmeSha256": "879dd45f8c3919a493c45a272986c89aeea25536c32777f9008340ff63ef4fd8",
+  "sourceFiles": {
+    ".npmignore": "3cb7b082678192114d435fe2755ceae340b87c11da11c8dab4f045b8d0ae46d8",
+    "base64-img.js": "1a680fdb1dac208847078939f798021961519459f3269606f55c773920815dcc",
+    "Gruntfile.js": "edca45423dc0836e37ac836e12b2cc8c63ee62398bca1f6bfc5908a9869f6dfb",
+    "package.json": "c6476edaf22ff7b927bc3e795a623a14e88a3ed3d9708f5db5455a721ec83669",
+    "README.md": "879dd45f8c3919a493c45a272986c89aeea25536c32777f9008340ff63ef4fd8",
+    "test/img/car.svg": "505e1bd412cb39c77df715187ce62865aa79428b83a75d7a09cee8c21358c142",
+    "test/img/demo.png": "5337489f1993da5724be4c11666c0af1c344b974b3dd23dd9643627b19976d68",
+    "test/index.js": "4162dbb9e1aafe1117ba231fdce773f88d3f481554a719cca9410a0e7fb43b71"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/base64-img/1.0.4"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
