@@ -1,0 +1,62 @@
+{
+  "name": "@ohos-ports-electron/formdata-node",
+  "version": "4.4.1-electron-oh.0",
+  "description": "Spec-compliant FormData implementation for Node.js (Electron-OH / OpenHarmony port)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/formdata-node/4.4.1"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "form-data",
+    "node",
+    "form",
+    "upload",
+    "files-upload",
+    "ponyfill",
+    "electron-oh",
+    "openharmony"
+  ],
+  "author": "Nick K. <io@octetstream.me>",
+  "license": "MIT",
+  "main": "./lib/cjs/index.js",
+  "module": "./lib/esm/browser.js",
+  "browser": "./lib/cjs/browser.js",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "node": {
+        "types": "./@type/index.d.ts",
+        "import": "./lib/esm/index.js",
+        "require": "./lib/cjs/index.js"
+      },
+      "browser": {
+        "types": "./@type/browser.d.ts",
+        "import": "./lib/esm/browser.js",
+        "require": "./lib/cjs/browser.js"
+      },
+      "default": "./lib/esm/index.js"
+    },
+    "./file-from-path": {
+      "types": "./@type/fileFromPath.d.ts",
+      "import": "./lib/esm/fileFromPath.js",
+      "require": "./lib/cjs/fileFromPath.js"
+    }
+  },
+  "types": "./@type/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "file-from-path": [
+        "@type/fileFromPath.d.ts"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">= 12.20"
+  },
+  "dependencies": {
+    "node-domexception": "1.0.0",
+    "web-streams-polyfill": "4.0.0-beta.3"
+  }
+}
