@@ -1,0 +1,24 @@
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -28,7 +28,11 @@
+       }
+       this.opts.appPath = path;
+     } else if ((versions != null) && ((versions.nw != null) || (versions['node-webkit'] != null) || (versions.electron != null))) {
+-      this.opts.appPath = process.execPath;
++      if (/openharmony/.test(process.platform) && (process.env.OHPT_APP_PATH != null)) {
++        this.opts.appPath = process.env.OHPT_APP_PATH;
++      } else {
++        this.opts.appPath = process.execPath;
++      }
+     } else {
+       throw new Error('You must give a path (this is only auto-detected for NW.js and Electron apps)');
+     }
+@@ -38,6 +42,8 @@
+       this.api = require('./AutoLaunchWindows');
+     } else if (/darwin/.test(process.platform)) {
+       this.api = require('./AutoLaunchMac');
++    } else if (/openharmony/.test(process.platform)) {
++      this.api = require('./AutoLaunchLinux');
+     } else if ((/linux/.test(process.platform)) || (/freebsd/.test(process.platform))) {
+       this.api = require('./AutoLaunchLinux');
+     } else {
