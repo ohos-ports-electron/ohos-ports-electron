@@ -1809,5 +1809,24 @@
       "ports/remote/2.1.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-30"
+  },
+  "@ohos-ports-electron/base64-img": {
+    "version": "1.0.4-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 9/9 x2、electron34 9/9 x2、electron37 9/9 x2、electron40 9/9 x2）。",
+    "main": true,
+    "main_note": "纯 JS 零功能补丁：base64-img.js 与上游 base64-img@1.0.4 字节一致，仅 package.json 身份/元数据改写。阶段 3 九条用例覆盖 PNG 转 data URI 同步/异步（CASE-01）、扩展名到 MIME 映射（CASE-02）、缺失文件 ENOENT（CASE-03）、PNG/SVG data URI 写回文件与重编码（CASE-04）、嵌套目录自动创建与 MIME 到扩展名映射（CASE-05）、非法 data URI 拒绝（CASE-06）、目标路径被普通文件占用失败（CASE-07）、受控 127.0.0.1 HTTP 服务的 requestBase64（CASE-08）、连接拒绝错误传播（CASE-09）；在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 9/9 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/base64-img/1.0.4/electron-oh/release-evidence.json",
+      "ports/base64-img/1.0.4/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
   }
 }

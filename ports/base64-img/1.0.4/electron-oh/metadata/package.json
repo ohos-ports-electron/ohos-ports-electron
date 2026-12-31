@@ -1,0 +1,29 @@
+{
+  "name": "@ohos-ports-electron/base64-img",
+  "version": "1.0.4-electron-oh.0",
+  "description": "Convert img or svg to base64, or convert base64 to img (Electron-OH / OpenHarmony port)",
+  "main": "base64-img.js",
+  "keywords": [
+    "base64",
+    "img",
+    "image",
+    "img base64",
+    "svg",
+    "electron-oh",
+    "openharmony"
+  ],
+  "author": "douzi <liaowei08@gmail.com>",
+  "license": "ISC",
+  "dependencies": {
+    "ajax-request": "^1.2.0",
+    "file-system": "^2.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/base64-img/1.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
