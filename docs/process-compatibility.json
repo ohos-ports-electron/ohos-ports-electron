@@ -1809,5 +1809,24 @@
       "ports/remote/2.1.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-30"
+  },
+  "@ohos-ports-electron/jsonwebtoken": {
+    "version": "9.0.2-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 6/6 x2、electron34 6/6 x2、electron37 6/6 x2、electron40 6/6 x2，每次 319 条断言）。",
+    "main": true,
+    "main_note": "纯 JS 零功能补丁：index.js、decode.js、sign.js、verify.js 与 lib/*.js 和上游 jsonwebtoken@9.0.2 字节一致，仅 package.json 身份/元数据改写。六条用例覆盖 HS256/384/512 签发/校验/解码与算法白名单及错密钥/篡改签名拒绝（CASE-01）、RSA/EC/RSA-PSS 非对称签发/校验与密钥长度/类型校验（CASE-02）、exp/nbf/maxAge/clockTolerance/audience/issuer/subject/jwtid/nonce 与字符串/Buffer 载荷（CASE-03）、异步签发/校验回调与取密钥回调错误（CASE-04）、无效密钥/载荷/选项/畸形令牌与 none 算法（CASE-05）、decode 行为、非 JSON 载荷与错误类继承（CASE-06）；在 Electron-OH 34/37/40 主进程与独立 Node 24.13.0 均 6/6 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未单独在渲染进程执行库断言；Electron 验证在主进程完成，渲染页仅通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/jsonwebtoken/9.0.2/electron-oh/release-evidence.json",
+      "ports/jsonwebtoken/9.0.2/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
   }
 }

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "upstreamName": "jsonwebtoken",
+  "baseline": {
+    "name": "jsonwebtoken",
+    "version": "9.0.2",
+    "url": "https://registry.npmjs.org/jsonwebtoken/-/jsonwebtoken-9.0.2.tgz",
+    "sha256": "9af68fd915ca9555035e5f0f3b6061e2e887d3bf56f39433ae0aa107bc8dde85",
+    "integrity": "sha512-PRp66vJ865SSqOlgqS8hujT5U4AOgMfhrwYIuIhfKaoSCZcirrmASQr8CX7cUg+RMih+hgznrjp99o+W4pJLHQ==",
+    "note": "Registry tarball (15 files). Every delivered JS/README/LICENSE file is byte-identical to upstream jsonwebtoken@9.0.2; only package.json identity/metadata is rewritten from electron-oh/metadata/package.json."
+  },
+  "candidate": {
+    "name": "@ohos-ports-electron/jsonwebtoken",
+    "version": "9.0.2-electron-oh.0",
+    "sha256": "a4d9abb1d6a38f5f14d51d34443d4eceb24dfc78ffb1cb26818709daee5bb3d5",
+    "integrity": "sha512-pukOl/xdfNkz3G9FnAtFRIpNALyTEjF7Wn/tW+X/3s2UCJlIG9tu2GxH9M07QbMR94N4BrL3TY3uRhNjz11EZg==",
+    "archiveUrl": null,
+    "note": "Frozen candidate bytes verified on DevNode-OH Node 24.13.0 and Electron-OH 34.8.6/37.2.0/40.0.1 (six cases, 319 assertion checks per run, two cold starts each)."
+  },
+  "dependencies": {
+    "jws": {
+      "declaredRange": "^3.2.2",
+      "resolved": "3.2.3"
+    },
+    "lodash.includes": {
+      "declaredRange": "^4.3.0",
+      "resolved": "4.3.0"
+    },
+    "lodash.isboolean": {
+      "declaredRange": "^3.0.3",
+      "resolved": "3.0.3"
+    },
+    "lodash.isinteger": {
+      "declaredRange": "^4.0.4",
+      "resolved": "4.0.4"
+    },
+    "lodash.isnumber": {
+      "declaredRange": "^3.0.3",
+      "resolved": "3.0.3"
+    },
+    "lodash.isplainobject": {
+      "declaredRange": "^4.0.6",
+      "resolved": "4.0.6"
+    },
+    "lodash.isstring": {
+      "declaredRange": "^4.0.1",
+      "resolved": "4.0.1"
+    },
+    "lodash.once": {
+      "declaredRange": "^4.0.0",
+      "resolved": "4.1.1"
+    },
+    "ms": {
+      "declaredRange": "^2.1.1",
+      "resolved": "2.1.3"
+    },
+    "semver": {
+      "declaredRange": "^7.5.4",
+      "resolved": "7.8.6"
+    }
+  },
+  "resolvedDependencies": {
+    "buffer-equal-constant-time": "1.0.1",
+    "ecdsa-sig-formatter": "1.0.11",
+    "jwa": "1.4.2",
+    "jws": "3.2.3",
+    "lodash.includes": "4.3.0",
+    "lodash.isboolean": "3.0.3",
+    "lodash.isinteger": "4.0.4",
+    "lodash.isnumber": "3.0.3",
+    "lodash.isplainobject": "4.0.6",
+    "lodash.isstring": "4.0.1",
+    "lodash.once": "4.1.1",
+    "ms": "2.1.3",
+    "safe-buffer": "5.2.1",
+    "semver": "7.8.6"
+  },
+  "patches": [],
+  "readmeSha256": "e57a769be325a07c979fe3126800dc919d13e58b87c5652aacc1d0479c7aaaca",
+  "sourceFiles": {
+    "LICENSE": "2144eb6894cb440fde6b2b3aaae3b617c8f1dc9bb19813079dcf62ec6c517042",
+    "lib/asymmetricKeyDetailsSupported.js": "aa5ce3d7b296793af5743836266b41c225f53ed3622fb93547b370876bfd6863",
+    "decode.js": "32fa49ba4da4e2eb75f91a84385d8718660fe5b51192ed317c6161b5d72a4a89",
+    "index.js": "aae460b3f08f3f8b1cb229ee226fb084540fec04b6ddc8fc01463068ebf4b7de",
+    "lib/JsonWebTokenError.js": "35fdb68dea632779c5fa58f225fd02d65a6d8e15a004928a18b48724da423428",
+    "lib/NotBeforeError.js": "7e7de14d16fc9c308c53d4303309e4f924116d470ffec8e91436064382df95ca",
+    "lib/psSupported.js": "422fd617085929da78d1c4b2d4618af81bec231bffc635301056b4bd09a11b21",
+    "lib/rsaPssKeyDetailsSupported.js": "affc2e0df7e8928b52c2a3078cf2b31541bc39d764ddfbbd5047bb70b3d2147f",
+    "sign.js": "00779cf25c179c89ff359a5544dea41850efb1c227f5c081cac04cf637ff53a8",
+    "lib/timespan.js": "328f90a9a030c4d63159c75123e679c80e851ea9ea732d7f3345db7f4cd519d7",
+    "lib/TokenExpiredError.js": "ba5ac1133bbd1db3ebc297f04657b256294771f1688a42588abebdef172f5c70",
+    "lib/validateAsymmetricKey.js": "46c209d93f601141c15ed4c5b91a4d5742048f2bfbd04d1aaa5831c03f2b856b",
+    "verify.js": "fa01db296dfa5585bff7b097187ef65fcb017d636ab9900799eb53e0acee0b85",
+    "package.json": "54849822be7522aa777ad65eb962292558c317f449d7eb098e1d0ff46a2a0486",
+    "README.md": "e57a769be325a07c979fe3126800dc919d13e58b87c5652aacc1d0479c7aaaca"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/jsonwebtoken/9.0.2"
+  },
+  "distTag": "beta",
+  "requiredDistTags": [
+    "latest",
+    "beta"
+  ]
+}
