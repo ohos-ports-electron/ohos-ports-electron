@@ -1,0 +1,29 @@
+{
+  "name": "@ohos-ports-electron/blocked-at",
+  "version": "1.2.0-electron-oh.0",
+  "description": "Detects node eventloop block and reports where it started (Electron-OH / OpenHarmony port)",
+  "main": "index.js",
+  "scripts": {
+    "test": "node ./test/index.js && node ./test/runtime.js && node ./test/resources.js",
+    "start": "standard --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ohos-ports-electron/ohos-ports-electron.git",
+    "directory": "ports/blocked-at/1.2.0"
+  },
+  "keywords": [
+    "electron-oh",
+    "openharmony"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ohos-ports-electron/ohos-ports-electron/issues"
+  },
+  "homepage": "https://github.com/ohos-ports-electron/ohos-ports-electron/tree/main/ports/blocked-at/1.2.0#readme",
+  "devDependencies": {
+    "pre-commit": "^1.2.2",
+    "standard": "^13.1.0"
+  }
+}

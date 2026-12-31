@@ -1809,5 +1809,24 @@
       "ports/remote/2.1.4/electron-oh/PACKAGE_README.md"
     ],
     "reviewed_at": "2026-12-30"
+  },
+  "@ohos-ports-electron/blocked-at": {
+    "version": "1.2.0-electron-oh.0",
+    "electron": [
+      "34",
+      "37",
+      "40"
+    ],
+    "electron_note": "已验证 Electron-OH v34.8.6-release、37.2.0、v40.0.1-release 与独立 OpenHarmony Node 24.13.0，每目标两次冷启动通过（node-24 6/6 x2、electron34 6/6 x2、electron37 6/6 x2、electron40 6/6 x2）。",
+    "main": true,
+    "main_note": "纯 JS 零功能补丁：index.js、LICENSE、README.md、CONTRIBUTING.md、.travis.yml 及 test/ 与 blocked-at@1.2.0 字节一致，仅 package.json 身份/元数据改写；无运行时依赖，仅使用 Node 核心 async_hooks、process.hrtime、Error.captureStackTrace 与 process._rawDebug。六条用例覆盖默认选项/干净调用栈/details 与 stop（CASE-01）、自定义阈值（CASE-02）、trimFalsePositives 嵌套 AsyncResource（CASE-03）、resourcesCap 资源保留与回退 undefined（CASE-04）、stop() 生命周期（CASE-05）、options.debug 生命周期/栈输出（CASE-06）；Electron-OH 34/37/40 与独立 Node 24.13.0 均 6/6 通过、两次冷启动。",
+    "renderer": null,
+    "renderer_status": "unverified",
+    "renderer_note": "未在浏览器渲染进程执行可用性；Electron 验证在主进程完成，渲染页面通过沙箱 IPC 展示结果。",
+    "evidence": [
+      "ports/blocked-at/1.2.0/electron-oh/release-evidence.json",
+      "ports/blocked-at/1.2.0/electron-oh/PACKAGE_README.md"
+    ],
+    "reviewed_at": "2026-12-31"
   }
 }

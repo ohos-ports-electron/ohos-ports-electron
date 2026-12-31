@@ -1,0 +1,18 @@
+{
+  "LICENSE": "939b38e9eb33edd20135eee75a3014023d7abac57987c48bfe325d000dabd63c",
+  "README.md": "b381bc9c5c9c35dd0c081069c33e0a182766256579ef15b03a3ba0052dcdecb0",
+  "package.json": "a13b5d4ae9724acf88e034df33f0e0e73600b8bcb3814e254ad59f0a680cfc9c",
+  "index.js": "580127733b08b5fc4b8dbbe130e103b584418044e90d92db0692e963bc4970ac",
+  "CONTRIBUTING.md": "a8d9377f4dded3d2f121f740ac72634ddb1624ba3e741cafa53094e800a70b76",
+  ".travis.yml": "a22ebc707b03085f2873e9701038eca2d627b12405c1a0a6290bf58b5d2d5f88",
+  "test/index.js": "d59a82745cc9e61fd61216814e0725067b48955846cfda2f217102d36a8f18b1",
+  "test/resources.js": "39d823a285adf34d4dbde0d2d94e29f125084d9b2d9cc9338402f37b5f55d530",
+  "test/runtime.js": "9b2c8d5d465e326bd6f0a4ec70d23a3c69aa74a77e478c554f2561b1063a151b",
+  "test/slowfunc.js": "93a9a1ab40fe169ad05f70e84f78900fbb00ac96cd841147391ffd2689dbff82",
+  "test/cases/attribution.md": "a2fd2d8ca18d86400c8f21a5d18cb4656517c2c59daced359ebcd43402425f65",
+  "test/cases/example.js": "f2cba3d061a31257f39e255d62c9f9daa356a3742de43ffbac6021fd25cfbe97",
+  "test/cases/falsepositive.js": "fcf9274a5978f612a7b0870694524d7e66c9eb3c5dea47ee12797c2cdd421abd",
+  "test/cases/http.js": "e6d686fe186466426e6514d676eb265d768f50e00abce8f84771070e778025d0",
+  "test/cases/promise.js": "f7c06cedec23e58d8db08e1978204b46592b7a4727b723b07378518a8b459e3f",
+  "test/cases/recursive.js": "a27d4c3a2d94d567c47afce5e19dc3b3df96f4bcb945d0d2f884d5508ea9c8b8"
+}
