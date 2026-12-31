@@ -103,6 +103,7 @@ on:
       - 'ui build and npm publish'
       - 'docs-ui build and npm publish'
       - 'remote build and npm publish'
+      - 'auto-launch build and npm publish'
       - 'formdata-node build and npm publish'
       - 'cron build and npm publish'
     types: [completed]
